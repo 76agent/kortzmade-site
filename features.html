@@ -700,7 +700,7 @@ document.addEventListener('click',function(e){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var y=id==='top'?0:el.getBoundingClientRect().top+scrollY-12;
   scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
-  try{ history.replaceState(null,'','#'+id); }catch(_){}
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
   setTimeout(function(){ if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); },reduce?0:600);
 });
 </script>
@@ -785,6 +785,7 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 </script>
 
 <script src="chatbot.js"></script>
+<script src="nohash.js"></script>
 <script src="editor.js"></script>
 </body>
 </html>

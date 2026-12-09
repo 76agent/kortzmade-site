@@ -50,6 +50,25 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .side{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
 .picker select{font-weight:600;padding:9px 10px}
 .picker .linkbtn{margin-top:8px}
+.udot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#d9443b;margin-right:6px;vertical-align:1px}
+.pick-unread{font-size:13px;color:#b4432f;font-weight:600;margin-top:6px}
+.nav .rdot{width:9px;height:9px;border-radius:50%;background:#d9443b;margin-left:auto}
+.bell{position:absolute;top:18px;right:24px;z-index:6;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 2px 8px rgba(36,33,29,.08)}
+.bell svg{stroke:var(--soil)}.bell .bcount{position:absolute;top:-4px;right:-4px;min-width:20px;height:20px;border-radius:999px;background:#d9443b;color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;border:2px solid #fff}
+.bell.ring svg{animation:ring 1.2s ease 2}@keyframes ring{0%,100%{transform:rotate(0)}20%{transform:rotate(14deg)}40%{transform:rotate(-12deg)}60%{transform:rotate(8deg)}80%{transform:rotate(-4deg)}}
+.bell-panel{position:absolute;top:70px;right:24px;z-index:30;width:min(340px,calc(100vw - 24px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 12px 32px rgba(36,33,29,.16);padding:8px}
+.bell-panel h4{margin:6px 8px 8px;font-size:15px}.bell-panel .empty{padding:14px 8px}
+.bp-item{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 8px;border-radius:10px;cursor:pointer;color:var(--ink);font-size:14px}
+.bp-item:hover{background:var(--bg)}.bp-item .ic{font-size:18px;line-height:1.2}.bp-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.bp-item.new{background:#fff6f4}
+@media (max-width:760px){.bell{top:12px;right:12px}.bell-panel{top:62px;right:12px}.shell:not(.is-admin) main{padding-top:64px}}
+.shell:not(.is-admin) main{position:relative}
+.inv-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#b-link{display:inline-flex;align-items:center;gap:5px;color:#c4580b;font-weight:600}
+#b-link::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E") center/contain no-repeat}
+.sl-copy{display:flex;gap:8px}.sl-copy input{font-size:14px;color:var(--soil);background:var(--bg)}
+.sl-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+.sl-item>div{flex:1;min-width:0}.sl-item b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sl-item small{color:var(--muted);font-size:13px}
+.linkbtn.danger{color:var(--danger)}
 nav{display:flex;flex-direction:column;gap:2px}
 .nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:500;color:var(--ink);text-align:left;min-height:44px}
 .nav svg{flex:none;stroke:var(--muted)}
@@ -158,9 +177,11 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 #t-chats .sc-item.on{background:#fff0d2}
 .sc-wrap{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
 .sc-list{padding:8px}
-.sc-item{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.sc-item{display:block;width:100%;text-align:left;border:1px solid var(--line);background:#fff;padding:10px 12px;border-radius:12px;cursor:pointer;color:var(--ink);margin-bottom:8px;box-shadow:0 1px 3px rgba(36,33,29,.06)}
+#sc-show-arch{display:block;margin:6px auto 4px;padding-top:10px;border-top:1px dashed var(--line);width:100%}
 .sc-item:hover{background:var(--bg)}
 .sc-item.on{background:var(--sprout)}
+#t-chats .sc-item{border-color:#f3d9a6}#t-chats .sc-item.on{border-color:#e0a63a}
 .sc-item b{display:flex;align-items:center;gap:6px;font-size:15px}
 .sc-item small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sc-item .dot{width:8px;height:8px;border-radius:50%;background:#d9443b;flex:none}
@@ -256,6 +277,23 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
   </form>
 </div>
 
+<div id="v-join" class="auth-wrap hidden">
+  <form class="auth" id="f-join">
+    <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small>Client portal</small></div></div>
+    <h2>Create your account</h2>
+    <p id="join-intro">Noah invited you to the Kortz Made client portal. This is where you'll chat, share files, and follow your project.</p>
+    <div id="join-fields">
+      <label for="j-name">Your name</label><input id="j-name" autocomplete="name" required>
+      <label for="j-biz">Business name <span style="color:var(--muted);font-weight:400">(optional)</span></label><input id="j-biz" autocomplete="organization">
+      <label for="j-email">Email</label><input id="j-email" type="email" autocomplete="email" required>
+      <label for="j-pass">Password (8+ characters)</label><input id="j-pass" type="password" minlength="8" autocomplete="new-password" required>
+      <button class="btn" style="margin-top:18px;width:100%">Create account</button>
+    </div>
+    <div class="msg" id="m-join"></div>
+    <p style="font-size:13px;margin-top:12px">Already have an account? <a href="./" id="join-signin">Sign in</a></p>
+  </form>
+</div>
+
 <div id="v-password" class="auth-wrap hidden">
   <form class="auth" id="f-password">
     <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small>Client portal</small></div></div>
@@ -304,11 +342,12 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
     <div class="side-label hidden" id="lbl-clients">Clients</div>
     <div class="picker hidden" id="picker">
       <select id="client-select" aria-label="Client"></select>
-      <button class="linkbtn" id="b-invite">+ Invite a client</button>
+      <div class="pick-unread hidden" id="pick-unread"></div>
+      <div class="inv-row"><button class="linkbtn" id="b-invite">+ Invite a client</button><button class="linkbtn" id="b-link">Sign-up link</button></div>
     </div>
     <nav id="nav">
       <button class="nav hidden" id="nav-summary" data-tab="summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Overview</button>
-      <button class="nav on" data-tab="chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button>
+      <button class="nav on" data-tab="chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat<span class="rdot hidden" id="chat-dot"></span></button>
       <button class="nav" data-tab="notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Notes<span class="count hidden" id="todo-count"></span></button>
       <button class="nav" data-tab="upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Upload</button>
       <button class="nav" data-tab="invoices"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Invoices<span class="count hidden" id="due-count"></span></button>
@@ -323,6 +362,8 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 
   <main>
     <button class="nav sc-nav hidden" id="nav-chats" data-tab="chats"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="sc-btn-txt"><small>Potential clients</small>Website chats</span><span class="count hidden" id="chats-count"></span></button>
+    <button class="bell hidden" id="bell" aria-label="Notifications" title="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bcount hidden" id="bell-count"></span></button>
+    <div class="bell-panel hidden" id="bell-panel"><h4>What's new</h4><div id="bell-list"></div></div>
     <div id="no-client" class="hidden"><div class="head"><h1>No clients yet</h1><p>Use “+ Invite a client” in the sidebar. They'll get an email to set their password.</p></div></div>
 
     <section id="t-overview" class="hidden">
@@ -336,7 +377,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
     </section>
 
     <section id="t-chats" class="hidden">
-      <div class="head"><span class="lead-pill">Potential clients · only you see this</span><h1>Website chats</h1><p>People who tapped “Talk to Noah” on kortzmade.com. New messages show up here instantly.</p></div>
+      <div class="head"><span class="lead-pill">Potential clients · only you see this</span><h1>Website chats</h1><p>People who messaged you from kortzmade.com. New messages show up here instantly.</p></div>
       <div class="sc-wrap">
         <div class="panel sc-list"><div id="sc-list"></div><button class="linkbtn" id="sc-show-arch">Show archived</button></div>
         <div class="panel sc-main">
@@ -438,6 +479,30 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 
 <div class="drop-overlay hidden" id="drop-overlay"><div>Drop to upload<small id="drop-who">Files go to this project</small></div></div>
 
+<div class="modal-bg hidden" id="slink-modal">
+  <form class="modal" id="f-slink">
+    <h2>Sign-up link</h2>
+    <p style="color:var(--muted);margin:6px 0 0">Paste it in a text, chat or email. It works for one person, one time, and expires in 7 days.</p>
+    <div id="sl-make">
+      <label for="sl-label">Who's it for? <span style="color:var(--muted);font-weight:400">(optional, only you see this)</span></label><input id="sl-label" maxlength="80" placeholder="e.g. Emily at Park Dental">
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
+        <button type="button" class="btn ghost" data-close-slink>Close</button>
+        <button class="btn">Create link</button>
+      </div>
+    </div>
+    <div id="sl-done" class="hidden">
+      <label for="sl-out">Your link</label>
+      <div class="sl-copy"><input id="sl-out" readonly><button type="button" class="btn" id="b-sl-copy">Copy</button></div>
+      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
+        <button type="button" class="btn ghost" id="b-sl-another">Make another</button>
+        <button type="button" class="btn ghost" data-close-slink>Done</button>
+      </div>
+    </div>
+    <div class="msg" id="m-slink"></div>
+    <div id="sl-open"></div>
+  </form>
+</div>
+
 <div class="modal-bg hidden" id="invite-modal">
   <form class="modal" id="f-invite">
     <h2>Invite a client</h2>
@@ -470,24 +535,30 @@ const size = b => b > 1e6 ? (b/1e6).toFixed(1)+" MB" : Math.max(1, Math.round(b/
 const say = (el, text, ok) => { el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "err"); };
 const nameOf = c => c.business_name || c.full_name || c.email;
 
+const INVITE = new URLSearchParams(location.search).get("invite");
+const WANT_CHATS = location.hash === "#chats";
 let me = null, current = null, clients = [], channel = null, recovering = false;
 let tab = "chat", scChats = [], scOpen = null, scArch = false, adminCh = null, newFrom = new Set();
 const isAdmin = () => me?.role === "admin";
 
 function show(view){
-  ["loading","login","setup","password","mfa","inactive","app"].forEach(v => $("#v-"+v).classList.toggle("hidden", v !== view));
+  ["loading","login","setup","join","password","mfa","inactive","app"].forEach(v => $("#v-"+v).classList.toggle("hidden", v !== view));
 }
 
 async function boot(){
   if (location.hash.includes("type=recovery")) recovering = true;
   const { data: { session } } = await sb.auth.getSession();
-  if (!session) return show(location.hash === "#setup" ? "setup" : "login");
+  if (!session) {
+    if (INVITE) return showJoin();
+    if (location.hash === "#setup") return show("setup");
+    cleanUrl(); return show("login");
+  }
   me = (await sb.from("profiles").select("*").eq("id", session.user.id).single()).data;
   if (!me) return show("inactive");
   if (recovering || me.needs_password) return show("password");
   if (!me.active) return show("inactive");
   if (me.role === "admin" && !(await mfaGate())) return;
-  if (location.hash && location.hash !== "#chats") history.replaceState(null, "", HOME);
+  cleanUrl();
   startApp();
 }
 
@@ -559,6 +630,30 @@ $("#f-password").onsubmit = async e => {
   history.replaceState(null, "", HOME);
   boot();
 };
+/* keep the address bar clean: no "#..." or "?invite=..." once they've been read */
+function cleanUrl(){ if (location.hash || location.search) history.replaceState(null, "", HOME); }
+
+/* sign-up link: /portal/?invite=TOKEN */
+async function showJoin(){
+  show("join");
+  const { data: st } = await sb.rpc("invite_check", { p_token: INVITE });
+  if (st === "ok") return;
+  $("#join-fields").classList.add("hidden");
+  $("#join-intro").textContent = st === "used" ? "This sign-up link has already been used. If that wasn't you, ask Noah for a new link."
+    : st === "expired" ? "This sign-up link has expired. Ask Noah for a new one." : "This sign-up link isn't valid anymore. Ask Noah for a new one.";
+}
+$("#join-signin").onclick = e => { e.preventDefault(); cleanUrl(); show("login"); };
+$("#f-join").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("#m-join"), email = $("#j-email").value.trim(); say(m, "Creating your account…", true);
+  const { data, error } = await sb.auth.signUp({ email, password: $("#j-pass").value,
+    options: { emailRedirectTo: HOME, data: { full_name: $("#j-name").value.trim(), business_name: $("#j-biz").value.trim() || null, invite_token: INVITE } } });
+  if (error) return say(m, /registered|exists/i.test(error.message) ? "That email already has an account. Tap Sign in below." : error.message);
+  if (data.user && Array.isArray(data.user.identities) && !data.user.identities.length) return say(m, "That email already has an account. Tap Sign in below.");
+  if (!data.session) { $("#join-fields").classList.add("hidden"); $("#join-intro").textContent = "Almost done! We sent a confirmation link to " + email + ". Tap it, then sign in with your email and password."; return say(m, ""); }
+  cleanUrl(); boot();
+};
+
 $$("[data-signout]").forEach(b => b.onclick = async () => { await sb.auth.signOut(); location.replace(HOME); });
 
 async function startApp(){
@@ -578,15 +673,68 @@ async function startApp(){
     if (clients[0]) selectClient(clients[0].id);
     else { $("#h-stage").textContent = ""; syncMain(); }
     watchAdmin(); await loadSiteChats();
-    openTab(location.hash === "#chats" ? "chats" : "overview");
-  } else selectClient(me.id);
+    openTab(WANT_CHATS ? "chats" : "overview");
+    booted = true;
+  } else { selectClient(me.id); $("#bell").classList.remove("hidden"); loadBell(); }
 }
+
+/* client: bell with what's new since they last looked */
+let bellItems = [];
+async function loadBell(){
+  if (isAdmin() || !me) return;
+  const since = new Date(me.client_seen_at || 0);
+  const [m, f, l] = await Promise.all([
+    sb.from("messages").select("*").eq("client_id", me.id).order("created_at", { ascending:false }),
+    sb.from("files").select("*").eq("client_id", me.id).order("created_at", { ascending:false }),
+    sb.from("links").select("*").eq("client_id", me.id).order("created_at", { ascending:false }),
+  ]);
+  const items = [];
+  (m.data || []).filter(x => x.sender_id !== me.id).slice(0, 5).forEach(x => items.push({ at: x.created_at, ic: "💬", t: "Noah sent you a message", s: x.body.slice(0, 70), go: "chat", msg: true }));
+  (f.data || []).filter(x => x.uploaded_by !== me.id && !x.archived_at).slice(0, 5).forEach(x => items.push({ at: x.created_at, ic: "📎", t: "New file: " + x.name, s: "Shared by Noah", go: "upload" }));
+  (l.data || []).slice(0, 5).forEach(x => items.push({ at: x.created_at, ic: x.kind === "invoice" ? "🧾" : "🔗", t: (x.kind === "invoice" ? "New invoice: " : "New link: ") + x.title, s: x.amount != null ? "$" + Number(x.amount).toLocaleString() : "Tap to view", go: x.kind === "invoice" ? "invoices" : "project" }));
+  items.sort((a, b) => new Date(b.at) - new Date(a.at));
+  bellItems = items.slice(0, 8).map(x => ({ ...x, isNew: new Date(x.at) > since }));
+  const n = bellItems.filter(x => x.isNew).length;
+  $("#bell-count").textContent = n > 9 ? "9+" : n; $("#bell-count").classList.toggle("hidden", !n);
+  $("#bell").classList.toggle("ring", !!n);
+  $("#chat-dot").classList.toggle("hidden", !(bellItems.some(x => x.isNew && x.msg) && tab !== "chat"));
+  document.title = (n ? `(${n}) ` : "") + document.title.replace(/^\(\d+\) /, "");
+}
+$("#bell").onclick = e => {
+  e.stopPropagation();
+  const p = $("#bell-panel"), opening = p.classList.contains("hidden");
+  p.classList.toggle("hidden");
+  if (!opening) return;
+  $("#bell-list").innerHTML = bellItems.length ? bellItems.map((x, i) => `<button class="bp-item ${x.isNew ? "new" : ""}" data-bp="${i}"><span class="ic">${x.ic}</span><span>${x.isNew ? '<span class="udot"></span>' : ""}<b>${esc(x.t)}</b><small>${esc(x.s)} · ${when(x.at)}</small></span></button>`).join("") : '<div class="empty">Nothing new yet. We\'ll let you know here.</div>';
+  $$("[data-bp]").forEach(b => b.onclick = () => { openTab(bellItems[+b.dataset.bp].go); p.classList.add("hidden"); });
+  me.client_seen_at = new Date().toISOString();
+  sb.from("profiles").update({ client_seen_at: me.client_seen_at }).eq("id", me.id).then(() => {});
+  bellItems.forEach(x => setTimeout(() => x.isNew = false, 0));
+  $("#bell-count").classList.add("hidden"); $("#bell").classList.remove("ring");
+  document.title = document.title.replace(/^\(\d+\) /, "");
+};
+document.addEventListener("click", e => { if (!e.target.closest("#bell-panel")) $("#bell-panel").classList.add("hidden"); });
 
 async function loadClients(){
   const { data } = await sb.from("profiles").select("*").eq("role","client").order("created_at",{ascending:false});
   clients = data || [];
-  $("#client-select").innerHTML = clients.map(c => `<option value="${esc(c.id)}">${newFrom.has(c.id) ? "● " : ""}${esc(nameOf(c))}${c.needs_password ? " (invited)" : ""}</option>`).join("");
+  const { data: ms } = await sb.from("messages").select("client_id, sender_id, created_at").order("created_at", { ascending:false });
+  const last = {};
+  (ms || []).forEach(m => { if (m.sender_id !== me.id && !last[m.client_id]) last[m.client_id] = m.created_at; });
+  clients.forEach(c => { if (last[c.id] && (!c.admin_seen_at || new Date(last[c.id]) > new Date(c.admin_seen_at))) newFrom.add(c.id); });
+  if (current && tab === "chat") newFrom.delete(current.id);
+  $("#client-select").innerHTML = clients.map(c => `<option value="${esc(c.id)}"></option>`).join("");
+  markClients();
   if (current) $("#client-select").value = current.id;
+}
+/* admin has read this client's chat */
+let booted = false;
+function seenClient(){
+  if (!booted || !isAdmin() || !current || tab !== "chat") return;
+  const had = newFrom.delete(current.id);
+  current.admin_seen_at = new Date().toISOString();
+  sb.from("profiles").update({ admin_seen_at: current.admin_seen_at }).eq("id", current.id).then(() => {});
+  if (had) markClients();
 }
 $("#client-select").onchange = e => selectClient(e.target.value);
 
@@ -594,13 +742,13 @@ function selectClient(id){
   current = isAdmin() ? clients.find(c => c.id === id) : me;
   if (!current) return;
   syncMain();
-  if (isAdmin()) { $("#client-select").value = id; newFrom.delete(id); markClients(); }
+  if (isAdmin()) { $("#client-select").value = id; seenClient(); markClients(); }
   renderStatus();
   loadMessages(); loadNotes(); loadFiles(); loadLinks(); loadArchive();
   if (tab === "summary") loadSummary();
   if (channel) sb.removeChannel(channel);
   channel = sb.channel("msgs-"+id).on("postgres_changes",
-    { event:"INSERT", schema:"public", table:"messages", filter:`client_id=eq.${id}` }, () => loadMessages()).subscribe();
+    { event:"INSERT", schema:"public", table:"messages", filter:`client_id=eq.${id}` }, () => { loadMessages(); if (!isAdmin()) loadBell(); else seenClient(); }).subscribe();
 }
 
 function renderStatus(){
@@ -646,7 +794,7 @@ function openTab(name){
   $$(".nav").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
   ["summary","chat","notes","upload","invoices","project","archive"].forEach(n => $("#t-"+n).classList.toggle("hidden", n !== name));
   syncMain();
-  if (name === "chat") $("#thread").scrollTop = 1e9;
+  if (name === "chat") { $("#thread").scrollTop = 1e9; seenClient(); $("#chat-dot").classList.add("hidden"); }
   if (name === "chats") { loadSiteChats(); if (scOpen) markRead(scOpen); }
   if (name === "overview") loadOverview();
   if (name === "summary") loadSummary();
@@ -737,7 +885,7 @@ async function loadOverview(){
   $("#ov-todo").innerHTML = rows.join("") || '<div class="empty">You\'re all caught up. 🎉</div>';
   $("#ov-money").innerHTML = `<div class="ov-money-row"><span>Collected</span><b>${money(paidAmt)}</b></div><div class="ov-money-row"><span>Waiting on payment</span><b>${money(dueAmt)}</b></div><div class="ov-money-row"><span>Total invoiced</span><b>${money(paidAmt + dueAmt)}</b></div>`;
   $("#ov-clients").innerHTML = clients.length ? `<table class="ov-table"><thead><tr><th>Client</th><th>Stage</th><th class="hide-sm">Last message</th><th>To-dos</th><th class="hide-sm">Unpaid</th></tr></thead><tbody>${per.map(p => `<tr data-ovc="${esc(p.c.id)}" data-tab2="summary">
-      <td><b>${esc(nameOf(p.c))}</b><small>${esc(p.c.full_name || p.c.email)}${p.c.needs_password ? " · invited" : ""}</small></td>
+      <td><b>${newFrom.has(p.c.id) ? '<span class="udot" title="Unread messages"></span>' : ""}${esc(nameOf(p.c))}</b><small>${esc(p.c.full_name || p.c.email)}${p.c.needs_password ? " · invited" : ""}</small></td>
       <td><span class="stagepill">${STAGES[p.c.stage || 0]}</span></td>
       <td class="hide-sm">${p.last ? `${p.last.sender_id === me.id ? "You" : "Client"} · ${ago2(p.last.created_at)}` : "None yet"}</td>
       <td>${p.todo || "—"}</td><td class="hide-sm">${p.dueN ? money(p.dueAmt) : "—"}</td></tr>`).join("")}</tbody></table>`
@@ -757,8 +905,11 @@ async function loadOverview(){
 function markClients(){
   [...$("#client-select").options].forEach(o => {
     const c = clients.find(x => x.id === o.value); if (!c) return;
-    o.textContent = (newFrom.has(c.id) ? "● " : "") + nameOf(c) + (c.needs_password ? " (invited)" : "");
+    o.textContent = (newFrom.has(c.id) ? "🔴 " : "") + nameOf(c) + (c.needs_password ? " (invited)" : "");
   });
+  const un = clients.filter(c => newFrom.has(c.id));
+  $("#pick-unread").textContent = un.length ? `🔴 ${un.length} unread: ${un.map(nameOf).join(", ")}` : "";
+  $("#pick-unread").classList.toggle("hidden", !un.length);
   const n = newFrom.size + scChats.filter(unreadChat).length;
   document.title = (n ? `(${n}) ` : "") + document.title.replace(/^\(\d+\) /, "");
 }
@@ -767,7 +918,7 @@ function watchAdmin(){
   adminCh = sb.channel("admin-live")
     .on("postgres_changes", { event:"INSERT", schema:"public", table:"messages" }, p => {
       const m = p.new || {};
-      if (current && m.client_id === current.id) { if (tab === "summary") loadSummary(); return; }
+      if (current && m.client_id === current.id) { if (tab === "summary") loadSummary(); if (tab === "chat") { if (m.sender_id !== me.id) seenClient(); return; } }
       if (m.sender_id !== me.id) { newFrom.add(m.client_id); markClients(); }
       if (tab === "overview") loadOverview();
     })
@@ -1068,7 +1219,7 @@ fi.onchange = () => { if (fi.files.length) upload([...fi.files]); fi.value = "";
 const overlay = $("#drop-overlay");
 let dragDepth = 0;
 const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
-const canDrop = () => !$("#v-app").classList.contains("hidden") && current && $("#invite-modal").classList.contains("hidden");
+const canDrop = () => !$("#v-app").classList.contains("hidden") && current && $("#invite-modal").classList.contains("hidden") && $("#slink-modal").classList.contains("hidden");
 const hideOverlay = () => { dragDepth = 0; overlay.classList.add("hidden"); };
 window.addEventListener("dragenter", e => {
   if (!hasFiles(e) || !canDrop()) return;
@@ -1110,6 +1261,36 @@ $("#f-link").onsubmit = async e => {
   const { error } = await sb.from("links").insert({ client_id: current.id, kind: $("#lk-kind").value, title: $("#lk-title").value.trim(), url: $("#lk-url").value.trim(), amount: amt === "" ? null : +amt });
   if (error) return alert(error.message.includes("check") ? "Links must start with http:// or https://" : error.message);
   e.target.reset(); loadLinks();
+};
+
+/* sign-up links */
+const LINK_BASE = HOME + "?invite=";
+async function loadOpenLinks(){
+  const { data } = await sb.from("invite_links").select("*").order("created_at", { ascending: false });
+  const now = Date.now(), open = (data || []).filter(l => !l.used_at && !l.revoked_at && new Date(l.expires_at) > now);
+  $("#sl-open").innerHTML = open.length ? `<div class="sl-list"><div class="side-label" style="margin:18px 0 6px">Unused links</div>${open.map(l => `<div class="sl-item"><div><b>${esc(l.label || "No name")}</b><small>Expires ${day(l.expires_at)}</small></div><button type="button" class="linkbtn" data-sl-copy="${esc(l.token)}">Copy</button><button type="button" class="linkbtn danger" data-sl-revoke="${esc(l.token)}">Turn off</button></div>`).join("")}</div>` : "";
+}
+function linkReset(){ $("#f-slink").reset(); say($("#m-slink"), ""); $("#sl-make").classList.remove("hidden"); $("#sl-done").classList.add("hidden"); }
+async function copyText(t){ try { await navigator.clipboard.writeText(t); return true; } catch { return false; } }
+$("#b-link").onclick = () => { linkReset(); $("#slink-modal").classList.remove("hidden"); loadOpenLinks(); setTimeout(() => $("#sl-label").focus(), 50); };
+$$("[data-close-slink]").forEach(b => b.onclick = () => $("#slink-modal").classList.add("hidden"));
+$("#b-sl-another").onclick = () => { linkReset(); $("#sl-label").focus(); };
+$("#f-slink").onsubmit = async e => {
+  e.preventDefault();
+  if (!$("#sl-done").classList.contains("hidden")) return;
+  const m = $("#m-slink"); say(m, "Creating…", true);
+  const { data: token, error } = await sb.rpc("create_invite_link", { p_label: $("#sl-label").value.trim() || null });
+  if (error || !token) return say(m, error ? error.message : "Couldn't create a link. Try again.");
+  $("#sl-out").value = LINK_BASE + token;
+  $("#sl-make").classList.add("hidden"); $("#sl-done").classList.remove("hidden");
+  say(m, (await copyText(LINK_BASE + token)) ? "Copied! Paste it in a text, chat or email." : "Link ready. Tap Copy.", true);
+  loadOpenLinks();
+};
+$("#b-sl-copy").onclick = async () => { $("#sl-out").select(); say($("#m-slink"), (await copyText($("#sl-out").value)) ? "Copied!" : "Press Cmd+C to copy.", true); };
+$("#sl-open").onclick = async e => {
+  const c = e.target.closest("[data-sl-copy]"), r = e.target.closest("[data-sl-revoke]");
+  if (c) say($("#m-slink"), (await copyText(LINK_BASE + c.dataset.slCopy)) ? "Copied!" : LINK_BASE + c.dataset.slCopy, true);
+  if (r && confirm("Turn off this link? Nobody will be able to use it.")) { await sb.from("invite_links").update({ revoked_at: new Date().toISOString() }).eq("token", r.dataset.slRevoke); say($("#m-slink"), "Link turned off.", true); loadOpenLinks(); }
 };
 
 /* invite */

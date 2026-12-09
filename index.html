@@ -431,7 +431,7 @@ section:focus,main [tabindex="-1"]:focus{outline:none}
       </div>
 
       <h3 class="sub-h">Photos and extras</h3>
-      <p class="sub-p">Need just one thing? These can be added to any package or booked on their own. Curious how the add-ons work? <a href="features.html#top">Try the live demos</a> and see each one in action.</p>
+      <p class="sub-p">Need just one thing? These can be added to any package or booked on their own. Curious how the add-ons work? <a href="features.html">Try the live demos</a> and see each one in action.</p>
       <div class="extras">
         <div class="xgroup"><p class="mono">Photography</p>
           <ul class="xlist">
@@ -450,7 +450,7 @@ section:focus,main [tabindex="-1"]:focus{outline:none}
             <li><span>Google Business Profile <small>setup, or $30/month to keep it updated</small></span><b>$100</b></li>
             <li><span>Google Ads <small>setup, then $100+/month to manage. You pay Google directly.</small></span><b>from $200 <span class="soon">Coming soon</span></b></li>
           </ul></div>
-        <div class="xgroup xwide"><div class="xg-top"><p class="mono">Add-ons</p><a class="xg-demo" href="features.html#top"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Try the live demos</a></div>
+        <div class="xgroup xwide"><div class="xg-top"><p class="mono">Add-ons</p><a class="xg-demo" href="features.html"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Try the live demos</a></div>
           <ul class="xlist xcols">
             <li><span>“Open now” hours <small>shows if you’re open right this minute</small></span><b>$50</b></li>
             <li><span>Event countdown <small>for openings, sales, and events</small></span><b>$50</b></li>
@@ -587,7 +587,7 @@ document.addEventListener('click',function(e){
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var y=id==='top'?0:el.getBoundingClientRect().top+scrollY-12;
   scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
-  try{ history.replaceState(null,'','#'+id); }catch(_){}
+  try{ history.replaceState(null,'',location.pathname+location.search); }catch(_){}
   setTimeout(function(){ if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); },reduce?0:600);
 });
 </script>
@@ -600,4 +600,5 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 </script>
 <script src="chatbot.js"></script>
 <form name="chat-lead" data-netlify="true" netlify-honeypot="bot-field" hidden style="display:none" aria-hidden="true"><input name="bot-field"><input name="name"><input name="contact-type"><input name="contact"><textarea name="question"></textarea><textarea name="transcript"></textarea></form>
+<script src="nohash.js"></script>
 <script src="editor.js"></script>
