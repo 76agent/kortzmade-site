@@ -349,7 +349,7 @@ header.lake{overflow:visible}
 .ftab:focus-visible{outline:3px solid var(--pine);outline-offset:-3px}
 .ftab-badge{position:absolute;top:-11px;left:50%;transform:translateX(-50%);box-shadow:0 2px 6px rgba(0,0,0,.08);font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--sun);color:#7a3b0c;white-space:nowrap}
 .fbody{position:relative;z-index:1;border:1px solid var(--line);border-radius:0 0 28px 28px;background:var(--card);box-shadow:0 24px 50px var(--tint);touch-action:pan-y}
-.fstack{display:grid}
+.fstack{display:grid;overflow:hidden;border-radius:inherit}
 .fpanel{grid-area:1/1;border:0 !important;border-radius:0;box-shadow:none !important;background:transparent !important;color:var(--ink) !important;padding:34px 40px;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);column-gap:40px;row-gap:10px;align-content:start;opacity:0;visibility:hidden;transform:translateX(var(--from,24px));transition:opacity .35s ease,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s linear .45s}
 .fpanel.on{opacity:1;visibility:visible;transform:none;transition:opacity .35s ease .05s,transform .45s cubic-bezier(.2,.8,.2,1),visibility 0s}
 .fpanel .mono{color:var(--pine) !important;grid-column:1}
@@ -370,6 +370,8 @@ header.lake{overflow:visible}
 }
 @media (prefers-reduced-motion:reduce){.ftab,.fpanel,.fpanel.on{transition:none}}
 /* ---- general phone polish ---- */
+html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
+@media (max-width:720px){.hero-side{display:none}}
 @media (max-width:720px){
   section{padding-block:52px}
   .head{margin-bottom:26px}
