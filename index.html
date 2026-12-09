@@ -369,6 +369,49 @@ header.lake{overflow:visible}
   .fpanel .fp-cta{grid-row:auto;order:5;justify-self:stretch;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.ftab,.fpanel,.fpanel.on{transition:none}}
+
+/* ---- hero: a mini kortzmade.com inside the browser window (scrolls itself) ---- */
+.mm .mm-view{height:330px;overflow:hidden;position:relative;background:var(--birch)}
+.mm-page{animation:mmscroll 16s ease-in-out infinite;will-change:transform}
+@keyframes mmscroll{0%,14%{transform:translateY(0)}36%,50%{transform:translateY(calc(var(--mm-end,470px) * -.5))}70%,84%{transform:translateY(calc(var(--mm-end,470px) * -1))}100%{transform:translateY(0)}}
+.mock:hover .mm-page{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){.mm-page{animation:none}}
+.mm-lake{background:var(--hero-grad);padding:10px 14px 16px}
+.mm-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mm-logo{font:700 .72rem var(--f-display);letter-spacing:-.02em;color:var(--ink)}
+.mm-logo span{background:linear-gradient(90deg,#ff7a1f,#1fa35a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mm-nav{font-size:.42rem;font-weight:700;color:var(--ink);opacity:.8;white-space:nowrap}
+.mm-hero{display:grid;grid-template-columns:1.25fr .75fr;gap:12px;align-items:center;margin-top:12px}
+.mm-pill{display:inline-block;font-size:.42rem;font-weight:700;color:var(--pine);background:rgba(255,255,255,.65);border:1px solid var(--tint);border-radius:99px;padding:2px 6px}
+.mm-h{font:700 1.02rem/1.02 var(--f-display);letter-spacing:-.03em;color:var(--ink);margin-top:5px}
+.mm-h span{font-size:1.45em;background:var(--text-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mm-p{font-size:.48rem;line-height:1.45;color:var(--ink);opacity:.85;margin-top:5px;max-width:28ch}
+.mm-btns{display:flex;gap:4px;margin-top:7px}
+.mm-btns span{font-size:.42rem;font-weight:700;border-radius:99px;padding:4px 7px;white-space:nowrap}
+.mm-b1{background:var(--btn-grad);color:#fff}.mm-b2{background:#fff;color:var(--ink)}
+.mm-tiny{aspect-ratio:4/3;border-radius:6px;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 14px var(--tint);display:grid;grid-template-rows:7px auto auto auto 1fr;gap:4px;padding:0 6px 6px;overflow:hidden}
+.mm-tiny i{margin:0 -6px;background:var(--paper);border-bottom:1px solid var(--line)}
+.mm-tiny b{height:4px;border-radius:3px;background:var(--ink);width:80%}.mm-tiny b+b{width:55%;background:var(--line)}
+.mm-tiny b.g{width:40%;height:6px;background:var(--btn-grad)}
+.mm-tiny u{border-radius:4px;background:var(--hero-grad)}
+.mm-sec{padding:14px}
+.mm-k{font-size:.4rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--pine)}
+.mm-h2{font:700 .7rem/1.1 var(--f-display);color:var(--ink);margin-top:3px}
+.mm-work{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px}
+.mm-work img{width:100%;aspect-ratio:1389/763;object-fit:cover;object-position:top;border-radius:5px;border:1px solid var(--line)}
+.mm-sys{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:8px}
+.mm-sys span{display:flex;align-items:center;gap:4px;font-size:.42rem;font-weight:700;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 5px}
+.mm-sys i{width:10px;height:10px;flex:none;border-radius:3px;background:var(--btn-grad)}
+.mm-band{background:var(--band)}
+.mm-tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:3px;margin-top:8px}
+.mm-tabs span{font-size:.42rem;font-weight:700;text-align:center;padding:4px 0;border-radius:6px 6px 0 0;background:rgba(255,255,255,.5);color:var(--muted);border:1px solid var(--line);border-bottom:0}
+.mm-tabs .on{background:var(--card);color:var(--ink)}
+.mm-card{display:grid;grid-template-columns:.8fr 1.2fr;gap:8px;align-items:start;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 8px 8px;padding:9px}
+.mm-card b{font:700 .8rem var(--f-display);color:var(--ink)}.mm-card small{font-size:.4rem;color:var(--muted)}
+.mm-card ul{list-style:none;margin:0;padding:0;display:grid;gap:3px;font-size:.42rem;color:var(--ink)}
+.mm-card li{display:flex;align-items:center;gap:3px}.mm-card svg{width:8px;height:8px;color:var(--pine);flex:none}
+.mm-foot{background:var(--foot);color:var(--on-foot);font-size:.42rem;padding:8px 14px}
+.mm-foot .mm-logo{color:var(--on-foot);font-size:.55rem}
 /* ---- general phone polish ---- */
 html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
 @media (max-width:720px){.hero-side{display:none}}
@@ -412,16 +455,36 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
       </div>
       <div class="hero-side">
         <div class="postcard" aria-hidden="true">
-                <div class="mock">
-          <div class="mock-bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
-          <div class="mock-body">
-            <div class="mock-nav"><b class="mock-logo"></b><span></span><span></span><span></span></div>
-            <div class="mock-hero">
-              <div class="mock-copy"><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="mock-btn"></b></div>
-              <div class="mock-photo"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><rect width="120" height="90" style="fill:var(--mock-photo)"/><circle cx="88" cy="26" r="11" style="fill:var(--paper)"/><path d="M0 90 L34 46 L56 70 L78 50 L120 90 Z" style="fill:var(--mock-hill)"/><path d="M0 90 L24 66 L44 90 Z" style="fill:var(--mock-hill-2)"/></svg></div>
+                <div class="mock mm">
+          <div class="mock-bar"><i></i><i></i><i></i><span>kortzmade.com</span></div>
+          <div class="mm-view"><div class="mm-page">
+            <div class="mm-lake">
+              <div class="mm-top"><b class="mm-logo">Kortz <span>Made</span></b><span class="mm-nav">Why us · Work · Pricing · How it works · Contact</span></div>
+              <div class="mm-hero">
+                <div>
+                  <span class="mm-pill">Websites made easy</span>
+                  <p class="mm-h">Your website,<br><span>personalized.</span></p>
+                  <p class="mm-p">We build websites for small businesses, and we make working with us easy.</p>
+                  <div class="mm-btns"><span class="mm-b1">Book a free intro chat</span><span class="mm-b2">See how easy it is</span></div>
+                </div>
+                <div class="mm-tiny"><i></i><b></b><b></b><b class="g"></b><u></u></div>
+              </div>
             </div>
-            <div class="mock-cards"><div></div><div></div><div></div></div>
-          </div>
+            <div class="mm-sec">
+              <p class="mm-k">Recent work</p><p class="mm-h2">Sites built for Michigan small businesses</p>
+              <div class="mm-work"><img src="ftl-home-v4.jpg" alt=""><img src="roomready-home.jpg" alt=""><img src="homestead-home.jpg" alt=""></div>
+            </div>
+            <div class="mm-sec">
+              <p class="mm-k">Easy to work with</p><p class="mm-h2">We have systems in place to make this easy</p>
+              <div class="mm-sys"><span><i></i>Your own client portal</span><span><i></i>Chat with Noah directly</span><span><i></i>Files in one place</span><span><i></i>Clear invoices</span><span><i></i>Live progress updates</span><span><i></i>One-tap sign-up</span></div>
+            </div>
+            <div class="mm-sec mm-band">
+              <p class="mm-k">Packages</p><p class="mm-h2">Simple packages, flat prices</p>
+              <div class="mm-tabs"><span>Starter</span><span class="on">Standard</span><span>Online store</span></div>
+              <div class="mm-card"><div><b>$1,600</b> <small>starting at</small></div><ul><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Everything in Starter</li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Up to 10 pages</li><li><svg viewBox="0 0 24 24"><path d="M6 12.5l4 4 8-9" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>Booking, quote, or order forms</li></ul></div>
+            </div>
+            <div class="mm-foot"><b class="mm-logo">Kortz <span>Made</span></b> · Websites made easy</div>
+          </div></div>
         </div>
                 </div>
       </div>
@@ -706,6 +769,12 @@ var body=document.getElementById('fbody'),x0=null,y0=0;
 body.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
 body.addEventListener('touchend',function(e){if(x0==null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)go(cur+(dx<0?1:-1));},{passive:true});
 })();
+</script>
+<script>
+/* hero mini-site: scroll exactly to the bottom of the mini page */
+(function(){var v=document.querySelector('.mm-view'),pg=document.querySelector('.mm-page');if(!v||!pg)return;
+function fit(){var e=Math.max(0,pg.scrollHeight-v.clientHeight)+'px';if(pg.style.getPropertyValue('--mm-end')===e)return;pg.style.setProperty('--mm-end',e);pg.style.animation='none';void pg.offsetWidth;pg.style.animation='';}
+fit();addEventListener('load',fit);addEventListener('resize',fit);})();
 </script>
 <script>
 /* phone menu: open, close on link tap, outside tap, or Escape */
