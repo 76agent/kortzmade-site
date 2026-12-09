@@ -88,6 +88,12 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 /* chat */
 .thread{height:calc(100vh - 290px);min-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
 .bubble{max-width:75%;padding:10px 14px;border-radius:16px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+.msg-link{display:flex;align-items:center;justify-content:center;gap:7px;margin:8px 0 2px;padding:10px 14px;border-radius:10px;background:var(--leaf);color:#fff;font-weight:600;font-size:15px;text-decoration:none;white-space:normal;text-align:center;line-height:1.25;max-width:100%}
+.msg-link:hover{filter:brightness(1.08)}
+.msg-link span{display:flex;flex-direction:column;align-items:flex-start;text-align:left}.msg-link small{font-weight:400;font-size:12px;opacity:.85;overflow-wrap:anywhere}
+.msg-link{justify-content:flex-start}
+.bubble.mine .msg-link{background:#fff;color:var(--leaf)}
+.note-card .msg-link{display:inline-flex;margin:6px 0}
 .bubble.mine{align-self:flex-end;background:var(--leaf);color:#fff;border-bottom-right-radius:4px}
 .bubble:not(.mine){border-bottom-left-radius:4px}
 .bubble .meta{display:block;font-size:12px;opacity:.7;margin-top:4px}
@@ -533,6 +539,19 @@ const when = d => new Date(d).toLocaleString([], {month:"short", day:"numeric", 
 const day = d => new Date(d).toLocaleDateString([], {month:"long", day:"numeric", year:"numeric"});
 const size = b => b > 1e6 ? (b/1e6).toFixed(1)+" MB" : Math.max(1, Math.round(b/1e3))+" KB";
 const say = (el, text, ok) => { el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "err"); };
+/* turn web addresses in text into tappable buttons */
+function linkLabel(u){
+  try { const x = new URL(u); return [x.searchParams.get("invite") ? "Create your account" : "Open link", x.hostname.replace(/^www\./, "")]; }
+  catch { return ["Open link", ""]; }
+}
+function rich(text){
+  const parts = String(text ?? "").split(/(https?:\/\/[^\s<>"']+)/g);
+  return parts.map((p, i) => {
+    if (i % 2 === 0) return esc(p);
+    const m = p.match(/^(.*?)([.,!?;:)\]]*)$/), url = m[1], tail = m[2];
+    return `<a class="msg-link" href="${esc(url)}" target="_blank" rel="noopener noreferrer"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></svg><span>${esc(linkLabel(url)[0])}<small>${esc(linkLabel(url)[1])}</small></span></a>`;
+  }).join("").replace(/\n?(<a class="msg-link")/g, "$1");
+}
 const nameOf = c => c.business_name || c.full_name || c.email;
 
 const INVITE = new URLSearchParams(location.search).get("invite");
@@ -968,7 +987,7 @@ async function loadScThread(){
   const { data } = await sb.from("site_chat_messages").select("*").eq("chat_id", scOpen).order("created_at");
   const c = scChats.find(x => x.id === scOpen) || {};
   const th = $("#sc-thread");
-  th.innerHTML = (data || []).map(m => `<div class="bubble ${m.sender==="noah"?"mine":""}">${esc(m.body)}<span class="meta">${m.sender==="noah"?"You":esc(c.name||"Visitor")} · ${when(m.created_at)}</span></div>`).join("");
+  th.innerHTML = (data || []).map(m => `<div class="bubble ${m.sender==="noah"?"mine":""}">${rich(m.body)}<span class="meta">${m.sender==="noah"?"You":esc(c.name||"Visitor")} · ${when(m.created_at)}</span></div>`).join("");
   th.scrollTop = th.scrollHeight;
   if (tab === "chats") markRead(scOpen);
 }
@@ -1002,7 +1021,7 @@ async function loadMessages(){
     const ask = isAdmin() && !mine && splitTasks(m.body).items.length;
     const btn = !ask ? "" : saved.has(m.id) ? '<span class="addnote-btn added">✓ In notes</span>'
       : `<button class="addnote-btn" data-tonote="${esc(m.id)}">+ Add to notes</button>`;
-    return `<div class="bubble ${mine?"mine":""}">${esc(m.body)}<span class="meta">${mine?"You":(isAdmin()?esc(current.full_name||"Client"):"Kortz Made")} · ${when(m.created_at)}</span>${btn}</div>`;
+    return `<div class="bubble ${mine?"mine":""}">${rich(m.body)}<span class="meta">${mine?"You":(isAdmin()?esc(current.full_name||"Client"):"Kortz Made")} · ${when(m.created_at)}</span>${btn}</div>`;
   }).join("") : '<div class="empty">No messages yet. Say hello!</div>';
   th.scrollTop = th.scrollHeight;
   $$("[data-tonote]").forEach(b => b.onclick = async () => {
@@ -1064,7 +1083,7 @@ async function loadNotes(){
         : '<p class="empty" style="padding:16px">When a client asks for changes in a note, they show up here as a checklist.</p>') + `</div>`;
     html += `<h3 class="notes-sub">All notes</h3>`;
   }
-  html += notes.length ? notes.map(n => `<div class="note-card"><p>${esc(n.body)}</p><small>${noteMeta(n)}</small></div>`).join("")
+  html += notes.length ? notes.map(n => `<div class="note-card"><p>${rich(n.body)}</p><small>${noteMeta(n)}</small></div>`).join("")
     : '<div class="empty">No notes yet. Jot down ideas, colors you like, or sites you love.</div>';
   $("#note-list").innerHTML = html;
   const badge = $("#todo-count"); badge.textContent = open; badge.classList.toggle("hidden", !(isAdmin() && open));
