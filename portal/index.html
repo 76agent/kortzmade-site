@@ -771,7 +771,7 @@ async function loadBell(){
   const n = bellItems.filter(x => x.isNew).length;
   $("#bell-count").textContent = n > 9 ? "9+" : n; $("#bell-count").classList.toggle("hidden", !n);
   $("#bell").classList.toggle("ring", !!n);
-  $("#chat-dot").classList.toggle("hidden", !(bellItems.some(x => x.isNew && x.msg) && tab !== "chat"));
+  $("#chat-dot").classList.toggle("hidden", !(bellItems.some(x => x.isNew && x.msg && new Date(x.at) > new Date(me.client_chat_seen_at || 0)) && tab !== "chat"));
   $("#tb-chat-dot").classList.toggle("hidden", $("#chat-dot").classList.contains("hidden"));
   document.title = (n ? `(${n}) ` : "") + document.title.replace(/^\(\d+\) /, "");
 }
@@ -805,6 +805,12 @@ async function loadClients(){
 /* admin has read this client's chat */
 let booted = false;
 function seenClient(){
+  if (booted && !isAdmin() && me && tab === "chat" && !document.hidden) {
+    // client read their chat: resets the "one email per unread batch" rule
+    me.client_chat_seen_at = new Date().toISOString();
+    sb.from("profiles").update({ client_chat_seen_at: me.client_chat_seen_at }).eq("id", me.id).then(() => {});
+    return;
+  }
   if (!booted || !isAdmin() || !current || tab !== "chat") return;
   const had = newFrom.delete(current.id);
   current.admin_seen_at = new Date().toISOString();
@@ -824,7 +830,7 @@ function selectClient(id){
   if (tab === "summary") loadSummary();
   if (channel) sb.removeChannel(channel);
   channel = sb.channel("msgs-"+id).on("postgres_changes",
-    { event:"INSERT", schema:"public", table:"messages", filter:`client_id=eq.${id}` }, () => { loadMessages(); if (!isAdmin()) loadBell(); else seenClient(); }).subscribe();
+    { event:"INSERT", schema:"public", table:"messages", filter:`client_id=eq.${id}` }, () => { loadMessages(); if (!isAdmin()) loadBell(); seenClient(); }).subscribe();
 }
 
 function renderStatus(){
@@ -1405,6 +1411,7 @@ $("#f-invite").onsubmit = async e => {
   await loadClients();
   setTimeout(() => $("#invite-modal").classList.add("hidden"), 900);
 };
+document.addEventListener("visibilitychange", () => { if (!document.hidden) seenClient(); });
 
 boot();
 </script>
