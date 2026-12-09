@@ -341,7 +341,7 @@ header.lake{overflow:visible}
 @media (max-width:720px){.wcar{grid-auto-columns:88%;gap:16px}.pcar-head .pnav{display:none}.pcar-head{margin-bottom:22px}}
 /* ---- package folder tabs ---- */
 .folder{max-width:820px;margin-inline:auto}
-.ftabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-top:12px;position:relative;z-index:2}
+.ftabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding-top:12px;position:relative;z-index:2}
 .ftab{position:relative;display:flex;align-items:center;justify-content:center;min-height:56px;text-align:center;border:1px solid var(--line);border-bottom:0;border-radius:18px 18px 0 0;padding:12px 22px;background:var(--band);color:var(--muted);font:700 1rem var(--f-body);cursor:pointer;transition:background-color .3s ease,color .3s ease,box-shadow .3s ease}
 .ftab:hover{color:var(--ink)}
 .ftab[aria-selected="true"]{background:var(--card);color:var(--ink);box-shadow:0 -10px 24px -12px var(--tint)}
@@ -361,7 +361,7 @@ header.lake{overflow:visible}
 .fdots{margin-top:16px}
 @media (max-width:720px){
   .ftabs{gap:4px}
-  .ftab{padding:10px 6px;font-size:.92rem;min-height:52px;border-radius:14px 14px 0 0}
+  .ftab{padding:8px 4px;font-size:.84rem;line-height:1.15;min-height:52px;border-radius:12px 12px 0 0}
   .ftab-badge{font-size:.56rem;padding:2px 7px;top:-10px}
   .fbody{border-radius:0 0 24px 24px}
   .fpanel{grid-template-columns:1fr;padding:24px 22px 26px}
@@ -369,6 +369,7 @@ header.lake{overflow:visible}
   .fpanel .fp-cta{grid-row:auto;order:5;justify-self:stretch;text-align:center}
 }
 @media (prefers-reduced-motion:reduce){.ftab,.fpanel,.fpanel.on{transition:none}}
+.pkg-note{text-align:center;margin-top:14px;color:var(--muted);font-size:.95rem}.pkg-note b{color:var(--ink)}
 /* ---- general phone polish ---- */
 html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}}
 @media (max-width:720px){.hero-side{display:none}}
@@ -504,25 +505,32 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
     <div class="wrap">
       <div class="head"><p class="mono">Packages</p><h2>Simple packages, flat prices</h2><p>Pick a starting point. We'll adjust it to fit your business at our first chat. Every site is desktop and mobile friendly and comes with your own client portal.</p></div>
       <div class="folder" id="folder">
-        <div class="ftabs" role="tablist" aria-label="Website packages"><button type="button" role="tab" class="ftab" id="ft0" aria-controls="fp0" aria-selected="false" tabindex="-1">Starter</button><button type="button" role="tab" class="ftab" id="ft1" aria-controls="fp1" aria-selected="true" tabindex="0">Standard<span class="ftab-badge">Best value</span></button><button type="button" role="tab" class="ftab" id="ft2" aria-controls="fp2" aria-selected="false" tabindex="-1">Online store</button></div>
+        <div class="ftabs" role="tablist" aria-label="Website packages"><button type="button" role="tab" class="ftab" id="ft0" aria-controls="fp0" aria-selected="false" tabindex="-1">Starter</button><button type="button" role="tab" class="ftab" id="ft1" aria-controls="fp1" aria-selected="true" tabindex="0">Growth<span class="ftab-badge">Best value</span></button><button type="button" role="tab" class="ftab" id="ft2" aria-controls="fp2" aria-selected="false" tabindex="-1">Online store</button><button type="button" role="tab" class="ftab" id="ft3" aria-controls="fp3" aria-selected="false" tabindex="-1">Custom</button></div>
         <div class="fbody" id="fbody"><div class="fstack">
 <div class="pkg fpanel" role="tabpanel" id="fp0" tabindex="0" aria-labelledby="ft0">
           <p class="mono">Starter</p>
-          <p class="price">$900 <small>starting at</small></p><a class="btn fp-cta" href="#contact">Book a free intro chat</a>
-          <ul><li>Up to 5 pages</li><li>Contact form</li><li>Desktop and mobile friendly design</li><li>Your own client portal for chat, files, and invoices</li><li>Built so customers can find you on Google</li></ul>
+          <p class="price">$800 <small>starting at</small></p><a class="btn fp-cta" href="#contact">Book a free intro chat</a>
+          <ul><li>Up to 5 pages</li><li>Contact form</li><li>Desktop and mobile friendly design</li><li>Your own client portal for chat, files, and invoices</li><li>Built so customers can find you on Google</li><li>Two rounds of changes</li></ul>
           </div>
 <div class="pkg fpanel on" role="tabpanel" id="fp1" tabindex="0" aria-labelledby="ft1">
-          <p class="mono">Standard</p>
-          <p class="price">$1,600 <small>starting at</small></p><a class="btn fp-cta" href="#contact">Book a free intro chat</a>
-          <ul><li>Everything in Starter</li><li>Up to 10 pages</li><li>Booking, quote, or order forms</li><li>Google Business Profile setup</li></ul>
+          <p class="mono">Growth</p>
+          <p class="price">$1,500 <small>starting at</small></p><a class="btn fp-cta" href="#contact">Book a free intro chat</a>
+          <ul><li>Everything in Starter</li><li>Up to 10 pages</li><li>One business system included: online booking, a quote form, or invoicing</li><li>Google Business Profile setup</li></ul>
           </div>
 <div class="pkg fpanel" role="tabpanel" id="fp2" tabindex="0" aria-labelledby="ft2">
           <p class="mono">Online store</p>
-          <p class="price">$2,500 <small>starting at</small></p><a class="btn fp-cta" href="#contact">Book a free intro chat</a>
-          <ul><li>Everything in Starter</li><li>Shop with secure checkout that you own</li><li>Up to 25 products added for you</li><li>Pickup, delivery, or shipping options</li><li>Google Business Profile setup</li><li>We show you how to add products yourself</li></ul>
+          <p class="price">$2,200 <small>starting at</small></p><a class="btn fp-cta" href="#contact">Book a free intro chat</a>
+          <ul><li>Everything in Growth</li><li>Shop with secure checkout that you own</li><li>Up to 25 products added from your photos</li><li>Pickup, delivery, or shipping options</li><li>We show you how to add products yourself</li></ul>
+          </div>
+<div class="pkg fpanel" role="tabpanel" id="fp3" tabindex="0" aria-labelledby="ft3">
+          <p class="mono">Custom build</p>
+          <p class="price">from $3,000 <small>quoted</small></p><a class="btn fp-cta" href="#contact">Tell us what you need</a>
+          <ul><li>Member logins and members-only areas</li><li>Custom portals and tools built around how you work</li><li>Chat rooms, or several business systems working together</li><li>Needs the Standard or Store care plan to stay secure</li></ul>
           </div>
         </div></div>
-        <div class="pdots fdots" id="fdots" aria-hidden="true"><i></i><i class="on"></i><i></i></div>
+        <div class="pdots fdots" id="fdots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i></div>
+      </div>
+      <p class="pkg-note"><b>Churches and nonprofits:</b> take 10% off any website package.</p>
       </div>
 
       <h3 class="sub-h">Monthly care plans</h3>
@@ -556,7 +564,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
             <li><span>Live chat box <small>customers message you right from your site</small></span><b>$100</b></li>
             <li><span>Fundraising progress bar <small>a live goal tracker for donations</small></span><b>$100</b></li>
             <li><span>Live stock levels <small>synced with your Shopify or Square store</small></span><b>$100</b></li>
-            <li><span>Online booking <small>customers pick an open time, no double bookings</small></span><b>$150 <small>included in Standard</small></b></li>
+            <li><span>Online booking <small>customers pick an open time, no double bookings</small></span><b>$150 <small>or included in Growth</small></b></li>
             <li><span>Instant quote calculator <small>visitors see a price range right away</small></span><b>$150</b></li>
             <li><span>Live wait time <small>update it from your phone</small></span><b>$150</b></li>
             <li><span>Daily specials board <small>change specials and sold-out items from your phone</small></span><b>$150</b></li>
@@ -566,7 +574,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
             <li><span>Custom chat room <small>built just for your site, with accounts and moderation</small></span><b>from $750 <small>+ upkeep</small></b></li>
           </ul></div>
       </div>
-      <p class="note">We work with businesses anywhere over video chat, phone, and your client portal. If you’re local, we’re happy to meet in person at no extra cost anywhere within 45 miles of Kalamazoo, which covers most of Southwest Michigan. Beyond that, travel is $0.70 per mile round trip, and trips that need an overnight stay are quoted up front. Custom chat rooms and custom features need ongoing upkeep to stay secure and running, so they require the Standard or Store care plan, and any outside service fees (like a chat database) are passed along at cost. A 50% deposit gets your project started, and the rest is due when your site goes live. Every project includes two rounds of changes.</p>
+      <p class="note">We work with businesses anywhere over video chat, phone, and your client portal. If you’re local, we’re happy to meet in person at no extra cost anywhere within 45 miles of Kalamazoo, which covers most of Southwest Michigan. Beyond that, travel is $0.70 per mile round trip, and trips that need an overnight stay are quoted up front. Custom chat rooms and custom features need ongoing upkeep to stay secure and running, so they require the Standard or Store care plan, and any outside service fees (like a chat database) are passed along at cost. A 50% deposit gets your project started, and the rest is due when your site goes live. Every project includes two rounds of changes. Bigger work outside a care plan is $50 an hour, quoted up front.</p>
     </div>
   </section>
 
@@ -621,7 +629,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
             <label for="c-town">City<input id="c-town" name="city" placeholder="e.g. Kalamazoo" autocomplete="address-level2"></label>
           </div>
           <label for="c-meet">How would you like to meet?<select id="c-meet" name="meeting" required><option value="" disabled selected>Select option</option><option>In person over coffee</option><option>Video chat</option><option>Phone call</option><option>Text chat</option></select></label>
-          <label for="c-pkg">What are you interested in?<select id="c-pkg" name="package"><option>Not sure yet</option><option>Starter website</option><option>Standard website</option><option>Online store</option><option>Website refresh</option><option>Business systems</option><option>Care plan</option><option>Google Business Profile</option></select></label>
+          <label for="c-pkg">What are you interested in?<select id="c-pkg" name="package"><option>Not sure yet</option><option>Starter website</option><option>Growth website</option><option>Custom build</option><option>Online store</option><option>Website refresh</option><option>Business systems</option><option>Care plan</option><option>Google Business Profile</option></select></label>
           <label for="c-msg">Tell us about your business<textarea id="c-msg" name="message" placeholder="What you do, and your current website if you have one"></textarea></label>
         </fieldset>
         <fieldset class="f-group" id="q-fields" disabled hidden>
