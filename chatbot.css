@@ -39,3 +39,15 @@ body:has(.owner-dock) .kc-panel{bottom:calc(142px + env(safe-area-inset-bottom,0
 .kc-m.noah{align-self:flex-start;background:var(--card);border:2px solid var(--pine);border-bottom-left-radius:5px}
 .kc-m.noah::before{content:attr(data-who);display:block;font-size:.72rem;font-weight:800;color:var(--pine);margin-bottom:2px}
 .kc-launch.kc-unread::after{content:attr(data-unread);position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d9443b;color:#fff;font:800 .72rem/20px var(--f-body);text-align:center;border:2px solid #fff}
+/* message-Noah form */
+.kc-start{display:flex;flex-direction:column;gap:6px;padding:14px;overflow-y:auto;flex:1;margin:0;border:0;box-shadow:none;background:transparent}
+.kc-start[hidden],.kc-panel .kc-form[hidden],.kc-log[hidden]{display:none}
+.kc-intro{margin:0 0 6px;font-size:.92rem;line-height:1.45;background:var(--band);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.kc-start label{font-size:.8rem;font-weight:700;margin-top:4px}
+.kc-start input,.kc-start textarea{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--birch);color:var(--ink);font:500 .92rem var(--f-body);resize:vertical}
+.kc-start input:focus,.kc-start textarea:focus{outline:2px solid var(--pine);outline-offset:0}
+.kc-err{margin:0;min-height:1em;color:#c0392b;font-size:.82rem}
+.kc-send{border:0;border-radius:999px;padding:12px 16px;background:var(--btn-grad);color:#fff;font:700 .95rem var(--f-body);cursor:pointer}
+.kc-send:disabled{opacity:.6;cursor:default}
+.kc-note{align-self:center;text-align:center;font-size:.8rem;color:var(--muted);max-width:90%}
+.kc-m.kc-failed{opacity:.5}
