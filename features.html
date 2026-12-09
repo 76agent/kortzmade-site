@@ -413,6 +413,27 @@ body{margin:0}
 .ac-in ul{list-style:none;margin:0;padding:0;display:grid;gap:4px;font-size:.82rem}
 .ac-in li{display:flex;justify-content:space-between;gap:8px;border-bottom:1px dashed var(--line);padding-bottom:3px}
 .ac-in .mini{justify-self:start}
+body{margin:0}
+/* ---- phone menu ---- */
+header.lake{overflow:visible}
+.menu-btn{display:none;align-items:center;gap:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 14px;font:700 .95rem var(--f-body);cursor:pointer;box-shadow:var(--shadow)}
+.menu-btn .mi{position:relative;width:18px;height:2px;background:currentColor;border-radius:2px;transition:background .2s}
+.menu-btn .mi::before,.menu-btn .mi::after{content:"";position:absolute;left:0;width:18px;height:2px;background:currentColor;border-radius:2px;transition:transform .2s}
+.menu-btn .mi::before{top:-6px}.menu-btn .mi::after{top:6px}
+.menu-btn[aria-expanded="true"] .mi{background:transparent}
+.menu-btn[aria-expanded="true"] .mi::before{transform:translateY(6px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .mi::after{transform:translateY(-6px) rotate(-45deg)}
+.menu-btn:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+.nav .nav-login{display:none}
+@media (max-width:720px){
+  .top{position:relative}
+  .menu-btn{display:inline-flex}
+  .nav.open{display:grid;gap:2px;position:absolute;top:calc(100% - 6px);right:0;left:0;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:8px;box-shadow:0 24px 50px var(--tint)}
+  .nav.open a{padding:13px 14px;border-radius:12px;font-size:1.05rem}
+  .nav.open a:hover,.nav.open a:focus-visible{background:var(--band);text-decoration:none}
+  .nav.open .nav-login{display:block;border-top:1px solid var(--line);border-radius:0 0 12px 12px;margin-top:4px;color:var(--pine)}
+}
+@media (prefers-reduced-motion:reduce){.menu-btn .mi,.menu-btn .mi::before,.menu-btn .mi::after{transition:none}}
 </style>
 
 </head>
@@ -423,7 +444,8 @@ body{margin:0}
       <a class="logo" href="index.html" aria-label="Kortz Made home">
         <span class="logo-word">Kortz <span class="logo-grad">Made</span></span>
       </a>
-      <nav class="nav"><a href="index.html#work">Work</a><a href="index.html#photos">Photos</a><a href="index.html#packages">Pricing</a><a href="index.html#how">How it works</a><a href="index.html#contact">Contact</a></nav>
+      <button type="button" class="menu-btn" aria-expanded="false" aria-controls="siteNav"><span class="mi" aria-hidden="true"></span>Menu</button>
+      <nav class="nav" id="siteNav"><a href="index.html#systems">Why us</a><a href="index.html#work">Work</a><a href="index.html#packages">Pricing</a><a href="index.html#how">How it works</a><a href="index.html#contact">Contact</a><a class="nav-login" href="/portal/">Client login</a></nav>
     </div>
   </div>
 </header>
@@ -682,7 +704,7 @@ body{margin:0}
 </main>
 
 
-<footer><div class="wrap"><span><span class="foot-logo">Kortz <span class="made">Made</span></span> · © 2026 · Kalamazoo, Michigan</span><span>Websites and photos for Michigan small businesses</span></div></footer>
+<footer><div class="wrap"><span><span class="foot-logo">Kortz <span class="made">Made</span></span> · © 2026 · Kalamazoo, Michigan</span><span>Websites made easy for small businesses · <a href="/portal/" style="color:inherit">Client login</a></span></div></footer>
 
 <script>
 /* always open the add-ons page at the top (unless a link points to a section) */
@@ -784,6 +806,16 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
 })();
 </script>
 
+<script>
+/* phone menu: open, close on link tap, outside tap, or Escape */
+(function(){var b=document.querySelector('.menu-btn'),n=document.getElementById('siteNav');if(!b||!n)return;
+function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');}
+b.addEventListener('click',function(e){e.stopPropagation();set(!n.classList.contains('open'));});
+n.addEventListener('click',function(e){if(e.target.closest('a'))set(false);});
+document.addEventListener('click',function(e){if(n.classList.contains('open')&&!n.contains(e.target))set(false);});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus();}});
+addEventListener('resize',function(){if(innerWidth>720)set(false);});})();
+</script>
 <script src="chatbot.js"></script>
 <script src="nohash.js"></script>
 <script src="editor.js"></script>

@@ -14,7 +14,7 @@
   panel.innerHTML='<div class="kc-head"><img src="noah.jpg" alt="" width="38" height="38"><div><b>Noah at Kortz Made</b><span><span class="kc-dot" aria-hidden="true"></span><span class="kc-status">Replies here or by email</span></span></div><button type="button" class="kc-x" aria-label="Close chat">✕</button></div>'+
     '<div class="kc-log" role="log" aria-live="polite"></div>'+
     '<form class="kc-start" novalidate>'+
-      '<p class="kc-intro">Hi! Send me a message about your website, photos or pricing. I\'ll reply right here, and I\'ll email you my answer too in case you\'ve stepped away.</p>'+
+      '<p class="kc-intro">Hi! Send me a message about your website, pricing, or how we work. I\'ll reply right here, and I\'ll email you my answer too in case you\'ve stepped away.</p>'+
       '<label for="kcName">Your name</label><input id="kcName" autocomplete="name" maxlength="100" required>'+
       '<label for="kcEmail">Email</label><input id="kcEmail" type="email" autocomplete="email" maxlength="200" required>'+
       '<label for="kcMsg">Message</label><textarea id="kcMsg" rows="4" maxlength="2000" required placeholder="What can I help with?"></textarea>'+
