@@ -37,6 +37,7 @@ body:has(.owner-dock) .kc-panel{bottom:calc(142px + env(safe-area-inset-bottom,0
 .kc-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* live chat with Noah */
 .kc-m.noah{align-self:flex-start;background:var(--card);border:2px solid var(--pine);border-bottom-left-radius:5px}
+.kc-link{display:block;margin:8px 0 2px;padding:9px 14px;border-radius:10px;background:var(--pine);color:#fff!important;font-weight:700;text-decoration:none;text-align:center;line-height:1.25}.kc-link:hover{filter:brightness(1.1)}.kc-link small{display:block;font-weight:400;font-size:.72rem;opacity:.85}
 .kc-m.noah::before{content:attr(data-who);display:block;font-size:.72rem;font-weight:800;color:var(--pine);margin-bottom:2px}
 .kc-launch.kc-unread::after{content:attr(data-unread);position:absolute;top:-6px;right:-4px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#d9443b;color:#fff;font:800 .72rem/20px var(--f-body);text-align:center;border:2px solid #fff}
 /* message-Noah form */

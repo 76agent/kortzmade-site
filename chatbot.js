@@ -26,7 +26,8 @@
   var log=panel.querySelector('.kc-log'), start=panel.querySelector('.kc-start'), form=panel.querySelector('.kc-form'), inp=panel.querySelector('#kcIn'), err=panel.querySelector('.kc-err');
   var chat=null, seen={}, lastAt=null, pollT=null, unread=0;
 
-  function add(txt,who){ var m=document.createElement('div'); m.className='kc-m '+who; m.textContent=txt; if(who==='noah') m.setAttribute('data-who','Noah'); log.appendChild(m); log.scrollTop=log.scrollHeight; return m; }
+  function linkify(m,txt){ var parts=String(txt).split(/(https?:\/\/[^\s<>"']+)/g); m.textContent=''; for(var i=0;i<parts.length;i++){ if(i%2===0){ if(parts[i].replace(/^[.,!?;:)\]\s]+$/,'')) m.appendChild(document.createTextNode(parts[i])); continue; } var url=parts[i].replace(/[.,!?;:)\]]+$/,''), host='', label='Open link'; try{ var u=new URL(url); host=u.hostname.replace(/^www\./,''); if(u.searchParams.get('invite')) label='Create your account'; }catch(_){} var a=document.createElement('a'); a.className='kc-link'; a.href=url; a.target='_blank'; a.rel='noopener noreferrer'; a.textContent=label; if(host){ var sm=document.createElement('small'); sm.textContent=host; a.appendChild(sm); } m.appendChild(a); } }
+  function add(txt,who){ var m=document.createElement('div'); m.className='kc-m '+who; if(who==='noah') linkify(m,txt); else m.textContent=txt; if(who==='noah') m.setAttribute('data-who','Noah'); log.appendChild(m); log.scrollTop=log.scrollHeight; return m; }
   function note(txt){ var m=document.createElement('div'); m.className='kc-note'; m.textContent=txt; log.appendChild(m); log.scrollTop=log.scrollHeight; }
   function rpc(fn,args){ return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(args)})
     .then(function(r){ if(!r.ok) return r.text().then(function(t){ throw new Error(t); }); return r.json(); }); }
