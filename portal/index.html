@@ -111,6 +111,14 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .ico img{width:100%;height:100%;object-fit:cover}
 .info{flex:1}.info b{display:block;font-weight:600;overflow-wrap:anywhere}.info small{color:var(--muted);font-size:13px}
 .acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.f-filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 4px}
+.f-chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 14px;font-size:14px;cursor:pointer;color:var(--soil);min-height:36px}
+.f-chip b{font-weight:700;margin-left:4px;opacity:.7}.f-chip.on{background:var(--leaf);border-color:var(--leaf);color:#fff}.f-chip.on b{opacity:1}
+.f-chip.live-chip{border-color:#9fd0ac}.f-chip.live-chip.on{background:#1f8a4c;border-color:#1f8a4c}
+.live-badge{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;background:#1f8a4c;border-radius:999px;padding:2px 9px;margin-left:6px;vertical-align:2px;white-space:nowrap}
+.from-tag{display:inline-block;font-size:11px;font-weight:700;border-radius:999px;padding:1px 8px;margin-right:6px;background:#eef3fb;color:#2f5f8f}.from-tag.noah{background:#fff1e3;color:#b0560e}
+.btn.live-on{background:#1f8a4c;color:#fff;border-color:#1f8a4c}
+.item.is-live{background:linear-gradient(90deg,#eef8f1,transparent 70%)}
 .note-card{padding:16px 4px;border-bottom:1px solid var(--line)}
 .note-card:last-child{border-bottom:0}
 .note-card p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
@@ -357,7 +365,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
       <button class="nav hidden" id="nav-summary" data-tab="summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Overview</button>
       <button class="nav on" data-tab="chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat<span class="rdot hidden" id="chat-dot"></span></button>
       <button class="nav" data-tab="notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Notes<span class="count hidden" id="todo-count"></span></button>
-      <button class="nav" data-tab="upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Upload</button>
+      <button class="nav" data-tab="upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Files</button>
       <button class="nav" data-tab="invoices"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Invoices<span class="count hidden" id="due-count"></span></button>
       <button class="nav" data-tab="project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Project info</button>
     </nav>
@@ -433,7 +441,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
       </section>
 
       <section id="t-upload" class="hidden">
-        <div class="head"><h1>Upload</h1><p>Photos, logos and documents for your site. Up to 50 MB each.</p></div>
+        <div class="head"><h1>Files</h1><p id="files-sub">Everything shared for this project, from both sides. Photos, logos and documents up to 50 MB each.</p></div>
         <div class="panel">
           <div class="drop" id="drop">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
@@ -442,6 +450,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
           </div>
           <input type="file" id="file-input" multiple class="hidden">
           <div class="progress" id="up-progress"></div>
+          <div class="f-filters" id="f-filters"></div>
           <div class="list" id="file-list"></div>
         </div>
       </section>
@@ -741,6 +750,7 @@ function selectClient(id){
   syncMain();
   if (isAdmin()) { $("#client-select").value = id; seenClient(); markClients(); }
   renderStatus();
+  fFilter = "all";
   loadMessages(); loadNotes(); loadFiles(); loadLinks(); loadArchive();
   if (tab === "summary") loadSummary();
   if (channel) sb.removeChannel(channel);
@@ -1103,23 +1113,48 @@ $("#f-note").onsubmit = async e => {
 };
 
 /* upload */
+let fFilter = "all";
 async function loadFiles(){
   const { data: all } = await sb.from("files").select("*").eq("client_id", current.id).order("created_at",{ascending:false});
-  const data = (all || []).filter(f => !f.archived_at);
+  const files = (all || []).filter(f => !f.archived_at);
   const list = $("#file-list");
-  if (!data?.length) { list.innerHTML = '<div class="empty">No files yet.</div>'; return; }
+  const isNoah = f => isAdmin() ? f.uploaded_by === me.id : f.uploaded_by !== me.id;
+  const who = isAdmin() ? (current.full_name || "client").split(" ")[0] : "you";
+  const groups = [
+    ["all", "All", files],
+    ["client", isAdmin() ? `From ${who}` : "From you", files.filter(f => !isNoah(f))],
+    ["noah", isAdmin() ? "From you" : "From Noah", files.filter(isNoah)],
+    ["live", "✓ On live site", files.filter(f => f.live_at)],
+  ];
+  $("#f-filters").innerHTML = files.length ? groups.map(([k, l, g]) => `<button class="f-chip ${k === "live" ? "live-chip" : ""} ${fFilter === k ? "on" : ""}" data-ff="${k}">${l}<b>${g.length}</b></button>`).join("") : "";
+  $$("[data-ff]").forEach(b => b.onclick = () => { fFilter = b.dataset.ff; loadFiles(); });
+  $("#files-sub").textContent = isAdmin()
+    ? "Everything shared for this project, from both sides. Mark what's used on their live website."
+    : "Everything shared for this project, from both sides. Green ones are on your live website.";
+  const data = (groups.find(g => g[0] === fFilter) || groups[0])[2];
+  if (!files.length) { list.innerHTML = '<div class="empty">No files yet.</div>'; return; }
+  if (!data.length) { list.innerHTML = `<div class="empty">${fFilter === "live" ? (isAdmin() ? "Nothing marked as on the live site yet. Tap “Mark live” on a file." : "Nothing on your live site yet.") : "No files here."}</div>`; return; }
   const imgs = data.filter(f => (f.mime||"").startsWith("image/")).map(f => f.path);
   const thumbs = {};
   if (imgs.length) { const { data: s } = await sb.storage.from(BUCKET).createSignedUrls(imgs, 600); (s||[]).forEach(x => thumbs[x.path] = x.signedUrl); }
   list.innerHTML = data.map(f => {
     const ext = (f.name.split(".").pop() || "file").slice(0,4).toUpperCase();
-    const mine = f.uploaded_by === me.id, by = mine ? "You" : (isAdmin() ? "Client" : "Kortz Made");
-    return `<div class="item"><div class="ico">${thumbs[f.path] ? `<img src="${esc(thumbs[f.path])}" alt="">` : esc(ext)}</div>
-      <div class="info"><b>${esc(f.name)}</b><small>${by} · ${size(f.size||0)} · ${when(f.created_at)}</small></div>
-      <div class="acts"><button class="btn ghost small" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">Download</button>
+    const mine = f.uploaded_by === me.id, noah = isNoah(f);
+    const from = `<span class="from-tag ${noah ? "noah" : ""}">${noah ? (isAdmin() ? "You" : "Noah") : (isAdmin() ? esc(who) : "You")}</span>`;
+    const live = f.live_at ? '<span class="live-badge" title="Used on the live website">✓ On live site</span>' : "";
+    return `<div class="item ${f.live_at ? "is-live" : ""}"><div class="ico">${thumbs[f.path] ? `<img src="${esc(thumbs[f.path])}" alt="">` : esc(ext)}</div>
+      <div class="info"><b>${esc(f.name)}${live}</b><small>${from}${size(f.size||0)} · ${when(f.created_at)}${f.live_at ? " · live since " + day(f.live_at) : ""}</small></div>
+      <div class="acts">${isAdmin() ? `<button class="btn small ${f.live_at ? "live-on" : "ghost"}" data-live="${esc(f.id)}" data-on="${f.live_at ? 1 : 0}" title="${f.live_at ? "Tap if it's no longer on the site" : "Tap when this is used on their website"}">${f.live_at ? "✓ Live" : "Mark live"}</button>` : ""}
+      <button class="btn ghost small" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">Download</button>
       ${(mine || isAdmin()) ? `<button class="btn danger small" data-del="${esc(f.id)}" data-path="${esc(f.path)}">Delete</button>` : ""}</div></div>`;
   }).join("");
   bindDownloads("#file-list");
+  $$("[data-live]").forEach(b => b.onclick = async () => {
+    b.disabled = true;
+    const { error } = await sb.from("files").update({ live_at: b.dataset.on === "1" ? null : new Date().toISOString() }).eq("id", b.dataset.live);
+    if (error) { b.disabled = false; return alert(error.message); }
+    loadFiles();
+  });
   $$("[data-del]").forEach(b => b.onclick = async () => {
     if (!confirm(isAdmin() ? "Move this file to Archive?" : "Delete this file?")) return;
     const { error } = await sb.rpc("archive_file", { fid: b.dataset.del });
