@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Kortz Made Client Portal</title>
+<link rel="manifest" href="/portal/manifest.webmanifest">
+<meta name="theme-color" content="#2f6b3f">
+<link rel="icon" type="image/png" sizes="192x192" href="/portal/icon-192.png">
+<link rel="apple-touch-icon" href="/portal/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Kortz Made">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -239,6 +247,12 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .inline{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:8px;align-items:end}
 .inv-form{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) 110px auto;gap:8px;align-items:end;margin-bottom:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .inv-form label,.inline label{margin-top:0}
+.getapp{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:var(--leaf);font-weight:600}
+.getapp svg{stroke:var(--leaf)}
+.app-steps{margin:12px 0 0;padding-left:20px}.app-steps li{margin:6px 0}
+.app-icon{width:56px;height:56px;border-radius:14px;display:block;margin-bottom:12px}
+.standalone .getapp-wrap{display:none!important}
+.shell.is-admin .side .brand .getapp-wrap{display:none}
 .modal-bg{position:fixed;inset:0;background:rgba(40,30,20,.4);display:grid;place-items:center;padding:16px;z-index:20}
 .modal{width:100%;max-width:420px;background:var(--card);border-radius:16px;padding:24px}
 
@@ -407,7 +421,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 
 <div id="v-app" class="shell hidden">
   <aside class="side">
-    <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small id="h-sub">Client portal</small></div><button class="linkbtn m-out" data-signout>Sign out</button></div>
+    <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small id="h-sub">Client portal</small></div><span style="display:flex;gap:14px;align-items:center"><span class="getapp-wrap" style="margin-right:16px"><button class="linkbtn getapp" data-getapp>Get the app</button></span><button class="linkbtn m-out" data-signout style="white-space:nowrap">Sign out</button></span></div>
     <button class="nav ov-nav hidden" id="nav-overview" data-tab="overview" title="All clients"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
     <div class="side-label hidden" id="lbl-clients">Clients</div>
     <div class="picker hidden" id="picker">
@@ -428,6 +442,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
     <div class="side-foot">
       <div class="who" id="h-who"></div>
       <div class="row2"><span class="stagepill" id="h-stage"></span><button class="linkbtn" data-signout>Sign out</button></div>
+      <div class="getapp-wrap" style="margin-top:10px"><button class="linkbtn getapp" data-getapp><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Get the app</button></div>
     </div>
   </aside>
 
@@ -565,9 +580,20 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
   <button class="nav" data-tab="invoices"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Invoices</button>
   <button class="nav" data-tab="project"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Project info</button>
   <button class="nav" data-tab="archive"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive</button>
+  <button class="nav getapp-wrap" data-getapp><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Get the app</button>
   <button class="nav" data-signout><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Sign out</button>
 </div></div>
 <div class="drop-overlay hidden" id="drop-overlay"><div>Drop to upload<small id="drop-who">Files go to this project</small></div></div>
+
+<div class="modal-bg hidden" id="app-modal">
+  <div class="modal">
+    <img class="app-icon" src="/portal/apple-touch-icon.png" alt="">
+    <h2>Get the Kortz Made app</h2>
+    <p class="muted" style="margin:8px 0 0">Put the portal on your home screen or desktop. It opens in its own window and works just like this page.</p>
+    <div id="app-how"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button type="button" class="btn ghost" id="app-close">Close</button><button type="button" class="btn hidden" id="app-install">Install</button></div>
+  </div>
+</div>
 
 <div class="modal-bg hidden" id="invite-modal">
   <form class="modal" id="f-invite">
@@ -584,6 +610,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
   </form>
 </div>
 
+<script>if ("serviceWorker" in navigator) navigator.serviceWorker.register("/portal/sw.js", {scope: "/portal/"}).catch(() => {});</script>
 <script>
 const SUPABASE_URL = "https://yxqpkjsjezgqsyupobjb.supabase.co";
 const SUPABASE_KEY = "sb_publishable_AvpGlCMgolM-dYVXorooVg_zNkhl42n";
@@ -1079,6 +1106,30 @@ $("#sc-archive").onclick = async () => {
   loadSiteChats();
 };
 $$(".nav[data-tab]").forEach(t => t.onclick = () => { openTab(t.dataset.tab); $("#more-sheet").classList.add("hidden"); if (window.innerWidth <= 760) window.scrollTo(0, 0); });
+/* "Get the app": installs the portal as an app (home screen / desktop) */
+let installEvt = null;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+if (isStandalone()) document.documentElement.classList.add("standalone");
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); installEvt = e; });
+addEventListener("appinstalled", () => { installEvt = null; $("#app-modal").classList.add("hidden"); });
+function openGetApp(){
+  const ua = navigator.userAgent, ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  const safariMac = /Macintosh/.test(ua) && /Safari/.test(ua) && !/Chrome|Chromium|Edg\//.test(ua) && !ios;
+  let how;
+  if (installEvt) how = `<p style="margin:14px 0 0">Tap <b>Install</b> below.</p>`;
+  else if (ios) how = `<ol class="app-steps"><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button (the square with the arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>`;
+  else if (safariMac) how = `<ol class="app-steps"><li>In Safari's menu bar, click <b>File</b>.</li><li>Click <b>Add to Dock</b>, then <b>Add</b>.</li></ol>`;
+  else how = `<ol class="app-steps"><li>Open this page in <b>Chrome</b> or <b>Edge</b>.</li><li>Click the install icon at the right end of the address bar, or open the browser menu and choose <b>Install Kortz Made</b> (on Android: <b>Add to Home screen</b>).</li></ol>`;
+  $("#app-how").innerHTML = how;
+  $("#app-install").classList.toggle("hidden", !installEvt);
+  $("#more-sheet").classList.add("hidden");
+  $("#app-modal").classList.remove("hidden");
+}
+$$("[data-getapp]").forEach(b => b.onclick = openGetApp);
+$("#app-close").onclick = () => $("#app-modal").classList.add("hidden");
+$("#app-modal").onclick = e => { if (e.target.id === "app-modal") $("#app-modal").classList.add("hidden"); };
+$("#app-install").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("#app-modal").classList.add("hidden"); };
+
 $("#tb-more").onclick = () => $("#more-sheet").classList.remove("hidden");
 $("#more-sheet").onclick = e => { if (e.target.id === "more-sheet") $("#more-sheet").classList.add("hidden"); };
 $("#sc-back").onclick = () => { scOpen = null; $(".sc-wrap").classList.remove("has-open"); $("#sc-open").classList.add("hidden"); $("#sc-empty").classList.remove("hidden"); loadSiteChats(); };
