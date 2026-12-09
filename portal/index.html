@@ -305,6 +305,13 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
   input,select,textarea{font-size:16px}
 }
 
+.thumb-btn{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}.thumb-btn img{width:100%;height:100%;object-fit:cover;display:block}
+.viewer{position:fixed;inset:0;z-index:1000;background:rgba(10,14,10,.97);backdrop-filter:blur(6px);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:62px 16px 16px}
+.viewer.hidden{display:none}
+.viewer #vw-img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.vw-bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
+.vw-bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.vw-x{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1223,13 +1230,17 @@ async function loadFiles(){
     const mine = f.uploaded_by === me.id, noah = isNoah(f);
     const from = `<span class="from-tag ${noah ? "noah" : ""}">${noah ? (isAdmin() ? "You" : "Noah") : (isAdmin() ? esc(who) : "You")}</span>`;
     const live = f.live_at ? '<span class="live-badge" title="Used on the live website">✓ On live site</span>' : "";
-    return `<div class="item ${f.live_at ? "is-live" : ""}"><div class="ico">${thumbs[f.path] ? `<img src="${esc(thumbs[f.path])}" alt="">` : esc(ext)}</div>
+    return `<div class="item ${f.live_at ? "is-live" : ""}"><div class="ico">${thumbs[f.path] ? `<button class="thumb-btn" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}" title="View larger"><img src="${esc(thumbs[f.path])}" alt=""></button>` : esc(ext)}</div>
       <div class="info"><b>${esc(f.name)}${live}</b><small>${from}${size(f.size||0)} · ${when(f.created_at)}${f.live_at ? " · live since " + day(f.live_at) : ""}</small></div>
       <div class="acts">${isAdmin() ? `<button class="btn small ${f.live_at ? "live-on" : "ghost"}" data-live="${esc(f.id)}" data-on="${f.live_at ? 1 : 0}" title="${f.live_at ? "Tap if it's no longer on the site" : "Tap when this is used on their website"}">${f.live_at ? "✓ Live" : "Mark live"}</button>` : ""}
+      ${thumbs[f.path] ? `<button class="btn ghost small" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}">View</button>` : ""}
+      ${isAdmin() && thumbs[f.path] ? `<button class="btn ghost small" data-copyimg="${esc(thumbs[f.path])}" title="Copy the picture so you can paste it into Claude or anywhere else">Copy image</button>` : ""}
       <button class="btn ghost small" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">Download</button>
       ${(mine || isAdmin()) ? `<button class="btn danger small" data-del="${esc(f.id)}" data-path="${esc(f.path)}">Delete</button>` : ""}</div></div>`;
   }).join("");
   bindDownloads("#file-list");
+  $$("[data-copyimg]").forEach(b => b.onclick = () => copyImage(b));
+  $$("#file-list [data-view]").forEach(b => b.onclick = () => openViewer(b.dataset.view, b.dataset.name));
   $$("[data-live]").forEach(b => b.onclick = async () => {
     b.disabled = true;
     const { error } = await sb.from("files").update({ live_at: b.dataset.on === "1" ? null : new Date().toISOString() }).eq("id", b.dataset.live);
@@ -1242,6 +1253,36 @@ async function loadFiles(){
     if (error) return alert(error.message);
     loadFiles(); loadArchive();
   });
+}
+/* Full-size picture viewer (no download). Tap outside, the X or Esc to close. */
+function openViewer(src, name){
+  let v = document.getElementById("viewer");
+  if (!v) {
+    v = document.createElement("div"); v.id = "viewer"; v.className = "viewer hidden";
+    v.innerHTML = '<div class="vw-bar"><b id="vw-name"></b><span class="vw-acts"></span><button class="vw-x" aria-label="Close">✕</button></div><img id="vw-img" alt="">';
+    document.body.appendChild(v);
+    v.onclick = e => { if (e.target === v || e.target.classList.contains("vw-x")) v.classList.add("hidden"); };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") v.classList.add("hidden"); });
+  }
+  document.getElementById("vw-name").textContent = name || "";
+  document.getElementById("vw-img").src = src;
+  v.querySelector(".vw-acts").innerHTML = isAdmin() ? `<button class="btn small" data-copyimg="${esc(src)}">Copy image</button>` : "";
+  const c = v.querySelector("[data-copyimg]"); if (c) c.onclick = () => copyImage(c);
+  v.classList.remove("hidden");
+}
+/* Copy a picture to the clipboard as PNG (the format every app accepts when pasting).
+   The ClipboardItem gets a promise right away so Safari/iPhone keeps the tap's permission. */
+function copyImage(b){
+  const label = b.textContent, done = t => { b.textContent = t; setTimeout(() => b.textContent = label, 1800); };
+  const png = fetch(b.dataset.copyimg).then(r => r.blob()).then(blob => new Promise((ok, bad) => {
+    const img = new Image(), url = URL.createObjectURL(blob);
+    img.onload = () => { const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+      c.getContext("2d").drawImage(img, 0, 0); URL.revokeObjectURL(url); c.toBlob(x => x ? ok(x) : bad(new Error("convert")), "image/png"); };
+    img.onerror = () => bad(new Error("load")); img.src = url;
+  }));
+  if (!navigator.clipboard || !window.ClipboardItem) return done("Use Download");
+  navigator.clipboard.write([new ClipboardItem({ "image/png": png })])
+    .then(() => done("✓ Copied!")).catch(() => done("Use Download"));
 }
 function bindDownloads(scope){
   document.querySelectorAll(scope + " [data-dl]").forEach(b => b.onclick = async () => {
