@@ -69,6 +69,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .sl-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
 .sl-item>div{flex:1;min-width:0}.sl-item b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.sl-item small{color:var(--muted);font-size:13px}
 .linkbtn.danger{color:var(--danger)}
+.sl-msg{font-size:13px;color:var(--leaf);background:var(--sprout);border-radius:10px;padding:8px 10px;margin-top:8px;line-height:1.35}.sl-msg input{margin-top:6px;font-size:12px;padding:6px 8px}
 nav{display:flex;flex-direction:column;gap:2px}
 .nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:500;color:var(--ink);text-align:left;min-height:44px}
 .nav svg{flex:none;stroke:var(--muted)}
@@ -350,6 +351,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
       <select id="client-select" aria-label="Client"></select>
       <div class="pick-unread hidden" id="pick-unread"></div>
       <div class="inv-row"><button class="linkbtn" id="b-invite">+ Invite a client</button><button class="linkbtn" id="b-link">Sign-up link</button></div>
+      <div class="sl-msg hidden" id="sl-msg"></div>
     </div>
     <nav id="nav">
       <button class="nav hidden" id="nav-summary" data-tab="summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Overview</button>
@@ -484,30 +486,6 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 </div>
 
 <div class="drop-overlay hidden" id="drop-overlay"><div>Drop to upload<small id="drop-who">Files go to this project</small></div></div>
-
-<div class="modal-bg hidden" id="slink-modal">
-  <form class="modal" id="f-slink">
-    <h2>Sign-up link</h2>
-    <p style="color:var(--muted);margin:6px 0 0">Paste it in a text, chat or email. It works for one person, one time, and expires in 7 days.</p>
-    <div id="sl-make">
-      <label for="sl-label">Who's it for? <span style="color:var(--muted);font-weight:400">(optional, only you see this)</span></label><input id="sl-label" maxlength="80" placeholder="e.g. Emily at Park Dental">
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
-        <button type="button" class="btn ghost" data-close-slink>Close</button>
-        <button class="btn">Create link</button>
-      </div>
-    </div>
-    <div id="sl-done" class="hidden">
-      <label for="sl-out">Your link</label>
-      <div class="sl-copy"><input id="sl-out" readonly><button type="button" class="btn" id="b-sl-copy">Copy</button></div>
-      <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px">
-        <button type="button" class="btn ghost" id="b-sl-another">Make another</button>
-        <button type="button" class="btn ghost" data-close-slink>Done</button>
-      </div>
-    </div>
-    <div class="msg" id="m-slink"></div>
-    <div id="sl-open"></div>
-  </form>
-</div>
 
 <div class="modal-bg hidden" id="invite-modal">
   <form class="modal" id="f-invite">
@@ -1238,7 +1216,7 @@ fi.onchange = () => { if (fi.files.length) upload([...fi.files]); fi.value = "";
 const overlay = $("#drop-overlay");
 let dragDepth = 0;
 const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
-const canDrop = () => !$("#v-app").classList.contains("hidden") && current && $("#invite-modal").classList.contains("hidden") && $("#slink-modal").classList.contains("hidden");
+const canDrop = () => !$("#v-app").classList.contains("hidden") && current && $("#invite-modal").classList.contains("hidden");
 const hideOverlay = () => { dragDepth = 0; overlay.classList.add("hidden"); };
 window.addEventListener("dragenter", e => {
   if (!hasFiles(e) || !canDrop()) return;
@@ -1282,34 +1260,23 @@ $("#f-link").onsubmit = async e => {
   e.target.reset(); loadLinks();
 };
 
-/* sign-up links */
-const LINK_BASE = HOME + "?invite=";
-async function loadOpenLinks(){
-  const { data } = await sb.from("invite_links").select("*").order("created_at", { ascending: false });
-  const now = Date.now(), open = (data || []).filter(l => !l.used_at && !l.revoked_at && new Date(l.expires_at) > now);
-  $("#sl-open").innerHTML = open.length ? `<div class="sl-list"><div class="side-label" style="margin:18px 0 6px">Unused links</div>${open.map(l => `<div class="sl-item"><div><b>${esc(l.label || "No name")}</b><small>Expires ${day(l.expires_at)}</small></div><button type="button" class="linkbtn" data-sl-copy="${esc(l.token)}">Copy</button><button type="button" class="linkbtn danger" data-sl-revoke="${esc(l.token)}">Turn off</button></div>`).join("")}</div>` : "";
-}
-function linkReset(){ $("#f-slink").reset(); say($("#m-slink"), ""); $("#sl-make").classList.remove("hidden"); $("#sl-done").classList.add("hidden"); }
+/* sign-up link: one click makes a one-time link (expires in 7 days) and copies it */
 async function copyText(t){ try { await navigator.clipboard.writeText(t); return true; } catch { return false; } }
-$("#b-link").onclick = () => { linkReset(); $("#slink-modal").classList.remove("hidden"); loadOpenLinks(); setTimeout(() => $("#sl-label").focus(), 50); };
-$$("[data-close-slink]").forEach(b => b.onclick = () => $("#slink-modal").classList.add("hidden"));
-$("#b-sl-another").onclick = () => { linkReset(); $("#sl-label").focus(); };
-$("#f-slink").onsubmit = async e => {
-  e.preventDefault();
-  if (!$("#sl-done").classList.contains("hidden")) return;
-  const m = $("#m-slink"); say(m, "Creating…", true);
-  const { data: token, error } = await sb.rpc("create_invite_link", { p_label: $("#sl-label").value.trim() || null });
-  if (error || !token) return say(m, error ? error.message : "Couldn't create a link. Try again.");
-  $("#sl-out").value = LINK_BASE + token;
-  $("#sl-make").classList.add("hidden"); $("#sl-done").classList.remove("hidden");
-  say(m, (await copyText(LINK_BASE + token)) ? "Copied! Paste it in a text, chat or email." : "Link ready. Tap Copy.", true);
-  loadOpenLinks();
-};
-$("#b-sl-copy").onclick = async () => { $("#sl-out").select(); say($("#m-slink"), (await copyText($("#sl-out").value)) ? "Copied!" : "Press Cmd+C to copy.", true); };
-$("#sl-open").onclick = async e => {
-  const c = e.target.closest("[data-sl-copy]"), r = e.target.closest("[data-sl-revoke]");
-  if (c) say($("#m-slink"), (await copyText(LINK_BASE + c.dataset.slCopy)) ? "Copied!" : LINK_BASE + c.dataset.slCopy, true);
-  if (r && confirm("Turn off this link? Nobody will be able to use it.")) { await sb.from("invite_links").update({ revoked_at: new Date().toISOString() }).eq("token", r.dataset.slRevoke); say($("#m-slink"), "Link turned off.", true); loadOpenLinks(); }
+let slTimer = null;
+$("#b-link").onclick = async () => {
+  const btn = $("#b-link"), box = $("#sl-msg");
+  if (btn.disabled) return;
+  btn.disabled = true; btn.textContent = "Making link…";
+  const { data: token, error } = await sb.rpc("create_invite_link", { p_label: null });
+  btn.disabled = false;
+  if (error || !token) { btn.textContent = "Sign-up link"; return alert(error ? error.message : "Couldn't make a link. Try again."); }
+  const url = HOME + "?invite=" + token, copied = await copyText(url);
+  btn.textContent = copied ? "✓ Copied!" : "Sign-up link";
+  box.innerHTML = copied ? "Link copied. Paste it in a text or email. It works once and expires in 7 days."
+    : `Copy this link (works once, expires in 7 days):<input readonly value="${esc(url)}" onclick="this.select()">`;
+  box.classList.remove("hidden");
+  clearTimeout(slTimer);
+  slTimer = setTimeout(() => { btn.textContent = "Sign-up link"; if (copied) box.classList.add("hidden"); }, copied ? 6000 : 60000);
 };
 
 /* invite */
