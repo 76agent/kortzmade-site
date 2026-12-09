@@ -1,0 +1,603 @@
+<title>Kortz Made</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%22%20stop-color%3D%22%23ff7a1f%22/%3E%3Cstop%20offset%3D%221%22%20stop-color%3D%22%231fa35a%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2216%22%20fill%3D%22url%28%23g%29%22/%3E%3Ctext%20x%3D%2232%22%20y%3D%2242%22%20text-anchor%3D%22middle%22%20font-family%3D%22Arial%20Black%2CArial%2Csans-serif%22%20font-weight%3D%22900%22%20font-size%3D%2226%22%20fill%3D%22%23fff%22%3EKM%3C/text%3E%3C/svg%3E">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style id="ed-hold">main{visibility:hidden}</style><script>setTimeout(function(){var s=document.getElementById("ed-hold");if(s)s.remove()},1500)</script>
+<link rel="stylesheet" href="editor.css">
+<link rel="stylesheet" href="chatbot.css">
+<meta name="description" content="Websites with professional photos included, for small businesses across Michigan. Based in Kalamazoo. Meet over coffee, video chat, or phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+<style>
+/* Haze layout, Orange + Green colors below: soft lilac-to-blue-to-pink gradient hero, violet-to-blue gradient buttons, deep plum ink */
+:root{
+  --lake:#e4dcff; --lake-2:#d6e4ff; --pine:#6a45ff; --birch:#faf7ff; --paper:#ffffff;
+  --ink:#2a1f4d; --muted:#5d5480; --line:#e6defc; --sun:#ffe0f0; --soil:#5b3dff;
+  --on-lake:#2a1f4d; --card:#ffffff; --hero-btn-ink:#ffffff; --hero-em:#5b3dff; --foot:#2a1f4d; --on-foot:#e4dcff;
+  --mock-photo:#e4dcff; --mock-hill:#9b85ff; --mock-hill-2:#2a1f4d;
+  --band:#f3efff; --feat:#2a1f4d; --on-feat:#f3efff; --feat-label:#c9b8ff; --line-btn:#ffffff; --line-btn-ink:var(--ink);
+  --hero-grad:linear-gradient(135deg,#e4dcff 0%,#d6e4ff 55%,#ffe0f0 100%);
+  --btn-grad:linear-gradient(90deg,#7b5cff,#2b4cff); --hero-btn:var(--btn-grad);
+  --text-grad:linear-gradient(90deg,#6a45ff,#2b4cff 60%,#d63d8f);
+  --shadow:0 18px 40px rgba(123,92,255,.12); --btn-shadow:0 10px 24px rgba(75,76,255,.28); --tint:rgba(91,61,255,.22); --glow:rgba(255,160,210,.55);
+  --f-display:"Unbounded","Arial Black",Arial,sans-serif;
+  --f-script:"Unbounded","Arial Black",Arial,sans-serif;
+  --f-body:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --f-mono:"DM Sans","Helvetica Neue",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --lake:#1c1640; --lake-2:#16224d; --pine:#b9a6ff; --birch:#0f0c22; --paper:#17132e;
+  --ink:#ece8ff; --muted:#a7a0c9; --line:#2a2450; --sun:#4a2149; --soil:#c9b8ff;
+  --on-lake:#ece8ff; --card:#1b1636; --hero-btn-ink:#ffffff; --hero-em:#c9b8ff; --foot:#08061a; --on-foot:#d8d0ff;
+  --mock-photo:#2b2160; --mock-hill:#8f74ff; --mock-hill-2:#ece8ff;
+  --band:#141029; --feat:#2b2160; --on-feat:#ece8ff; --feat-label:#c9b8ff; --line-btn:var(--ink); --line-btn-ink:var(--birch);
+  --hero-grad:linear-gradient(135deg,#251b55 0%,#15214d 55%,#3b1a44 100%);
+  --btn-grad:linear-gradient(90deg,#7b5cff,#3a58ff); --hero-btn:var(--btn-grad);
+  --text-grad:linear-gradient(90deg,#c9b8ff,#8fa4ff 60%,#ff9fd0);
+  --shadow:0 18px 40px rgba(0,0,0,.35); --btn-shadow:0 10px 28px rgba(123,92,255,.35); --tint:rgba(123,92,255,.3); --glow:rgba(255,120,200,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --lake:#1c1640; --lake-2:#16224d; --pine:#b9a6ff; --birch:#0f0c22; --paper:#17132e;
+  --ink:#ece8ff; --muted:#a7a0c9; --line:#2a2450; --sun:#4a2149; --soil:#c9b8ff;
+  --on-lake:#ece8ff; --card:#1b1636; --hero-btn-ink:#ffffff; --hero-em:#c9b8ff; --foot:#08061a; --on-foot:#d8d0ff;
+  --mock-photo:#2b2160; --mock-hill:#8f74ff; --mock-hill-2:#ece8ff;
+  --band:#141029; --feat:#2b2160; --on-feat:#ece8ff; --feat-label:#c9b8ff; --line-btn:var(--ink); --line-btn-ink:var(--birch);
+  --hero-grad:linear-gradient(135deg,#251b55 0%,#15214d 55%,#3b1a44 100%);
+  --btn-grad:linear-gradient(90deg,#7b5cff,#3a58ff); --hero-btn:var(--btn-grad);
+  --text-grad:linear-gradient(90deg,#c9b8ff,#8fa4ff 60%,#ff9fd0);
+  --shadow:0 18px 40px rgba(0,0,0,.35); --btn-shadow:0 10px 28px rgba(123,92,255,.35); color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--birch);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--lake)}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;line-height:1.12;letter-spacing:-.02em;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.mono{font-family:var(--f-mono);font-size:.78rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.btn{display:inline-block;background:var(--hero-btn);color:var(--hero-btn-ink);border:0;border-radius:999px;padding:14px 26px;font-weight:700;text-decoration:none;cursor:pointer;font:inherit;font-weight:700}
+.btn:hover{filter:brightness(1.08)}
+.btn:not(.line){box-shadow:var(--btn-shadow)}
+.btn.line{background:transparent;color:var(--on-lake);box-shadow:inset 0 0 0 2px rgba(238,243,244,.5)}
+
+/* header + hero share the lake band */
+header.lake{position:absolute;top:0;left:0;right:0;z-index:5;background:transparent}
+main > .lake:first-child{padding-top:72px}
+.lake{background:var(--hero-grad);color:var(--on-lake);position:relative;overflow:hidden}
+.top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--f-display);font-weight:700;font-size:1.05rem;letter-spacing:-.01em}
+.logo-mark{width:36px;height:36px;flex:none;border-radius:10px;background:linear-gradient(135deg,#ff7a1f,#1fa35a);color:#fff;display:grid;place-content:center;font:700 .82rem/1 var(--f-display);letter-spacing:-.04em;box-shadow:0 4px 10px rgba(14,138,79,.22)}
+.logo-word{font-size:1.3rem;letter-spacing:-.03em}
+.logo-grad{background:linear-gradient(90deg,#ff7a1f,#1fa35a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+.foot-logo{display:inline-flex;align-items:center;gap:8px;font-family:var(--f-display);font-weight:700}
+.foot-logo .logo-mark{width:26px;height:26px;border-radius:7px;font-size:.62rem;box-shadow:none}
+.foot-logo .made{color:#ffa45c}
+.nav{display:flex;gap:22px}
+.nav a{text-decoration:none;font-weight:800;opacity:.95}
+.nav a:hover{opacity:1;text-decoration:underline}
+@media (max-width:720px){.nav{display:none}}
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;padding-block:40px 96px;position:relative;z-index:1}
+.hero > div{--h:clamp(2rem,4.6vw,3.3rem)}
+.hero h1{font-size:var(--h)}
+.hero > div{min-width:0}
+.hero h1{min-width:0}
+.hero h1 .tall{display:block;width:max-content;max-width:none;white-space:nowrap;font-size:1.75em;line-height:.95;letter-spacing:-.04em;margin:.04em 0 .12em;transform:scaleY(1.18);transform-origin:left top;padding-bottom:.18em;color:var(--pine);background:var(--text-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero h1 em{font-style:normal;color:var(--hero-em);background:var(--text-grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero .btn:not(.line){background:var(--hero-btn);color:var(--hero-btn-ink)}
+.btn.line{background:var(--line-btn);color:var(--line-btn-ink);box-shadow:none}
+.coords{border-left-color:var(--hero-btn) !important}
+.hero .lede{margin-top:20px;font-size:1.15rem;max-width:44ch;opacity:.92}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.form-intro{display:grid;gap:4px;margin-bottom:4px}
+.form-intro h3{font-size:1.3rem}
+.form-intro p{color:var(--muted);font-size:.98rem}
+.coords{border-left:2px solid var(--sun);padding-left:16px;display:grid;gap:10px}
+.coords p{font-size:.95rem;opacity:.9}
+.waves{position:absolute;left:0;right:0;bottom:-1px;height:70px;z-index:0;display:block;width:100%}
+.waves path{fill:var(--birch)}
+.greet{display:inline-block;font-weight:700;font-size:.85rem;letter-spacing:.04em;padding:7px 14px;border-radius:999px;background:rgba(255,255,255,.6);color:var(--soil);border:1px solid var(--tint)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .greet{background:rgba(255,255,255,.08)}}
+:root[data-theme="dark"] .greet{background:rgba(255,255,255,.08)}
+@media (max-width:760px){.hero{grid-template-columns:1fr;padding-block:24px 96px}}
+
+section{padding-block:72px}
+.head{display:grid;gap:10px;margin-bottom:36px;max-width:60ch}
+.head .mono{color:var(--pine)}
+.head h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.head p{color:var(--muted)}
+
+/* portfolio */
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+@media (max-width:900px){.work{grid-template-columns:1fr}}
+.site{display:grid;gap:14px}
+.frame{border:1px solid var(--line);border-radius:24px;overflow:hidden;background:var(--card);box-shadow:var(--shadow)}
+.bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar i{width:8px;height:8px;border-radius:50%;background:var(--line);display:block}
+.bar span{margin-left:8px;font-family:var(--f-mono);font-size:.7rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* product photography */
+.photos{padding-top:0}
+.pcar-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.pcar-head .head{margin-bottom:0}
+.pnav{display:flex;gap:10px}
+.pnav button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;display:grid;place-content:center;box-shadow:var(--shadow);transition:opacity .2s}
+.pnav button:hover:not(:disabled){background:var(--btn-grad);color:#fff;border-color:transparent}
+.pnav button:disabled{opacity:.35;cursor:default}
+.psets{display:grid;grid-auto-flow:column;grid-auto-columns:min(380px,82%);gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:0;padding:4px 2px 44px;margin-bottom:-28px;scrollbar-width:none;overscroll-behavior-x:contain}
+.psets::-webkit-scrollbar{display:none}
+.psets:focus-visible{outline:3px solid var(--pine);outline-offset:4px;border-radius:12px}
+.pset{display:grid;gap:12px;align-content:start;scroll-snap-align:start;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:14px 14px 16px;box-shadow:var(--shadow);min-width:0}
+/* photo grid adapts to however many photos a business has */
+.pgrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}
+.pgrid img{grid-column:span 3;aspect-ratio:4/3 !important}            /* 3 photos: one big, two below */
+.pgrid img:first-child{grid-column:1/-1;aspect-ratio:3/2 !important}
+.pgrid img:only-child{aspect-ratio:1/1 !important}                     /* 1 photo: one tall photo */
+.pgrid:has(> img:nth-child(2):last-child) img{grid-column:1/-1;aspect-ratio:19/10 !important} /* 2 photos: stacked */
+.pgrid:has(> img:nth-child(4)) img:not(:first-child){grid-column:span 2;aspect-ratio:1/1 !important} /* 4+: one big, small ones in rows of three */
+.pgrid:not(:has(img))::before{content:"Photos coming soon";grid-column:1/-1;aspect-ratio:1/1;display:grid;place-content:center;border-radius:14px;background:var(--band);border:2px dashed var(--line);color:var(--muted);font-weight:700;font-size:.95rem} /* no photos yet */
+.pdots{display:flex;justify-content:center;gap:6px;margin-top:6px}
+.pdots i{width:7px;height:7px;border-radius:999px;background:var(--line);transition:width .25s,background .25s}
+.pdots i.on{width:22px;background:var(--pine)}
+@media (prefers-reduced-motion:reduce){.pdots i{transition:none}}
+.pgrid img{display:block;width:100%;max-width:100%;aspect-ratio:1;height:auto;object-fit:cover;border-radius:14px;background:var(--paper);border:0}
+.pset h3{font-size:1.15rem;padding-inline:4px}
+.pset .tagrow{padding-inline:4px}
+.pset .pgrid{order:1;margin-top:4px}
+/* hero website mockup */
+.hero{align-items:center}
+.hero-side{display:grid;gap:28px;min-width:0}
+.postcard{position:relative;width:100%;max-width:460px;justify-self:end}
+.mock{width:100%;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 30px 60px var(--tint)}
+.postcard::before{content:"";position:absolute;inset:-30px -20px auto auto;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,var(--glow),transparent 70%);z-index:-1}
+.mock-bar{display:flex;align-items:center;gap:6px;padding:9px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.mock-bar i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block}
+.mock-bar span{margin-left:10px;flex:1;font-family:var(--f-mono);font-size:.68rem;color:var(--muted);background:var(--birch);border-radius:999px;padding:3px 10px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mock-body{padding:16px;display:grid;gap:16px}
+.mock-nav{display:flex;align-items:center;gap:10px}
+.mock-nav span{width:34px;height:7px;border-radius:4px;background:var(--line)}
+.mock-logo{width:28px;height:28px;border-radius:50%;background:var(--btn-grad);margin-right:auto;display:block}
+.mock-hero{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.mock-copy{display:grid;gap:8px}
+.mock-copy b{display:block;height:11px;border-radius:5px;background:var(--on-lake)}
+.mock-copy .l2{width:85%}.mock-copy .l3{width:60%;height:7px;background:var(--line)}
+.mock-copy .mock-btn{width:56%;height:22px;border-radius:999px;background:var(--btn-grad);margin-top:6px}
+.mock-photo{aspect-ratio:4/3;max-width:100%;border-radius:8px;overflow:hidden}
+.mock-photo svg{display:block;width:100%;height:100%}
+.mock-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mock-cards div{height:54px;border-radius:8px;background:var(--birch);border:1px solid var(--line)}
+@media (max-width:760px){.postcard{justify-self:center;max-width:360px}}
+/* every portfolio preview uses the FTL screenshot's shape */
+.work{--shot-ratio:1389/763}
+.screen{aspect-ratio:var(--shot-ratio);max-width:100%;display:grid;place-content:center;text-align:center;padding:18px;gap:8px}
+.shot{display:block;width:100%;max-width:100%;aspect-ratio:var(--shot-ratio);height:auto;object-fit:cover;object-position:top center}
+.s-ftl b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;letter-spacing:.02em}
+.s-ftl small{opacity:.75}
+.s-rr{background:#eef1f3;color:#22313b}
+.s-rr b{font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
+.s-rr small{color:#4d5d68}
+.s-hw{background:#f7efe0}
+.s-hw{overflow:hidden}
+.s-hw img{width:auto;max-width:78%;max-height:100%;min-height:0;margin:0 auto;height:auto;object-fit:contain}
+.site h3{font-size:1.3rem}
+.site p{color:var(--muted);font-size:.95rem}
+.tagrow{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-family:var(--f-body);font-weight:700;font-size:.74rem;padding:4px 10px;border-radius:999px;border:0;background:var(--band);color:var(--soil)}
+
+/* packages */
+.pine{background:var(--band)}
+.pkgs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;align-items:start}
+@media (max-width:900px){.pkgs{grid-template-columns:1fr}}
+.pkg{border:1px solid var(--line);border-radius:28px;padding:30px;background:var(--card);display:grid;gap:14px;box-shadow:var(--shadow)}
+.pkg.feature{background:var(--feat);color:var(--on-feat);border-color:transparent;box-shadow:0 24px 50px var(--tint)}
+.pkg.feature .mono{color:var(--feat-label) !important}
+.pkg.feature .price small{color:inherit;opacity:.8}
+.pkg .mono{color:var(--pine)}
+.price{font-family:var(--f-display);font-weight:700;font-size:1.9rem;font-variant-numeric:tabular-nums}
+.price small{font-family:var(--f-body);font-size:.9rem;color:var(--muted)}
+.pkg ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:.96rem}
+.soon{display:inline-block;margin-left:6px;font-family:var(--f-mono);font-weight:800;font-size:.66rem;padding:2px 8px;border-radius:999px;background:var(--sun);color:var(--ink);vertical-align:2px}
+.note{margin-top:18px;color:var(--muted);font-size:.92rem}
+
+/* process */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;counter-reset:s}
+@media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:520px){.steps{grid-template-columns:1fr}}
+.step{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);counter-increment:s}
+.step::before{content:counter(s);font-family:var(--f-display);font-size:1.3rem;width:44px;height:44px;border-radius:50%;background:var(--btn-grad);color:#fff;font-size:1.05rem;display:grid;place-content:center;margin-bottom:12px}
+.step h3{font-size:1.15rem;margin-bottom:6px}
+.step p{color:var(--muted);font-size:.95rem}
+
+/* about + contact */
+.duo{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+@media (max-width:860px){.duo{grid-template-columns:1fr}}
+.about{display:grid;gap:16px}
+.about p{max-width:52ch}
+.photo{width:min(300px,100%);aspect-ratio:3/4;border-radius:24px;overflow:hidden;background:var(--paper);border:5px solid var(--paper);box-shadow:var(--shadow)}
+.photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.photo-cap{margin-top:-6px;font-size:.9rem;color:var(--muted);font-style:italic}
+form{display:grid;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:26px;box-shadow:var(--shadow)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+label{display:grid;gap:5px;font-size:.88rem;font-weight:600}
+input,select,textarea{width:100%;font:inherit;font-weight:400;color:var(--ink);background:var(--birch);border:1px solid var(--line);border-radius:14px;padding:12px}
+textarea{min-height:100px;resize:vertical}
+.ok{border:1px solid var(--pine);border-radius:6px;padding:12px;font-size:.95rem}
+footer{background:var(--foot);color:var(--on-foot)}
+footer .wrap{padding-block:28px;align-items:center;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:.9rem}
+/* Orange + Green colorway (overrides the lilac base above) */
+:root{--lake:#ffe6cc;--hero-grad:linear-gradient(135deg,#ffe6cc 0%,#fff4dc 45%,#d9f5df 100%);--btn-grad:linear-gradient(90deg,#22b35e,#0e8f5f);--text-grad:linear-gradient(90deg,#ff6a1f,#ff8f1f 50%,#1fa35a);--pine:#0e8a4f;--soil:#0e8a4f;--ink:#17301f;--on-lake:#17301f;--muted:#50675a;--line:#dcefe2;--band:#effaf2;--birch:#fbfdf8;--feat:#17301f;--feat-label:#ffb27a;--foot:#17301f;--on-foot:#d9f5df;--mock-photo:#ffe6cc;--mock-hill:#1fb35a;--mock-hill-2:#17301f;--sun:#ffe6cc;--glow:rgba(255,150,60,.5);--tint:rgba(14,138,79,.2);--btn-shadow:0 10px 24px rgba(14,143,95,.35);--shadow:0 18px 40px rgba(14,138,79,.1);--hero-em:#e8601c;--paper:#ffffff;--card:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--lake:#1a1f12;--hero-grad:linear-gradient(135deg,#2c1a0c 0%,#16220f 50%,#0b2a1c 100%);--btn-grad:linear-gradient(90deg,#22b35e,#0e8f5f);--text-grad:linear-gradient(90deg,#ffa45c,#ffc27a 50%,#5fdc8f);--pine:#5fdc8f;--soil:#7fe0a6;--ink:#e9f6ec;--on-lake:#e9f6ec;--muted:#a2b8a9;--line:#1f3628;--band:#0d1c13;--birch:#08130c;--feat:#17402a;--feat-label:#ffd27a;--foot:#040b07;--on-foot:#e9f6ec;--mock-photo:#17402a;--mock-hill:#ff8a3d;--mock-hill-2:#e9f6ec;--sun:#4a2a14;--glow:rgba(255,140,60,.35);--tint:rgba(60,200,120,.25);--btn-shadow:0 10px 28px rgba(14,143,95,.45);--shadow:0 18px 40px rgba(0,0,0,.35);--hero-em:#ffa45c;--paper:#0f1d14;--card:#112117}}
+:root[data-theme="dark"]{--lake:#1a1f12;--hero-grad:linear-gradient(135deg,#2c1a0c 0%,#16220f 50%,#0b2a1c 100%);--btn-grad:linear-gradient(90deg,#22b35e,#0e8f5f);--text-grad:linear-gradient(90deg,#ffa45c,#ffc27a 50%,#5fdc8f);--pine:#5fdc8f;--soil:#7fe0a6;--ink:#e9f6ec;--on-lake:#e9f6ec;--muted:#a2b8a9;--line:#1f3628;--band:#0d1c13;--birch:#08130c;--feat:#17402a;--feat-label:#ffd27a;--foot:#040b07;--on-foot:#e9f6ec;--mock-photo:#17402a;--mock-hill:#ff8a3d;--mock-hill-2:#e9f6ec;--sun:#4a2a14;--glow:rgba(255,140,60,.35);--tint:rgba(60,200,120,.25);--btn-shadow:0 10px 28px rgba(14,143,95,.45);--shadow:0 18px 40px rgba(0,0,0,.35);--hero-em:#ffa45c;--paper:#0f1d14;--card:#112117}
+section:focus,main [tabindex="-1"]:focus{outline:none}
+.to-top{position:fixed;left:max(16px,env(safe-area-inset-left,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:60;width:48px;height:48px;border-radius:50%;display:grid;place-content:center;background:var(--btn-grad);color:#fff;box-shadow:var(--btn-shadow);text-decoration:none;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+.to-top.show{opacity:1;transform:none;pointer-events:auto}
+.to-top:hover{filter:brightness(1.08)}
+.to-top:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.to-top{transition:none}}
+.chat-band{padding-block:8px 64px}
+.chat-card{display:flex;align-items:center;gap:22px;padding:20px 24px;border-radius:28px;background:var(--hero-grad);border:1px solid var(--line);box-shadow:var(--shadow)}
+.chat-face{width:88px;height:88px;flex:none;border-radius:50%;object-fit:cover;border:4px solid var(--paper);box-shadow:0 8px 20px var(--tint)}
+.chat-copy{flex:1;min-width:0;display:grid;gap:4px}
+.chat-copy h2{font-size:clamp(1.15rem,2.2vw,1.45rem)}
+.chat-copy p{color:var(--muted);font-size:.98rem;max-width:56ch}
+.chat-card .btn{flex:none;white-space:nowrap}
+@media (max-width:700px){.chat-card{flex-direction:column;text-align:center;padding:24px 20px}.chat-copy p{margin-inline:auto}}
+.sub-h{font-size:clamp(1.3rem,2.6vw,1.6rem);margin-top:56px}
+.sub-p{color:var(--muted);margin:6px 0 20px}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media (max-width:900px){.plans{grid-template-columns:1fr}}
+.plan{border:1px solid var(--line);border-radius:22px;padding:22px 24px;background:var(--card);display:grid;gap:10px;align-content:start}
+.plan .mono{color:var(--pine)}
+.plan .price{font-size:1.5rem}
+.plan ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:.94rem}
+.extras{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.extras{grid-template-columns:1fr}}
+.xgroup{border:1px solid var(--line);border-radius:22px;padding:20px 24px;background:var(--card)}
+.xgroup .mono{color:var(--pine);margin-bottom:8px}
+.xlist{list-style:none;margin:0;padding:0}
+.xlist li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:10px 0;border-top:1px dashed var(--line)}
+.xlist li:first-child{border-top:0}
+.xlist li span{display:grid;gap:1px;min-width:0}
+.xlist small{color:var(--muted);font-size:.84rem;font-weight:400}
+.xlist b{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.xlist b small{display:block;white-space:nowrap}
+.xlist .soon{display:block;margin:4px 0 0 auto;width:max-content}
+.f-group{border:0;margin:0;padding:0;min-width:0;display:grid;gap:14px}
+.f-group[hidden]{display:none}
+#c-question:focus::placeholder{color:transparent}
+.q-toggle{display:flex !important;align-items:center;gap:10px;font-weight:600;cursor:pointer;width:max-content;max-width:100%}
+.q-toggle input{position:absolute;opacity:0;width:1px;height:1px}
+.q-track{width:44px;height:26px;flex:none;border-radius:999px;background:var(--line);position:relative;transition:background .2s}
+.q-knob{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:var(--paper);box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .2s}
+.q-toggle input:checked+.q-track{background:var(--btn-grad)}
+.q-toggle input:checked+.q-track .q-knob{transform:translateX(18px)}
+.q-toggle input:focus-visible+.q-track{outline:3px solid var(--pine);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.q-track,.q-knob{transition:none}}
+.xwide{grid-column:1/-1}
+.xg-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.xg-top .mono{margin-bottom:0}
+.xg-demo{display:inline-flex;align-items:center;gap:8px;font-weight:700;font-size:.92rem;color:#fff;background:var(--btn-grad);box-shadow:var(--btn-shadow);border-radius:999px;padding:10px 18px;text-decoration:none}
+.xg-demo:hover{filter:brightness(1.08)}
+.xg-demo svg{flex:none}
+.xg-top{align-items:center !important;padding-bottom:6px}
+.xcols{columns:2 320px;column-gap:40px}
+.xcols li{break-inside:avoid}
+.xcols li:first-child{border-top:1px dashed var(--line)}
+</style>
+
+<header class="lake">
+  <div class="wrap">
+    <div class="top">
+      <a class="logo" href="#top" aria-label="Kortz Made home">
+        <span class="logo-word">Kortz <span class="logo-grad">Made</span></span>
+      </a>
+      <nav class="nav"><a href="#work">Work</a><a href="#photos">Photos</a><a href="#packages">Pricing</a><a href="#how">How it works</a><a href="#contact">Contact</a></nav>
+    </div>
+  </div>
+</header>
+
+<main>
+<div class="lake">
+  <div class="wrap">
+    <div class="hero" id="top">
+      <div>
+        <p class="greet">Websites for the next big thing</p>
+        <h1 style="margin-top:10px">Your website, <span class="tall">personalized.</span></h1>
+        <p class="lede">We build websites for small businesses, from shops and bakers to makers, artists, and trades, and we take the photos for them too.</p>
+        <div class="cta"><a class="btn" href="#contact">Book a free intro chat</a><a class="btn line" href="#work">See our work</a></div>
+      </div>
+      <div class="hero-side">
+        <div class="postcard" aria-hidden="true">
+                <div class="mock">
+          <div class="mock-bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
+          <div class="mock-body">
+            <div class="mock-nav"><b class="mock-logo"></b><span></span><span></span><span></span></div>
+            <div class="mock-hero">
+              <div class="mock-copy"><b class="l1"></b><b class="l2"></b><b class="l3"></b><b class="mock-btn"></b></div>
+              <div class="mock-photo"><svg viewBox="0 0 120 90" preserveAspectRatio="xMidYMid slice"><rect width="120" height="90" style="fill:var(--mock-photo)"/><circle cx="88" cy="26" r="11" style="fill:var(--paper)"/><path d="M0 90 L34 46 L56 70 L78 50 L120 90 Z" style="fill:var(--mock-hill)"/><path d="M0 90 L24 66 L44 90 Z" style="fill:var(--mock-hill-2)"/></svg></div>
+            </div>
+            <div class="mock-cards"><div></div><div></div><div></div></div>
+          </div>
+        </div>
+                </div>
+      </div>
+    </div>
+  </div>
+  
+</div>
+
+  <section id="work">
+    <div class="wrap">
+      <div class="head"><p class="mono">Recent work</p><h2>Sites built for Michigan small businesses</h2></div>
+      <div class="work">
+        <article class="site">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>forthelordstudios.com</span></div>
+            <img class="shot" src="ftl-home-v4.jpg" alt="FTL Studios homepage" width="1389" height="763"></div>
+          <h3>FTL Studios</h3>
+          <p>A custom site for an independent Christian music label, built to grow into an online merch store.</p>
+          <div class="tagrow"><span class="tag">Music label</span><span class="tag">Custom build</span><span class="tag">Store-ready</span></div>
+        </article>
+        <article class="site">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>roomreadyservices.com</span></div>
+            <img class="shot" src="roomready-home.jpg" alt="Room Ready Services homepage" width="790" height="434" loading="lazy"></div>
+          <h3>Room Ready Services</h3>
+          <p>A service-business site for flat-pack furniture assembly, set up so customers can request a quote.</p>
+          <div class="tagrow"><span class="tag">Home services</span><span class="tag">Quote requests</span></div>
+        </article>
+        <article class="site">
+          <div class="frame"><div class="bar"><i></i><i></i><i></i><span>Homestead's Wonderful Cookies</span></div>
+            <img class="shot" src="homestead-home.jpg" alt="Homestead's Wonderful Cookies homepage" width="790" height="434" loading="lazy"></div>
+          <h3>Homestead's Wonderful Cookies</h3>
+          <p>An online cookie shop with a cart, pickup and Michigan shipping, event orders, and product photos.</p>
+          <div class="tagrow"><span class="tag">Home bakery</span><span class="tag">Online orders</span><span class="tag">Product photos</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="photos" class="photos">
+    <div class="wrap">
+      <div class="pcar-head">
+        <div class="head"><p class="mono">Product photography</p><h2>Photos that sell the product</h2><p>Every website we build comes with real photos. Here's some of our product work for Michigan small businesses and makers.</p></div>
+        <div class="pnav"><button type="button" id="pPrev" aria-label="Previous businesses"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" id="pNext" aria-label="More businesses"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+      </div>
+      <div class="psets" id="psets" tabindex="0" role="region" aria-label="Product photography by business, scroll sideways">
+        <article class="pset">
+          <div class="pgrid"><img src="ftl-photo-1.jpg" alt="FTL Studios control room with ADAM Audio monitors, keyboard and Logic Pro session" width="1400" height="933" loading="lazy"><img src="ftl-photo-2.jpg" alt="ADAM Audio studio monitor on IsoAcoustics stands" width="1400" height="933" loading="lazy"><img src="ftl-photo-3.jpg" alt="Neumann TLM 102 microphone in a shock mount" width="1400" height="933" loading="lazy"></div>
+          <h3>FTL Studios</h3>
+          <div class="tagrow"><span class="tag">Recording studio</span><span class="tag">Product photography</span></div>
+        </article>
+        <article class="pset">
+          <div class="pgrid"><img src="ootd-1.jpg" alt="Out Of The Drawer Percussion sketch logo card on a workbench with drum hardware and tools" width="1200" height="1200" loading="lazy"></div>
+          <h3>Out Of The Drawer Percussion</h3>
+          <div class="tagrow"><span class="tag">Percussion instruments</span><span class="tag">Product photography</span></div>
+        </article>
+        <article class="pset">
+          <div class="pgrid"><img src="shalom-1-w.jpg" alt="SHALOM Pure Michigan Maple Syrup in a quart jar" width="1400" height="933" loading="lazy"><img src="shalom-2-w.jpg" alt="What is in Your Hand? A Journey Toward SHALOM, hardcover book" width="1400" height="933" loading="lazy"><img src="shalom-3-w.jpg" alt="Handmade felted wool balls" width="1400" height="933" loading="lazy"></div>
+          <h3>SHALOM</h3>
+          <div class="tagrow"><span class="tag">Kalamazoo, MI</span><span class="tag">Product photography</span></div>
+        </article>
+        <article class="pset">
+          <div class="pgrid"><img src="bihny-1.jpg" alt="Glass mushroom sculpture with driftwood and moss on a gallery pedestal" width="1400" height="1008" loading="lazy"><img src="bihny-2.jpg" alt="Life-size fish-warrior sculpture with spear, displayed in a gallery" width="933" height="1400" loading="lazy" style="object-position:50% 30%"></div>
+          <h3>Studio Bihny</h3>
+          <div class="tagrow"><span class="tag">Art studio</span><span class="tag">Product photography</span></div>
+        </article>
+        <article class="pset">
+          <div class="pgrid"><img src="nuggy-1.jpg" alt="Nuggy Buddy nugget wearing googly-eye glasses on a red background" width="1050" height="600" loading="lazy"><img src="nuggy-2.jpg" alt="Nuggy Buddy nugget ornament in a Santa hat hanging on a Christmas tree" width="1400" height="933" loading="lazy" style="object-position:30% 50%"><img src="nuggy-3b.jpg" alt="Nuggy Buddy nugget keychain with googly-eye glasses" width="1084" height="812" loading="lazy"></div>
+          <h3>Nuggy Buddy</h3>
+          <div class="tagrow"><span class="tag">Keychains &amp; ornaments</span><span class="tag">Product photography</span></div>
+        </article>
+        <article class="pset">
+          <div class="pgrid"></div>
+          <h3>Homestead's Wonderful Cookies</h3>
+          <div class="tagrow"><span class="tag">Home bakery</span><span class="tag">Product photography</span></div>
+        </article>
+        <article class="pset">
+          <div class="pgrid"><img src="ahh-1.jpg" alt="Tropical palm-tree inflatable water slide set up on a lawn" width="1400" height="1400" loading="lazy"><img src="ahh-speaker-front.jpg" alt="Harbinger PA speaker on a stand, front view" width="1400" height="933" loading="lazy"><img src="ahh-cornhole.jpg" alt="Ahhsome Party Rentals sticker on the edge of a cornhole board, with a second board in the background" width="1400" height="1400" loading="lazy" style="object-position:50% 100%"></div>
+          <h3>Ahhsome Party Rentals</h3>
+          <div class="tagrow"><span class="tag">Party rentals</span><span class="tag">Product photography</span></div>
+        </article>
+      </div>
+      <div class="pdots" id="pdots" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <section id="packages" class="pine">
+    <div class="wrap">
+      <div class="head"><p class="mono">Packages</p><h2>Every site comes with real photos</h2><p>Pick a starting point. We'll adjust it to fit your business at our first chat. Every site works great on phones, tablets, and computers.</p></div>
+      <div class="pkgs">
+        <div class="pkg">
+          <p class="mono">Starter</p>
+          <p class="price">$900 <small>starting at</small></p>
+          <ul><li>Up to 5 pages</li><li>Contact form</li><li>Up to 15 edited product or location photos</li><li>Owner headshot for your About page</li><li>Built so customers can find you on Google</li></ul>
+        </div>
+        <div class="pkg feature">
+          <p class="mono">Standard · Best value</p>
+          <p class="price">$1,600 <small>starting at</small></p>
+          <ul><li>Up to 10 pages</li><li>Booking, quote, or order forms</li><li>25 edited photos</li><li>Headshots for up to 3 people</li><li>Google Business Profile setup</li><li>Aerial drone photos <span class="soon">Coming soon</span></li></ul>
+        </div>
+        <div class="pkg">
+          <p class="mono">Online store</p>
+          <p class="price">$2,500 <small>starting at</small></p>
+          <ul><li>Shop with secure checkout that you own</li><li>Up to 25 products, each photographed</li><li>Pickup, delivery, or shipping options</li><li>Google Business Profile setup</li><li>We show you how to add products yourself</li></ul>
+        </div>
+      </div>
+
+      <h3 class="sub-h">Monthly care plans</h3>
+      <p class="sub-p">We keep your site updated, secure, and fresh so you can focus on your business. A small edit is a quick change like new text, a photo swap, new hours, or a price update. Extra edits are $25 each.</p>
+      <div class="plans">
+        <div class="plan"><p class="mono">Basic</p><p class="price">$40 <small>/ month</small></p><ul><li>Updates, security, and backups</li><li>Monthly check that everything works</li><li>Up to 2 small edits each month</li></ul></div>
+        <div class="plan"><p class="mono">Standard</p><p class="price">$75 <small>/ month</small></p><ul><li>Everything in Basic</li><li>Up to 5 small edits each month</li><li>5 new photos every quarter</li></ul></div>
+        <div class="plan"><p class="mono">Store</p><p class="price">$125 <small>/ month</small></p><ul><li>Everything in Standard</li><li>Up to 10 small edits or product updates each month</li><li>A seasonal photo shoot</li></ul></div>
+      </div>
+
+      <h3 class="sub-h">Photos and extras</h3>
+      <p class="sub-p">Need just one thing? These can be added to any package or booked on their own. Curious how the add-ons work? <a href="features.html#top">Try the live demos</a> and see each one in action.</p>
+      <div class="extras">
+        <div class="xgroup"><p class="mono">Photography</p>
+          <ul class="xlist">
+            <li><span>Product photos <small>5-photo minimum</small></span><b>$25 / photo</b></li>
+            <li><span>Product half-day <small>about 15–20 photos</small></span><b>$250</b></li>
+            <li><span>On-site photos <small>1 hour, about 15 photos of your space and team</small></span><b>$150</b></li>
+            <li><span>Headshots <small>3 edited photos per person</small></span><b>$100 <small>+ $40 each extra person</small></b></li>
+            <li><span>Travel <small>free within 45 miles of Kalamazoo</small></span><b>$0.70 / mile <small>round trip, beyond 45 miles</small></b></li>
+          </ul></div>
+        <div class="xgroup"><p class="mono">Website extras</p>
+          <ul class="xlist">
+            <li><span>Website refresh <small>a new look for the site you already have</small></span><b>from $500</b></li>
+            <li><span>Extra page</span><b>$100</b></li>
+            <li><span>Custom form <small>quotes, multi-step, file uploads</small></span><b>$75–$150</b></li>
+            <li><span>Custom features <small>member areas, special tools, and more</small></span><b>flat quote <small>+ upkeep</small></b></li>
+            <li><span>Google Business Profile <small>setup, or $30/month to keep it updated</small></span><b>$100</b></li>
+            <li><span>Google Ads <small>setup, then $100+/month to manage. You pay Google directly.</small></span><b>from $200 <span class="soon">Coming soon</span></b></li>
+          </ul></div>
+        <div class="xgroup xwide"><div class="xg-top"><p class="mono">Add-ons</p><a class="xg-demo" href="features.html#top"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Try the live demos</a></div>
+          <ul class="xlist xcols">
+            <li><span>“Open now” hours <small>shows if you’re open right this minute</small></span><b>$50</b></li>
+            <li><span>Event countdown <small>for openings, sales, and events</small></span><b>$50</b></li>
+            <li><span>Event-day forecast <small>7-day forecast so customers can plan around the weather</small></span><b>$75</b></li>
+            <li><span>Google reviews showcase <small>your latest Google reviews, pulled in automatically</small></span><b>$75</b></li>
+            <li><span>Livestream <small>your YouTube live stream right on your site</small></span><b>$75</b></li>
+            <li><span>Email list signup <small>connected to a free tool like Mailchimp</small></span><b>$75</b></li>
+            <li><span>Live chat box <small>customers message you right from your site</small></span><b>$100</b></li>
+            <li><span>Fundraising progress bar <small>a live goal tracker for donations</small></span><b>$100</b></li>
+            <li><span>Live stock levels <small>synced with your Shopify or Square store</small></span><b>$100</b></li>
+            <li><span>Online booking <small>customers pick an open time, no double bookings</small></span><b>$150 <small>included in Standard</small></b></li>
+            <li><span>Instant quote calculator <small>visitors see a price range right away</small></span><b>$150</b></li>
+            <li><span>Live wait time <small>update it from your phone</small></span><b>$150</b></li>
+            <li><span>Daily specials board <small>change specials and sold-out items from your phone</small></span><b>$150</b></li>
+            <li><span>Discord community chat <small>your Discord server on your site, guests can chat too</small></span><b>$200</b></li>
+            <li><span>Live scoreboard <small>scores and standings that update in seconds</small></span><b>$250 <small>+ upkeep</small></b></li>
+            <li><span>Member accounts <small>customer logins with secure passwords and a members-only area</small></span><b>from $400 <small>+ upkeep</small></b></li>
+            <li><span>Custom chat room <small>built just for your site, with accounts and moderation</small></span><b>from $750 <small>+ upkeep</small></b></li>
+          </ul></div>
+      </div>
+      <p class="note">We’re happy to drive to your business at no extra cost anywhere within 45 miles of Kalamazoo, which covers most of Southwest Michigan. Beyond that, travel is $0.70 per mile round trip, and trips that need an overnight stay are quoted up front. Custom chat rooms and custom features need ongoing upkeep to stay secure and running, so they require the Standard or Store care plan, and any outside service fees (like a chat database) are passed along at cost. A 50% deposit gets your project started, and the rest is due when your site goes live. Every project includes two rounds of changes. Drone photos are great for farms, orchards, venues, and campgrounds, and will be added once FAA certification is complete.</p>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="head"><p class="mono">How it works</p><h2>From first chat to launch in about three weeks</h2></div>
+      <div class="steps">
+        <div class="step"><h3>Free intro chat</h3><p>Meet over coffee, video chat, or phone. We learn about your business and what your customers need to find.</p></div>
+        <div class="step"><h3>Photo day</h3><p>About an hour on site for product, space, and headshot photos.</p></div>
+        <div class="step"><h3>Build &amp; review</h3><p>You get a live preview link and we go through changes together.</p></div>
+        <div class="step"><h3>Launch</h3><p>Your site goes live on your domain, and we stay on call with the care plan.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chat-band" aria-label="Book a free intro chat">
+    <div class="wrap">
+      <div class="chat-card">
+        <img class="chat-face" src="noah.jpg" alt="Noah, founder of Kortz Made" width="600" height="600" loading="lazy">
+        <div class="chat-copy">
+          <h2>Got a business idea? Let’s talk.</h2>
+          <p>A free, no-pressure chat with Noah about your business and what your website needs. Coffee, video chat, or a phone call.</p>
+        </div>
+        <a class="btn" href="#contact">Book a free intro chat</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="pine">
+    <div class="wrap duo">
+      <div class="about">
+        <p class="mono" style="color:var(--pine)">About</p>
+        <h2 style="font-size:clamp(1.9rem,4vw,2.5rem)">Hi, I'm Noah.</h2>
+        <div class="photo"><img src="noah-wife.jpg" alt="Noah and his wife, Emily, smiling together on a beach at sunset" width="724" height="1086" loading="lazy"></div>
+        <p class="photo-cap">Pictured: my wife, Emily, and me.</p>
+        <p>I grew up in Kalamazoo and build websites for the kind of businesses I'd shop at myself. I also run a music studio, so photos, design, and getting the details right are things I care a lot about.</p>
+        <p>I've started several businesses of my own, so I know what it's like to get one off the ground. Helping someone else get theirs going is my favorite part of this work. If you're just starting out, I'll help you figure out what you need, not only build the site.</p>
+      </div>
+      <form id="leadForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="contact">
+        <input type="hidden" name="inquiry" id="c-kind" value="Intro chat request">
+        <div class="form-intro"><h3 id="f-title">Book a free intro chat</h3><p id="f-sub">Over coffee, video chat, or a quick phone call, whatever works best for you.</p></div>
+        <label class="q-toggle" for="c-q"><input type="checkbox" id="c-q" role="switch" aria-controls="q-fields"><span class="q-track" aria-hidden="true"><span class="q-knob"></span></span><span>Have a general question?</span></label>
+        <p hidden><label>Leave this empty <input name="bot-field" id="bot"></label></p>
+        <div class="two">
+          <label for="c-name">Your name<input id="c-name" name="name" required autocomplete="name"></label>
+          <label for="c-email">Email<input id="c-email" name="email" type="email" required autocomplete="email"></label>
+        </div>
+        <fieldset class="f-group" id="bk-fields">
+          <div class="two">
+            <label for="c-biz">Business name<input id="c-biz" name="business" required></label>
+            <label for="c-town">City<input id="c-town" name="city" placeholder="e.g. Kalamazoo" autocomplete="address-level2"></label>
+          </div>
+          <label for="c-meet">How would you like to meet?<select id="c-meet" name="meeting" required><option value="" disabled selected>Select option</option><option>In person over coffee</option><option>Video chat</option><option>Phone call</option><option>Text chat</option></select></label>
+          <label for="c-pkg">What are you interested in?<select id="c-pkg" name="package"><option>Not sure yet</option><option>Starter website</option><option>Standard website</option><option>Online store</option><option>Website refresh</option><option>Photos only</option><option>Care plan</option><option>Google Business Profile</option></select></label>
+          <label for="c-msg">Tell us about your business<textarea id="c-msg" name="message" placeholder="What you do, and your current website if you have one"></textarea></label>
+        </fieldset>
+        <fieldset class="f-group" id="q-fields" disabled hidden>
+          <label for="c-question">Your question<textarea id="c-question" name="question" required placeholder="e.g. Can you add online booking to my current website?"></textarea></label>
+        </fieldset>
+        <button class="btn" type="submit" id="f-send">Send</button>
+        <div class="ok" id="ok" hidden></div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer><div class="wrap"><span><span class="foot-logo">Kortz <span class="made">Made</span></span> · © 2026 · Kalamazoo, Michigan</span><span>Websites and photos for Michigan small businesses · <a href="/portal/" style="color:inherit">Client login</a></span></div></footer>
+
+<script>
+(function(){var t=document.getElementById("c-q");if(!t)return;
+  var bk=document.getElementById("bk-fields"),q=document.getElementById("q-fields"),kind=document.getElementById("c-kind"),ti=document.getElementById("f-title"),sub=document.getElementById("f-sub"),send=document.getElementById("f-send");
+  t.addEventListener("change",function(){var on=t.checked;bk.disabled=bk.hidden=on;q.disabled=q.hidden=!on;
+    kind.value=on?"General question":"Intro chat request";ti.textContent=on?"Ask us a question":"Book a free intro chat";
+    sub.textContent=on?"Send a quick question and we’ll email you back.":"Over coffee, video chat, or a quick phone call, whatever works best for you.";
+    send.textContent=on?"Send question":"Send";document.getElementById("ok").hidden=true;});})();
+(function(){var q=document.getElementById("c-question");if(!q)return;
+  var ex=["Can you add online booking to my current website?","How long does it take to build a website?","Do I need to buy my own domain name?","Can you take photos of my products at my shop?","Will my website work on phones?","Can I update my website myself after it’s done?","Do you help with Google Business Profiles?"],i=0;
+  setInterval(function(){if(q.closest("fieldset").hidden||q.value||document.activeElement===q)return;i=(i+1)%ex.length;q.placeholder="e.g. "+ex[i];},3200);})();
+document.getElementById("leadForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  const ok=document.getElementById("ok");
+  try{
+    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(e.target)).toString()});
+    if(!r.ok) throw 0;
+    ok.textContent=document.getElementById("c-q").checked?"Thanks! We'll email you an answer within one business day.":"Thanks! We'll get back to you within one business day.";
+  }catch(_){ok.textContent="This preview can't send messages yet. Once the site is live, this goes straight to our inbox.";}
+  ok.hidden=false;
+});
+</script>
+<script>
+(function(){var t=document.getElementById('psets'),p=document.getElementById('pPrev'),n=document.getElementById('pNext'),d=document.getElementById('pdots');if(!t)return;
+var cards=t.querySelectorAll('.pset');cards.forEach(function(){d.appendChild(document.createElement('i'))});
+function step(){var c=cards[0];return c?c.getBoundingClientRect().width+22:300}
+var sm=matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+p.onclick=function(){t.scrollBy({left:-step(),behavior:sm})};n.onclick=function(){t.scrollBy({left:step(),behavior:sm})};
+function upd(){var max=t.scrollWidth-t.clientWidth;p.disabled=t.scrollLeft<4;n.disabled=t.scrollLeft>max-4;
+var i=Math.round(t.scrollLeft/step());if(t.scrollLeft>max-4)i=cards.length-1;d.querySelectorAll('i').forEach(function(e,k){e.classList.toggle('on',k===i)})}
+t.addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+</script>
+<script>
+/* keep the tall "personalized." on one line at any screen width and font */
+(function(){var t=document.querySelector('.hero h1 .tall');if(!t)return;
+function fit(){t.style.fontSize='';var p=t.parentElement.clientWidth,w=t.offsetWidth;if(w>p){var fs=parseFloat(getComputedStyle(t).fontSize);t.style.fontSize=Math.floor(fs*p/w*0.98)+'px';}}
+fit();addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fit);})();
+</script>
+<script>
+/* menu and in-page links glide to their section instead of jumping */
+document.addEventListener('click',function(e){
+  var a=e.target.closest('a[href^="#"]'); if(!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey) return;
+  var id=a.getAttribute('href').slice(1), el=id?document.getElementById(id):null; if(!el) return;
+  e.preventDefault();
+  var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var y=id==='top'?0:el.getBoundingClientRect().top+scrollY-12;
+  scrollTo({top:Math.max(0,y),behavior:reduce?'auto':'smooth'});
+  try{ history.replaceState(null,'','#'+id); }catch(_){}
+  setTimeout(function(){ if(!el.hasAttribute('tabindex')) el.setAttribute('tabindex','-1'); el.focus({preventScroll:true}); },reduce?0:600);
+});
+</script>
+<a href="#top" class="to-top" aria-label="Back to the top" title="Back to the top"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+<script>
+/* back-to-top button shows once you've scrolled past the top section */
+(function(){var b=document.querySelector('.to-top'),hero=document.querySelector('main > .lake');if(!b)return;
+function upd(){var lim=hero?hero.offsetHeight*0.8:500;b.classList.toggle('show',scrollY>lim);}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();})();
+</script>
+<script src="chatbot.js"></script>
+<form name="chat-lead" data-netlify="true" netlify-honeypot="bot-field" hidden style="display:none" aria-hidden="true"><input name="bot-field"><input name="name"><input name="contact-type"><input name="contact"><textarea name="question"></textarea><textarea name="transcript"></textarea></form>
+<script src="editor.js"></script>

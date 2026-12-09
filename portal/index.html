@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Kortz Made Client Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{
+  --bg:#f6f3ee; --side:#fffdf8; --card:#fff; --soil:#5b4332; --leaf:#2f6b3f; --leaf-2:#3f8250; --sprout:#e3efe0;
+  --sky:#2f6f9f; --ink:#24211d; --muted:#7a7268; --line:#ebe4d8; --danger:#b4432f; --warn:#b7862a;
+}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0;color:var(--soil);line-height:1.15}
+button,input,select,textarea{font:inherit;color:inherit}
+a{color:var(--sky)}
+.hidden{display:none!important}
+.btn{border:0;border-radius:10px;padding:10px 16px;background:var(--leaf);color:#fff;font-weight:600;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px}
+.btn:hover{background:var(--leaf-2)}
+.btn.ghost{background:transparent;color:var(--soil);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--bg)}
+.btn.small{padding:6px 12px;font-size:14px;min-height:36px}
+.btn.restore{background:var(--sprout);color:var(--leaf);border:1px solid #c5dcc0}.btn.restore:hover{background:#d3e7cf}
+.btn.danger{background:transparent;color:var(--danger);border:1px solid #efd6cf}
+.linkbtn{background:none;border:0;color:var(--sky);cursor:pointer;padding:0;font-size:14px}
+label{display:block;font-size:14px;font-weight:600;color:var(--soil);margin:14px 0 6px}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;font-size:16px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--leaf);outline-offset:1px}
+.msg{font-size:14px;margin-top:10px;min-height:20px}.msg.err{color:var(--danger)}.msg.ok{color:var(--leaf)}
+.empty{color:var(--muted);text-align:center;padding:40px 12px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--leaf);display:grid;place-items:center;flex:none}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-family:Fraunces,Georgia,serif;font-size:19px;color:var(--soil);display:block;line-height:1.1}
+.brand small{color:var(--muted);font-size:13px}
+.brand b.km-word{font-family:"Unbounded","Arial Black",Arial,sans-serif;font-weight:700;font-size:21px;letter-spacing:-.03em;color:#17301f;line-height:1.15;margin-bottom:2px}
+.km-grad{background:linear-gradient(90deg,#ff7a1f,#1fa35a);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+
+/* sign-in screens */
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}
+.auth{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:30px}
+.auth h2{font-size:26px;margin:22px 0 6px}.auth p{color:var(--muted);margin:0}
+
+/* app shell */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.side{background:var(--side);border-right:1px solid var(--line);padding:20px 14px;display:flex;flex-direction:column;gap:18px;position:sticky;top:0;height:100vh}
+.picker select{font-weight:600;padding:9px 10px}
+.picker .linkbtn{margin-top:8px}
+nav{display:flex;flex-direction:column;gap:2px}
+.nav{display:flex;align-items:center;gap:12px;width:100%;border:0;background:none;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:500;color:var(--ink);text-align:left;min-height:44px}
+.nav svg{flex:none;stroke:var(--muted)}
+.nav:hover{background:var(--bg)}
+.nav.on{background:var(--sprout);color:var(--leaf);font-weight:600}.nav.on svg{stroke:var(--leaf)}
+.nav .count{margin-left:auto;background:var(--leaf);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}
+.side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
+.side-foot .who{font-weight:600}
+.side-foot .row2{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--muted)}
+.stagepill{display:inline-block;background:var(--sprout);color:var(--leaf);border-radius:999px;padding:2px 10px;font-size:13px;font-weight:600}
+
+main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
+.head{margin-bottom:20px}
+.head h1{font-size:30px}.head p{color:var(--muted);margin:4px 0 0}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+
+/* chat */
+.thread{height:calc(100vh - 290px);min-height:320px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;padding:4px 2px 12px}
+.bubble{max-width:75%;padding:10px 14px;border-radius:16px;background:var(--bg);white-space:pre-wrap;overflow-wrap:anywhere}
+.bubble.mine{align-self:flex-end;background:var(--leaf);color:#fff;border-bottom-right-radius:4px}
+.bubble:not(.mine){border-bottom-left-radius:4px}
+.bubble .meta{display:block;font-size:12px;opacity:.7;margin-top:4px}
+.addnote-btn{display:inline-block;margin-top:8px;border:1px solid var(--leaf);background:#fff;color:var(--leaf);border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600;cursor:pointer;min-height:30px}
+.addnote-btn:hover{background:var(--sprout)}.addnote-btn.added{border-color:transparent;background:var(--sprout);cursor:default}
+.compose{display:flex;gap:8px;border-top:1px solid var(--line);padding-top:14px}
+.compose textarea{resize:none;height:46px}
+
+/* lists (notes, files, invoices) */
+.list{display:flex;flex-direction:column}
+.item{display:flex;align-items:center;gap:14px;padding:14px 4px;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.ico{width:44px;height:44px;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--soil);overflow:hidden;flex:none}
+.ico img{width:100%;height:100%;object-fit:cover}
+.info{flex:1}.info b{display:block;font-weight:600;overflow-wrap:anywhere}.info small{color:var(--muted);font-size:13px}
+.acts{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.note-card{padding:16px 4px;border-bottom:1px solid var(--line)}
+.note-card:last-child{border-bottom:0}
+.note-card p{margin:0 0 6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.note-card small{color:var(--muted);font-size:13px}
+.addnote{display:flex;gap:8px;margin-bottom:8px}
+.addnote textarea{height:46px;resize:vertical}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600}
+.pill.paid{background:var(--sprout);color:var(--leaf)}.pill.due{background:#f7ecd5;color:var(--warn)}
+
+.todo{border:1px solid var(--line);border-radius:14px;padding:6px 14px 10px;margin:4px 0 18px;background:var(--side)}
+.todo-head{display:flex;justify-content:space-between;align-items:center;padding:10px 0 6px}
+.todo-head h3{font-size:18px}.todo-head span{font-size:14px;color:var(--leaf);font-weight:600}
+.todo-item{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line);margin:0;font-weight:500;color:var(--ink);font-size:16px;cursor:pointer}
+.todo-item input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--leaf)}
+.todo-item small{display:block;color:var(--muted);font-weight:400;font-size:13px}
+.todo-item.done>span{text-decoration:line-through;color:var(--muted)}
+.todo-row{display:flex;align-items:center;gap:10px;border-top:1px solid var(--line)}
+.todo-row .todo-item{border-top:0;flex:1}
+.todo-head .linkbtn{margin-left:10px}
+.arch-nav{margin-top:auto}
+.ov-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:16px}
+.ov-stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;text-align:left;cursor:pointer;color:var(--ink)}
+.ov-stat:hover{border-color:var(--leaf)}
+.ov-stat b{display:block;font-family:Fraunces,Georgia,serif;font-size:30px;line-height:1.1}
+.ov-stat small{color:var(--muted);font-size:13px}
+.ov-stat.warn b{color:#c0392b}.ov-stat.lead{border-color:#f0c36d;background:#fff8ea}.ov-stat.lead b{color:#a86200}
+.ov-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+@media (max-width:900px){.ov-grid{grid-template-columns:1fr}}
+.ov-h{font-size:17px;margin:0 0 10px}
+.ov-row{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:10px 8px;border-radius:10px;cursor:pointer;color:var(--ink);border-bottom:1px solid var(--line)}
+.ov-row:last-child{border-bottom:0}
+.ov-row:hover{background:var(--bg)}
+.ov-row .tag{flex:none;font-size:11px;font-weight:700;border-radius:999px;padding:2px 8px;background:var(--sprout);color:var(--leaf)}
+.ov-row .tag.lead{background:#fff5e2;color:#a86200;border:1px solid #f0c36d}
+.ov-row .tag.due{background:#fdecea;color:#c0392b}
+.ov-row span.t{flex:1;min-width:0}.ov-row small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ov-table{width:100%;border-collapse:collapse;font-size:14px}
+.ov-table th{text-align:left;font-size:12px;color:var(--muted);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
+.ov-table td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.ov-table tr{cursor:pointer}.ov-table tbody tr:hover{background:var(--bg)}
+.ov-table td small{display:block;color:var(--muted);font-size:12px}
+.ov-money-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--line)}
+@media (max-width:760px){.ov-table .hide-sm{display:none}}
+.who-banner{text-align:center;margin:-8px auto 22px;padding:14px 20px 16px;max-width:640px;border-bottom:3px solid #ff7a1f}
+.who-banner small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.who-banner b{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(28px,4vw,40px);line-height:1.1;color:#e0620c;margin:4px 0 2px;overflow-wrap:anywhere}
+.who-banner span{color:var(--muted);font-size:15px}
+.sum-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:900px){.sum-grid{grid-template-columns:1fr}}
+.sum-card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.sum-card .sum-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.sum-card h3{font-size:17px;margin:0}
+.sum-line{padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.sum-line:last-child{border-bottom:0}
+.sum-line small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.sum-line.new{border-left:3px solid #ff7a1f;padding-left:8px}
+.sum-line .clip{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.side-label{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 4px -12px}
+.sc-label{color:#a86200}
+.shell{position:relative}
+@media (max-width:1240px){.shell.is-admin main{padding-top:76px}}
+.nav.sc-nav{position:absolute;top:18px;right:24px;z-index:5;width:auto;min-height:0;padding:8px 14px;border:1px solid #f0c36d;background:#fff5e2;color:#7a4a00;font-weight:600;box-shadow:0 2px 8px rgba(194,122,0,.15)}.sc-nav svg{stroke:#c27a00}
+.sc-btn-txt{display:flex;flex-direction:column;line-height:1.15}.sc-btn-txt small{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#a86200}
+@media (max-width:760px){.nav.sc-nav{top:12px;right:12px;z-index:20;position:absolute}.shell.is-admin main{padding-top:18px}}
+.sc-nav:hover{background:#ffedc9}
+.nav.sc-nav.on{background:#ffe2a8;color:#6b3f00;border-color:#e0a63a}.nav.sc-nav.on svg{stroke:#a86200}
+.sc-nav .count{background:#d9443b}
+.lead-pill{display:inline-block;background:#fff5e2;border:1px solid #f0c36d;color:#7a4a00;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
+#t-chats .sc-list,#t-chats .sc-main{border-color:#f0c36d}
+#t-chats .bubble.mine{background:#c27a00}
+#t-chats .sc-item.on{background:#fff0d2}
+.sc-wrap{display:grid;grid-template-columns:260px 1fr;gap:16px;align-items:start}
+.sc-list{padding:8px}
+.sc-item{display:block;width:100%;text-align:left;border:0;background:none;padding:10px 12px;border-radius:10px;cursor:pointer;color:var(--ink)}
+.sc-item:hover{background:var(--bg)}
+.sc-item.on{background:var(--sprout)}
+.sc-item b{display:flex;align-items:center;gap:6px;font-size:15px}
+.sc-item small{display:block;color:var(--muted);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc-item .dot{width:8px;height:8px;border-radius:50%;background:#d9443b;flex:none}
+#sc-show-arch{margin:8px 12px}
+.sc-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.sc-top small{display:block;color:var(--muted);font-size:13px}
+.sc-top a{color:var(--leaf)}
+.sc-thread{height:calc(100vh - 360px)}
+@media (max-width:760px){.sc-wrap{grid-template-columns:1fr}.sc-thread{height:50vh}}
+.arch-nav + .side-foot{margin-top:8px}
+.count.muted{background:var(--line);color:var(--soil)}
+.arch-group{margin-bottom:18px}.arch-group:last-child{margin-bottom:0}
+.arch-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;border-bottom:1px solid var(--line);padding-bottom:4px}
+.arch-group h3{font-size:18px}
+.danger-link{color:var(--danger)}
+.arch-group h3 span{font-family:Inter,system-ui,sans-serif;font-size:13px;color:var(--muted);font-weight:500}
+.arch-empty{color:var(--muted);font-size:14px;margin:10px 4px}
+.struck{text-decoration:line-through;color:var(--muted)}
+.notes-sub{font-size:16px;margin:8px 0 0;color:var(--muted)}
+/* upload */
+.drop{border:2px dashed var(--line);border-radius:14px;padding:36px 16px;text-align:center;cursor:pointer;color:var(--muted);margin-bottom:12px}
+.drop:hover{border-color:var(--leaf);background:var(--sprout);color:var(--leaf)}
+.drop strong{display:block;color:var(--soil);font-size:17px;margin:8px 0 2px}
+.progress{font-size:14px;color:var(--leaf);min-height:20px}
+.drop-overlay{position:fixed;inset:0;background:rgba(47,107,63,.92);display:grid;place-items:center;z-index:30;color:#fff;text-align:center;pointer-events:none;padding:16px}
+.drop-overlay>div{border:3px dashed rgba(255,255,255,.85);border-radius:22px;padding:44px 40px;font-family:Fraunces,Georgia,serif;font-size:clamp(24px,5vw,34px);font-weight:700;max-width:520px;width:100%}
+.drop-overlay small{display:block;font-family:Inter,system-ui,sans-serif;font-size:15px;font-weight:500;opacity:.9;margin-top:8px}
+
+/* project */
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin:6px 0 18px}
+.step .bar{height:8px;border-radius:99px;background:var(--line)}
+.step span{display:block;font-size:13px;color:var(--muted);margin-top:6px;text-align:center}
+.step.done .bar{background:var(--leaf-2)}.step.now .bar{background:var(--sky)}
+.step.now span{color:var(--sky);font-weight:600}
+.callout{background:var(--bg);border-radius:12px;padding:14px 16px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:16px}
+.fact{border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.fact small{color:var(--muted);font-size:13px;display:block}.fact b{font-weight:600;overflow-wrap:anywhere}
+.admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
+.inline{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:8px;align-items:end}
+.inv-form{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) 110px auto;gap:8px;align-items:end;margin-bottom:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.inv-form label,.inline label{margin-top:0}
+.modal-bg{position:fixed;inset:0;background:rgba(40,30,20,.4);display:grid;place-items:center;padding:16px;z-index:20}
+.modal{width:100%;max-width:420px;background:var(--card);border-radius:16px;padding:24px}
+
+@media (max-width:760px){
+  .shell{grid-template-columns:1fr}
+  .side{position:sticky;top:0;z-index:10;height:auto;flex-direction:column;gap:10px;padding:12px;border-right:0;border-bottom:1px solid var(--line)}
+  nav{flex-direction:row;overflow-x:auto;gap:4px}
+  .nav{width:auto;flex:none;padding:8px 12px}
+  .side-foot{display:none}
+  .arch-nav{margin-top:0}
+  main{padding:18px 14px}
+  .thread{height:58vh}
+  .bubble{max-width:88%}
+  .inline,.inv-form{grid-template-columns:1fr}
+  .item{flex-wrap:wrap}.acts{width:100%}
+  .step span{font-size:11px}
+}
+
+</style>
+</head>
+<body>
+
+<div id="v-loading" class="auth-wrap"><p style="color:var(--muted)">Loading…</p></div>
+
+<div id="v-login" class="auth-wrap hidden">
+  <form class="auth" id="f-login">
+    <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small>Client portal</small></div></div>
+    <h2>Welcome back</h2>
+    <p>Sign in to see your project.</p>
+    <label for="l-email">Email</label><input id="l-email" type="email" autocomplete="email" required>
+    <label for="l-pass">Password</label><input id="l-pass" type="password" autocomplete="current-password" required>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:18px">
+      <button type="button" class="linkbtn" id="b-forgot">Forgot password?</button>
+      <button class="btn" type="submit">Sign in</button>
+    </div>
+    <div class="msg" id="m-login"></div>
+    <p style="font-size:13px;margin-top:12px">Accounts are by invitation. Need access? Contact Kortz Made.</p>
+  </form>
+</div>
+
+<div id="v-setup" class="auth-wrap hidden">
+  <form class="auth" id="f-setup">
+    <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small>Owner setup</small></div></div>
+    <h2>Create the owner account</h2>
+    <p>The first account created becomes the portal admin.</p>
+    <label>Your name</label><input id="s-name" required>
+    <label>Email</label><input id="s-email" type="email" required>
+    <label>Password (8+ characters)</label><input id="s-pass" type="password" minlength="8" required>
+    <button class="btn" style="margin-top:18px;width:100%">Create owner account</button>
+    <div class="msg" id="m-setup"></div>
+  </form>
+</div>
+
+<div id="v-password" class="auth-wrap hidden">
+  <form class="auth" id="f-password">
+    <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small>Client portal</small></div></div>
+    <h2>Choose your password</h2>
+    <p>You'll use this with your email to sign in from now on.</p>
+    <label>New password (8+ characters)</label><input id="p-pass" type="password" minlength="8" autocomplete="new-password" required>
+    <label>Confirm password</label><input id="p-pass2" type="password" minlength="8" autocomplete="new-password" required>
+    <button class="btn" style="margin-top:18px;width:100%">Save and continue</button>
+    <div class="msg" id="m-password"></div>
+  </form>
+</div>
+
+<div id="v-mfa" class="auth-wrap hidden">
+  <form class="auth" id="f-mfa">
+    <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small>Two-step sign-in</small></div></div>
+    <div id="mfa-enroll" class="hidden">
+      <h2>Turn on 2FA</h2>
+      <p>Your admin account needs a second step. Scan this with an authenticator app (Google Authenticator, Authy, 1Password…), then type the 6-digit code it shows.</p>
+      <img id="mfa-qr" alt="QR code for your authenticator app" width="180" height="180" style="display:block;margin:16px auto;background:#fff;padding:8px;border-radius:12px">
+      <p style="font-size:13px">Can't scan? Enter this key instead: <code id="mfa-secret" style="word-break:break-all"></code></p>
+    </div>
+    <div id="mfa-check">
+      <h2>Enter your code</h2>
+      <p>Open your authenticator app and type the 6-digit code for Kortz Made.</p>
+    </div>
+    <label for="mfa-code">6-digit code</label>
+    <input id="mfa-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" maxlength="6" required>
+    <button class="btn" style="margin-top:18px;width:100%">Verify</button>
+    <div class="msg" id="m-mfa"></div>
+    <button type="button" class="linkbtn" data-signout style="margin-top:12px">Sign out</button>
+  </form>
+</div>
+
+<div id="v-inactive" class="auth-wrap hidden">
+  <div class="auth">
+    <h2>No portal access yet</h2>
+    <p>This account hasn't been set up as a Kortz Made client. If you're expecting access, reach out and we'll send you an invite.</p>
+    <button class="btn ghost" style="margin-top:18px" data-signout>Sign out</button>
+  </div>
+</div>
+
+<div id="v-app" class="shell hidden">
+  <aside class="side">
+    <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small id="h-sub">Client portal</small></div></div>
+    <button class="nav ov-nav hidden" id="nav-overview" data-tab="overview" title="All clients"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+    <div class="side-label hidden" id="lbl-clients">Clients</div>
+    <div class="picker hidden" id="picker">
+      <select id="client-select" aria-label="Client"></select>
+      <button class="linkbtn" id="b-invite">+ Invite a client</button>
+    </div>
+    <nav id="nav">
+      <button class="nav hidden" id="nav-summary" data-tab="summary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Overview</button>
+      <button class="nav on" data-tab="chat"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Chat</button>
+      <button class="nav" data-tab="notes"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg>Notes<span class="count hidden" id="todo-count"></span></button>
+      <button class="nav" data-tab="upload"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Upload</button>
+      <button class="nav" data-tab="invoices"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Invoices<span class="count hidden" id="due-count"></span></button>
+      <button class="nav" data-tab="project"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Project info</button>
+    </nav>
+    <button class="nav arch-nav hidden" id="nav-archive" data-tab="archive"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive<span class="count muted hidden" id="arch-count"></span></button>
+    <div class="side-foot">
+      <div class="who" id="h-who"></div>
+      <div class="row2"><span class="stagepill" id="h-stage"></span><button class="linkbtn" data-signout>Sign out</button></div>
+    </div>
+  </aside>
+
+  <main>
+    <button class="nav sc-nav hidden" id="nav-chats" data-tab="chats"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="sc-btn-txt"><small>Potential clients</small>Website chats</span><span class="count hidden" id="chats-count"></span></button>
+    <div id="no-client" class="hidden"><div class="head"><h1>No clients yet</h1><p>Use “+ Invite a client” in the sidebar. They'll get an email to set their password.</p></div></div>
+
+    <section id="t-overview" class="hidden">
+      <div class="head"><h1>Dashboard</h1><p id="ov-sub">Everything across your clients and website chats.</p></div>
+      <div class="ov-stats" id="ov-stats"></div>
+      <div class="ov-grid">
+        <div class="panel"><h3 class="ov-h">Needs your attention</h3><div id="ov-todo"></div></div>
+        <div class="panel"><h3 class="ov-h">Money</h3><div id="ov-money"></div></div>
+      </div>
+      <div class="panel" style="margin-top:16px"><h3 class="ov-h">Clients</h3><div id="ov-clients"></div></div>
+    </section>
+
+    <section id="t-chats" class="hidden">
+      <div class="head"><span class="lead-pill">Potential clients · only you see this</span><h1>Website chats</h1><p>People who tapped “Talk to Noah” on kortzmade.com. New messages show up here instantly.</p></div>
+      <div class="sc-wrap">
+        <div class="panel sc-list"><div id="sc-list"></div><button class="linkbtn" id="sc-show-arch">Show archived</button></div>
+        <div class="panel sc-main">
+          <div id="sc-empty" class="empty">Pick a chat on the left.</div>
+          <div id="sc-open" class="hidden">
+            <div class="sc-top"><div><b id="sc-name"></b><small id="sc-meta"></small></div><button class="btn ghost small" id="sc-archive">Archive</button></div>
+            <div class="thread sc-thread" id="sc-thread"></div>
+            <form class="compose" id="f-sc">
+              <textarea id="sc-body" placeholder="Reply…" required></textarea>
+              <button class="btn">Send</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div id="workspace">
+      <div class="who-banner hidden" id="who-banner"><small>You're working with</small><b id="wb-name"></b><span id="wb-sub"></span></div>
+      <section id="t-summary" class="hidden">
+        <div class="head"><h1>Overview</h1><p>Everything for this client at a glance.</p></div>
+        <div class="ov-stats" id="sum-stats"></div>
+        <div class="sum-grid" id="sum-grid"></div>
+      </section>
+
+      <section id="t-chat">
+        <div class="head"><h1>Chat</h1><p id="chat-sub"></p></div>
+        <div class="panel">
+          <div class="thread" id="thread"></div>
+          <form class="compose" id="f-msg">
+            <textarea id="msg-body" placeholder="Write a message…" required></textarea>
+            <button class="btn">Send</button>
+          </form>
+        </div>
+      </section>
+
+      <section id="t-notes" class="hidden">
+        <div class="head"><h1>Notes</h1><p>Ideas, feedback and things to remember for the website.</p></div>
+        <div class="panel">
+          <form class="addnote" id="f-note">
+            <textarea id="note-body" placeholder="Add a note…" required></textarea>
+            <button class="btn">Add</button>
+          </form>
+          <div id="note-list"></div>
+        </div>
+      </section>
+
+      <section id="t-upload" class="hidden">
+        <div class="head"><h1>Upload</h1><p>Photos, logos and documents for your site. Up to 50 MB each.</p></div>
+        <div class="panel">
+          <div class="drop" id="drop">
+            <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+            <strong>Drag files here, or click to choose</strong>
+            <span style="font-size:14px">You can also drop files anywhere on the page</span>
+          </div>
+          <input type="file" id="file-input" multiple class="hidden">
+          <div class="progress" id="up-progress"></div>
+          <div class="list" id="file-list"></div>
+        </div>
+      </section>
+
+      <section id="t-invoices" class="hidden">
+        <div class="head"><h1>Invoices</h1><p>Payments and links for your project.</p></div>
+        <div class="panel">
+          <form class="inv-form hidden" id="f-link">
+            <div><label>Type</label><select id="lk-kind"><option value="invoice">Invoice</option><option value="preview">Site preview</option><option value="link">Link</option></select></div>
+            <div><label>Title</label><input id="lk-title" required placeholder="Deposit – 50%"></div>
+            <div><label>URL</label><input id="lk-url" type="url" required placeholder="https://…"></div>
+            <div><label>Amount ($)</label><input id="lk-amount" type="number" step="0.01" min="0"></div>
+            <button class="btn">Add</button>
+          </form>
+          <div class="list" id="link-list"></div>
+        </div>
+      </section>
+
+      <section id="t-archive" class="hidden">
+        <div class="head"><h1>Archive</h1><p>Cleared to-dos and deleted notes and files. Only you can see this.</p></div>
+        <div class="panel" id="archive-list"></div>
+      </section>
+
+      <section id="t-project" class="hidden">
+        <div class="head"><h1 id="w-title">Your project</h1><p id="w-sub"></p></div>
+        <div class="panel">
+          <h3 style="font-size:18px;margin-bottom:6px">Where things stand</h3>
+          <div class="track" id="track"></div>
+          <div class="callout hidden" id="w-note"></div>
+          <div class="facts" id="facts"></div>
+          <div class="admin-box hidden" id="admin-status">
+            <div class="inline">
+              <div><label>Project stage</label><select id="st-stage"></select></div>
+              <div><label>Update for the client</label><input id="st-note" placeholder="e.g. Homepage draft is ready for your review"></div>
+              <button class="btn" id="b-status">Save</button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+
+<div class="drop-overlay hidden" id="drop-overlay"><div>Drop to upload<small id="drop-who">Files go to this project</small></div></div>
+
+<div class="modal-bg hidden" id="invite-modal">
+  <form class="modal" id="f-invite">
+    <h2>Invite a client</h2>
+    <p style="color:var(--muted);margin:6px 0 0">They'll get an email with a link to set their password.</p>
+    <label>Client name</label><input id="iv-name" required>
+    <label>Business name</label><input id="iv-biz">
+    <label>Email</label><input id="iv-email" type="email" required>
+    <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:18px">
+      <button type="button" class="btn ghost" id="b-invite-cancel">Cancel</button>
+      <button class="btn">Send invite</button>
+    </div>
+    <div class="msg" id="m-invite"></div>
+  </form>
+</div>
+
+<script>
+const SUPABASE_URL = "https://yxqpkjsjezgqsyupobjb.supabase.co";
+const SUPABASE_KEY = "sb_publishable_AvpGlCMgolM-dYVXorooVg_zNkhl42n";
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+const STAGES = ["Kickoff","Design","Build","Review","Launch","Live"];
+const BUCKET = "client-files";
+const HOME = location.origin + location.pathname.replace(/index\.html$/, "").replace(/\/?$/, "/");
+
+const $ = s => document.querySelector(s);
+const $$ = s => document.querySelectorAll(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const when = d => new Date(d).toLocaleString([], {month:"short", day:"numeric", hour:"numeric", minute:"2-digit"});
+const day = d => new Date(d).toLocaleDateString([], {month:"long", day:"numeric", year:"numeric"});
+const size = b => b > 1e6 ? (b/1e6).toFixed(1)+" MB" : Math.max(1, Math.round(b/1e3))+" KB";
+const say = (el, text, ok) => { el.textContent = text || ""; el.className = "msg " + (ok ? "ok" : "err"); };
+const nameOf = c => c.business_name || c.full_name || c.email;
+
+let me = null, current = null, clients = [], channel = null, recovering = false;
+let tab = "chat", scChats = [], scOpen = null, scArch = false, adminCh = null, newFrom = new Set();
+const isAdmin = () => me?.role === "admin";
+
+function show(view){
+  ["loading","login","setup","password","mfa","inactive","app"].forEach(v => $("#v-"+v).classList.toggle("hidden", v !== view));
+}
+
+async function boot(){
+  if (location.hash.includes("type=recovery")) recovering = true;
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return show(location.hash === "#setup" ? "setup" : "login");
+  me = (await sb.from("profiles").select("*").eq("id", session.user.id).single()).data;
+  if (!me) return show("inactive");
+  if (recovering || me.needs_password) return show("password");
+  if (!me.active) return show("inactive");
+  if (me.role === "admin" && !(await mfaGate())) return;
+  if (location.hash && location.hash !== "#chats") history.replaceState(null, "", HOME);
+  startApp();
+}
+
+/* 2FA (authenticator app) - required for the admin account */
+let mfaFactor = null;
+async function mfaGate(){
+  const { data: aal } = await sb.auth.mfa.getAuthenticatorAssuranceLevel();
+  if (aal && aal.currentLevel === "aal2") return true;
+  const { data: f } = await sb.auth.mfa.listFactors();
+  const done = ((f && f.totp) || []).find(x => x.status === "verified");
+  $("#mfa-code").value = ""; say($("#m-mfa"), "");
+  if (done) {
+    mfaFactor = done.id;
+    $("#mfa-enroll").classList.add("hidden"); $("#mfa-check").classList.remove("hidden");
+  } else {
+    for (const x of ((f && f.all) || []).filter(x => x.status !== "verified")) await sb.auth.mfa.unenroll({ factorId: x.id });
+    const { data: en, error } = await sb.auth.mfa.enroll({ factorType: "totp", friendlyName: "Kortz Made admin" });
+    if (error) { show("mfa"); return say($("#m-mfa"), error.message), false; }
+    mfaFactor = en.id;
+    $("#mfa-qr").src = en.totp.qr_code; $("#mfa-secret").textContent = en.totp.secret;
+    $("#mfa-enroll").classList.remove("hidden"); $("#mfa-check").classList.add("hidden");
+  }
+  show("mfa"); setTimeout(() => $("#mfa-code").focus(), 50);
+  return false;
+}
+$("#f-mfa").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("#m-mfa"); say(m, "Checking…", true);
+  const { error } = await sb.auth.mfa.challengeAndVerify({ factorId: mfaFactor, code: $("#mfa-code").value.trim() });
+  if (error) return say(m, /invalid|expired/i.test(error.message) ? "That code didn't work. Try the newest one from your app." : error.message);
+  say(m, ""); boot();
+};
+
+sb.auth.onAuthStateChange(event => { if (event === "PASSWORD_RECOVERY") { recovering = true; show("password"); } });
+
+$("#f-login").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("#m-login"); say(m, "Signing in…", true);
+  const { error } = await sb.auth.signInWithPassword({ email: $("#l-email").value.trim(), password: $("#l-pass").value });
+  if (error) return say(m, error.message === "Invalid login credentials" ? "That email and password don't match." : error.message);
+  say(m, ""); boot();
+};
+$("#b-forgot").onclick = async () => {
+  const email = $("#l-email").value.trim(), m = $("#m-login");
+  if (!email) return say(m, "Type your email above first, then tap “Forgot password?”.");
+  const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: HOME });
+  say(m, error ? error.message : "If that email has an account, a reset link is on its way.", !error);
+};
+$("#f-setup").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("#m-setup"); say(m, "Creating…", true);
+  const { data, error } = await sb.auth.signUp({
+    email: $("#s-email").value.trim(), password: $("#s-pass").value,
+    options: { data: { full_name: $("#s-name").value.trim(), business_name: "Kortz Made" }, emailRedirectTo: HOME }
+  });
+  if (error) return say(m, error.message);
+  if (!data.session) return say(m, "Check your email to confirm the account, then sign in here.", true);
+  boot();
+};
+$("#f-password").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("#m-password"), p = $("#p-pass").value;
+  if (p !== $("#p-pass2").value) return say(m, "Those passwords don't match.");
+  const { error } = await sb.auth.updateUser({ password: p });
+  if (error) return say(m, error.message);
+  const { data: { user } } = await sb.auth.getUser();
+  await sb.from("profiles").update({ needs_password: false }).eq("id", user.id);
+  recovering = false;
+  history.replaceState(null, "", HOME);
+  boot();
+};
+$$("[data-signout]").forEach(b => b.onclick = async () => { await sb.auth.signOut(); location.replace(HOME); });
+
+async function startApp(){
+  show("app");
+  $("#h-who").textContent = me.full_name || me.email;
+  $("#h-sub").textContent = isAdmin() ? "Admin" : "Client portal";
+  $("#picker").classList.toggle("hidden", !isAdmin());
+  $("#nav-archive").classList.toggle("hidden", !isAdmin());
+  ["#nav-chats","#lbl-clients","#nav-overview","#nav-summary"].forEach(s => $(s).classList.toggle("hidden", !isAdmin()));
+  $("#v-app").classList.toggle("is-admin", isAdmin());
+  $("#admin-status").classList.toggle("hidden", !isAdmin());
+  $("#f-link").classList.toggle("hidden", !isAdmin());
+  $("#st-stage").innerHTML = STAGES.map((s,i) => `<option value="${i}">${s}</option>`).join("");
+  openTab("chat");
+  if (isAdmin()) {
+    await loadClients();
+    if (clients[0]) selectClient(clients[0].id);
+    else { $("#h-stage").textContent = ""; syncMain(); }
+    watchAdmin(); await loadSiteChats();
+    openTab(location.hash === "#chats" ? "chats" : "overview");
+  } else selectClient(me.id);
+}
+
+async function loadClients(){
+  const { data } = await sb.from("profiles").select("*").eq("role","client").order("created_at",{ascending:false});
+  clients = data || [];
+  $("#client-select").innerHTML = clients.map(c => `<option value="${esc(c.id)}">${newFrom.has(c.id) ? "● " : ""}${esc(nameOf(c))}${c.needs_password ? " (invited)" : ""}</option>`).join("");
+  if (current) $("#client-select").value = current.id;
+}
+$("#client-select").onchange = e => selectClient(e.target.value);
+
+function selectClient(id){
+  current = isAdmin() ? clients.find(c => c.id === id) : me;
+  if (!current) return;
+  syncMain();
+  if (isAdmin()) { $("#client-select").value = id; newFrom.delete(id); markClients(); }
+  renderStatus();
+  loadMessages(); loadNotes(); loadFiles(); loadLinks(); loadArchive();
+  if (tab === "summary") loadSummary();
+  if (channel) sb.removeChannel(channel);
+  channel = sb.channel("msgs-"+id).on("postgres_changes",
+    { event:"INSERT", schema:"public", table:"messages", filter:`client_id=eq.${id}` }, () => loadMessages()).subscribe();
+}
+
+function renderStatus(){
+  const s = current.stage || 0;
+  $("#who-banner").classList.toggle("hidden", !isAdmin());
+  if (isAdmin()) {
+    $("#wb-name").textContent = nameOf(current);
+    const person = current.business_name && current.full_name ? current.full_name : "";
+    $("#wb-sub").textContent = [person, "Stage: " + STAGES[s]].filter(Boolean).join(" · ");
+  }
+  $("#h-stage").textContent = "Stage: " + STAGES[s];
+  $("#chat-sub").textContent = isAdmin() ? `Talking with ${current.full_name || nameOf(current)}` : "Message Kortz Made any time. We usually reply within a day.";
+  $("#w-title").textContent = isAdmin() ? nameOf(current) : "Project info";
+  $("#w-sub").textContent = isAdmin() ? `${current.full_name || ""} · ${current.email}` : `Your ${current.business_name ? current.business_name + " " : ""}website`;
+  $("#track").innerHTML = STAGES.map((st,i) => `<div class="step ${i<s?"done":i===s?"now":""}"><div class="bar"></div><span>${st}</span></div>`).join("");
+  $("#w-note").textContent = current.status_note || "";
+  $("#w-note").classList.toggle("hidden", !current.status_note);
+  const facts = [
+    ["Current stage", STAGES[s]],
+    ["Next step", s < 5 ? STAGES[s+1] : "Your site is live 🎉"],
+    ["Started", day(current.created_at)],
+    isAdmin() ? ["Login", current.needs_password ? "Invite sent, not signed in yet" : "Active"] : ["Questions?", "Send a message in Chat"],
+  ];
+  $("#facts").innerHTML = facts.map(([k,v]) => `<div class="fact"><small>${esc(k)}</small><b>${esc(v)}</b></div>`).join("");
+  $("#st-stage").value = s; $("#st-note").value = current.status_note || "";
+}
+$("#b-status").onclick = async () => {
+  const stage = +$("#st-stage").value, status_note = $("#st-note").value.trim() || null;
+  const { error } = await sb.from("profiles").update({ stage, status_note }).eq("id", current.id);
+  if (error) return alert(error.message);
+  Object.assign(current, { stage, status_note }); renderStatus(); loadClients();
+};
+
+function syncMain(){
+  const sc = tab === "chats" || tab === "overview";
+  $("#t-chats").classList.toggle("hidden", tab !== "chats");
+  $("#t-overview").classList.toggle("hidden", tab !== "overview");
+  $("#workspace").classList.toggle("hidden", sc || !current);
+  $("#no-client").classList.toggle("hidden", sc || !!current || !isAdmin());
+}
+function openTab(name){
+  tab = name;
+  $$(".nav").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
+  ["summary","chat","notes","upload","invoices","project","archive"].forEach(n => $("#t-"+n).classList.toggle("hidden", n !== name));
+  syncMain();
+  if (name === "chat") $("#thread").scrollTop = 1e9;
+  if (name === "chats") { loadSiteChats(); if (scOpen) markRead(scOpen); }
+  if (name === "overview") loadOverview();
+  if (name === "summary") loadSummary();
+}
+
+/* admin: per-client overview */
+async function loadSummary(){
+  if (!isAdmin() || !current) return;
+  const id = current.id;
+  const [m, n, f, l] = await Promise.all([
+    sb.from("messages").select("*").eq("client_id", id).order("created_at", { ascending:false }),
+    sb.from("notes").select("*").eq("client_id", id).order("created_at", { ascending:false }),
+    sb.from("files").select("*").eq("client_id", id).order("created_at", { ascending:false }),
+    sb.from("links").select("*").eq("client_id", id).order("created_at", { ascending:false }),
+  ]);
+  if (!current || current.id !== id) return;
+  const msgs = m.data || [], notes = (n.data || []).filter(x => !x.archived_at), files = (f.data || []).filter(x => !x.archived_at), links = l.data || [];
+  const waiting = msgs[0] && msgs[0].sender_id !== me.id;
+  const todos = [];
+  notes.filter(x => x.author_id !== me.id || x.from_message).forEach(x => {
+    const ch = x.checked || [], cl = x.cleared || [];
+    splitTasks(x.body).items.forEach((t, i) => { if (!cl.includes(i) && !ch.includes(i)) todos.push({ t, at: x.created_at }); });
+  });
+  const inv = links.filter(x => x.kind === "invoice"), due = inv.filter(x => !x.paid);
+  const dueAmt = due.reduce((s, x) => s + Number(x.amount || 0), 0), paidAmt = inv.filter(x => x.paid).reduce((s, x) => s + Number(x.amount || 0), 0);
+  const fromClient = files.filter(x => x.uploaded_by !== me.id);
+  const who = esc(current.full_name || "Client");
+  $("#sum-stats").innerHTML = [
+    ["chat", waiting ? "Reply" : "✓", waiting ? `New message ${ago2(msgs[0].created_at)}` : "You're caught up", waiting ? "warn" : ""],
+    ["notes", todos.length, "Open to-dos"],
+    ["upload", files.length, `Files · ${fromClient.length} from ${who}`],
+    ["invoices", money(dueAmt), `Unpaid · ${due.length} invoice${due.length === 1 ? "" : "s"}`, due.length ? "warn" : ""],
+    ["project", STAGES[current.stage || 0], "Project stage"],
+  ].map(([k, v, t, cls]) => `<button class="ov-stat ${cls || ""}" data-sum="${k}"><b>${v}</b><small>${t}</small></button>`).join("");
+  const card = (k, title, body) => `<div class="sum-card"><div class="sum-top"><h3>${title}</h3><button class="linkbtn" data-sum="${k}">Open</button></div>${body}</div>`;
+  const none = t => `<div class="empty" style="padding:10px 0">${t}</div>`;
+  $("#sum-grid").innerHTML = [
+    card("chat", "Latest messages", msgs.length ? msgs.slice(0, 3).map((x, i) => `<div class="sum-line ${i === 0 && waiting ? "new" : ""}"><span class="clip">${esc(x.body)}</span><small>${x.sender_id === me.id ? "You" : who} · ${when(x.created_at)}</small></div>`).join("") : none("No messages yet.")),
+    card("notes", "Open to-dos", todos.length ? todos.slice(0, 5).map(x => `<div class="sum-line">☐ ${esc(x.t)}<small>${when(x.at)}</small></div>`).join("") + (todos.length > 5 ? `<small style="color:var(--muted)">+ ${todos.length - 5} more</small>` : "") : none("No open to-dos.")),
+    card("notes", "Recent notes", notes.length ? notes.slice(0, 3).map(x => `<div class="sum-line"><span class="clip">${esc(x.body)}</span><small>${x.author_id === me.id ? "You" : who} · ${when(x.created_at)}</small></div>`).join("") : none("No notes yet.")),
+    card("upload", "Recent files", files.length ? files.slice(0, 4).map(x => `<div class="sum-line">${esc(x.name)}<small>${x.uploaded_by === me.id ? "You" : who} · ${size(x.size || 0)} · ${when(x.created_at)}</small></div>`).join("") : none("No files yet.")),
+    card("invoices", "Invoices & links", links.length ? links.slice(0, 4).map(x => `<div class="sum-line">${esc(x.title)}${x.amount != null ? ` · ${money(x.amount)}` : ""}<small>${x.kind === "invoice" ? (x.paid ? "Paid" : "Due") : x.kind === "preview" ? "Site preview" : "Link"} · ${when(x.created_at)}</small></div>`).join("") + `<small style="color:var(--muted)">Collected ${money(paidAmt)} · Waiting ${money(dueAmt)}</small>` : none("No invoices or links yet.")),
+    card("project", "Project", `<div class="sum-line">Stage: <b>${STAGES[current.stage || 0]}</b>${(current.stage || 0) < 5 ? `<small>Next: ${STAGES[(current.stage || 0) + 1]}</small>` : ""}</div>${current.status_note ? `<div class="sum-line">${esc(current.status_note)}<small>Update shown to the client</small></div>` : ""}<div class="sum-line">${esc(current.email)}<small>Client since ${day(current.created_at)}${current.needs_password ? " · invite not accepted yet" : ""}</small></div>`),
+  ].join("");
+  $$("[data-sum]").forEach(b => b.onclick = () => openTab(b.dataset.sum));
+}
+
+/* admin: overview dashboard */
+const money = n => "$" + Number(n || 0).toLocaleString(undefined, { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+const ago2 = d => { const m = (Date.now() - new Date(d)) / 6e4; return m < 60 ? Math.max(1, Math.round(m)) + "m ago" : m < 1440 ? Math.round(m/60) + "h ago" : Math.round(m/1440) + "d ago"; };
+async function loadOverview(){
+  if (!isAdmin()) return;
+  const [m, n, l] = await Promise.all([
+    sb.from("messages").select("client_id, sender_id, body, created_at").order("created_at", { ascending:false }),
+    sb.from("notes").select("*"),
+    sb.from("links").select("*"),
+  ]);
+  const msgs = m.data || [], notes = (n.data || []).filter(x => !x.archived_at), links = l.data || [];
+  const per = clients.map(c => {
+    const last = msgs.find(x => x.client_id === c.id);
+    let todo = 0;
+    notes.filter(x => x.client_id === c.id && (x.author_id !== me.id || x.from_message)).forEach(x => {
+      const ch = x.checked || [], cl = x.cleared || [];
+      splitTasks(x.body).items.forEach((_, i) => { if (!cl.includes(i) && !ch.includes(i)) todo++; });
+    });
+    const inv = links.filter(x => x.client_id === c.id && x.kind === "invoice");
+    const due = inv.filter(x => !x.paid), paid = inv.filter(x => x.paid);
+    return { c, last, waiting: !!(last && last.sender_id !== me.id), todo,
+      dueAmt: due.reduce((s, x) => s + Number(x.amount || 0), 0), dueN: due.length, paidAmt: paid.reduce((s, x) => s + Number(x.amount || 0), 0) };
+  });
+  const leads = scChats.filter(unreadChat), openLeads = scChats.filter(c => !c.archived_at);
+  const waiting = per.filter(p => p.waiting), todos = per.reduce((s, p) => s + p.todo, 0);
+  const dueAmt = per.reduce((s, p) => s + p.dueAmt, 0), dueN = per.reduce((s, p) => s + p.dueN, 0), paidAmt = per.reduce((s, p) => s + p.paidAmt, 0);
+  const active = clients.filter(c => (c.stage || 0) < 5).length;
+  $("#ov-sub").textContent = `${new Date().toLocaleDateString([], { weekday:"long", month:"long", day:"numeric" })} · ${clients.length} client${clients.length === 1 ? "" : "s"}`;
+  $("#ov-stats").innerHTML = [
+    ["chat", waiting.length, "Clients waiting on a reply", waiting.length ? "warn" : ""],
+    ["chats", leads.length, `New website chats${openLeads.length ? ` · ${openLeads.length} open` : ""}`, "lead"],
+    ["todo", todos, "Open to-dos"],
+    ["money", money(dueAmt), `Unpaid · ${dueN} invoice${dueN === 1 ? "" : "s"}`, dueN ? "warn" : ""],
+    ["clients", active, "Projects in progress"],
+  ].map(([k, v, t, cls]) => `<button class="ov-stat ${cls || ""}" data-ov="${k}"><b>${v}</b><small>${t}</small></button>`).join("");
+  const rows = [];
+  leads.forEach(c => rows.push(`<button class="ov-row" data-ovsc="${esc(c.id)}"><span class="tag lead">Website</span><span class="t">${esc(c.name || "Website visitor")} wrote in<small>${esc(c.contact || "No contact left")} · ${ago2(c.last_message_at)}</small></span></button>`));
+  waiting.forEach(p => rows.push(`<button class="ov-row" data-ovc="${esc(p.c.id)}" data-tab2="chat"><span class="tag">Reply</span><span class="t">${esc(nameOf(p.c))}<small>${esc(p.last.body)}</small></span><small>${ago2(p.last.created_at)}</small></button>`));
+  per.filter(p => p.todo).forEach(p => rows.push(`<button class="ov-row" data-ovc="${esc(p.c.id)}" data-tab2="notes"><span class="tag">To-do</span><span class="t">${esc(nameOf(p.c))}<small>${p.todo} open request${p.todo === 1 ? "" : "s"}</small></span></button>`));
+  per.filter(p => p.dueN).forEach(p => rows.push(`<button class="ov-row" data-ovc="${esc(p.c.id)}" data-tab2="invoices"><span class="tag due">Unpaid</span><span class="t">${esc(nameOf(p.c))}<small>${money(p.dueAmt)} across ${p.dueN} invoice${p.dueN === 1 ? "" : "s"}</small></span></button>`));
+  $("#ov-todo").innerHTML = rows.join("") || '<div class="empty">You\'re all caught up. 🎉</div>';
+  $("#ov-money").innerHTML = `<div class="ov-money-row"><span>Collected</span><b>${money(paidAmt)}</b></div><div class="ov-money-row"><span>Waiting on payment</span><b>${money(dueAmt)}</b></div><div class="ov-money-row"><span>Total invoiced</span><b>${money(paidAmt + dueAmt)}</b></div>`;
+  $("#ov-clients").innerHTML = clients.length ? `<table class="ov-table"><thead><tr><th>Client</th><th>Stage</th><th class="hide-sm">Last message</th><th>To-dos</th><th class="hide-sm">Unpaid</th></tr></thead><tbody>${per.map(p => `<tr data-ovc="${esc(p.c.id)}" data-tab2="summary">
+      <td><b>${esc(nameOf(p.c))}</b><small>${esc(p.c.full_name || p.c.email)}${p.c.needs_password ? " · invited" : ""}</small></td>
+      <td><span class="stagepill">${STAGES[p.c.stage || 0]}</span></td>
+      <td class="hide-sm">${p.last ? `${p.last.sender_id === me.id ? "You" : "Client"} · ${ago2(p.last.created_at)}` : "None yet"}</td>
+      <td>${p.todo || "—"}</td><td class="hide-sm">${p.dueN ? money(p.dueAmt) : "—"}</td></tr>`).join("")}</tbody></table>`
+    : '<div class="empty">No clients yet. Use “+ Invite a client” in the sidebar.</div>';
+  $$("[data-ovc]").forEach(r => r.onclick = () => { selectClient(r.dataset.ovc); openTab(r.dataset.tab2 || "chat"); });
+  $$("[data-ovsc]").forEach(r => r.onclick = () => { openTab("chats"); openSc(r.dataset.ovsc); });
+  $$("[data-ov]").forEach(b => b.onclick = () => {
+    const k = b.dataset.ov;
+    if (k === "chats") return openTab("chats");
+    const target = k === "chat" ? waiting[0] : k === "todo" ? per.find(p => p.todo) : k === "money" ? per.find(p => p.dueN) : null;
+    if (target) { selectClient(target.c.id); openTab(k === "money" ? "invoices" : k === "todo" ? "notes" : "chat"); }
+    else $("#ov-clients").scrollIntoView({ behavior:"smooth" });
+  });
+}
+
+/* admin: live updates across every client + website chats */
+function markClients(){
+  [...$("#client-select").options].forEach(o => {
+    const c = clients.find(x => x.id === o.value); if (!c) return;
+    o.textContent = (newFrom.has(c.id) ? "● " : "") + nameOf(c) + (c.needs_password ? " (invited)" : "");
+  });
+  const n = newFrom.size + scChats.filter(unreadChat).length;
+  document.title = (n ? `(${n}) ` : "") + document.title.replace(/^\(\d+\) /, "");
+}
+function watchAdmin(){
+  if (adminCh) return;
+  adminCh = sb.channel("admin-live")
+    .on("postgres_changes", { event:"INSERT", schema:"public", table:"messages" }, p => {
+      const m = p.new || {};
+      if (current && m.client_id === current.id) { if (tab === "summary") loadSummary(); return; }
+      if (m.sender_id !== me.id) { newFrom.add(m.client_id); markClients(); }
+      if (tab === "overview") loadOverview();
+    })
+    .on("postgres_changes", { event:"INSERT", schema:"public", table:"site_chat_messages" }, p => {
+      loadSiteChats().then(() => { if (tab === "overview") loadOverview(); });
+      if (scOpen && p.new && p.new.chat_id === scOpen) loadScThread();
+    })
+    .on("postgres_changes", { event:"INSERT", schema:"public", table:"site_chats" }, () => loadSiteChats())
+    .subscribe();
+}
+const unreadChat = c => !c.archived_at && (!c.admin_read_at || new Date(c.last_message_at) > new Date(c.admin_read_at));
+async function loadSiteChats(){
+  if (!isAdmin()) return;
+  const { data } = await sb.from("site_chats").select("*").order("last_message_at", { ascending:false });
+  scChats = data || [];
+  const list = scChats.filter(c => scArch ? c.archived_at : !c.archived_at);
+  const unread = scChats.filter(unreadChat).length;
+  const b = $("#chats-count"); b.textContent = unread; b.classList.toggle("hidden", !unread);
+  $("#sc-show-arch").textContent = scArch ? "Back to open chats" : "Show archived";
+  $("#sc-list").innerHTML = list.length ? list.map(c => `<button class="sc-item ${c.id===scOpen?"on":""}" data-sc="${esc(c.id)}">
+      <b>${unreadChat(c) ? '<span class="dot"></span>' : ""}${esc(c.name || "Website visitor")}</b>
+      <small>${esc(c.contact || "No contact left")} · ${when(c.last_message_at)}</small></button>`).join("")
+    : `<div class="empty">${scArch ? "No archived chats." : "No website chats yet."}</div>`;
+  $$("[data-sc]").forEach(b2 => b2.onclick = () => openSc(b2.dataset.sc));
+  markClients();
+}
+$("#sc-show-arch").onclick = () => { scArch = !scArch; loadSiteChats(); };
+async function markRead(id){
+  const c = scChats.find(x => x.id === id);
+  if (!c || !unreadChat(c)) return;
+  await sb.from("site_chats").update({ admin_read_at: new Date().toISOString() }).eq("id", id);
+  loadSiteChats();
+}
+function openSc(id){
+  scOpen = id;
+  const c = scChats.find(x => x.id === id); if (!c) return;
+  $("#sc-empty").classList.add("hidden"); $("#sc-open").classList.remove("hidden");
+  $("#sc-name").textContent = c.name || "Website visitor";
+  const contact = !c.contact ? "No contact left" : c.contact_type === "email"
+    ? `<a href="mailto:${esc(c.contact)}">${esc(c.contact)}</a> · gets your replies by email`
+    : `<a href="tel:${esc(c.contact.replace(/[^\d+]/g,""))}">${esc(c.contact)}</a> · call or text`;
+  $("#sc-meta").innerHTML = `${contact} · started ${when(c.created_at)}${c.page ? " on " + esc(c.page) : ""}`;
+  $("#sc-archive").textContent = c.archived_at ? "Restore" : "Archive";
+  loadScThread(); markRead(id); loadSiteChats();
+}
+async function loadScThread(){
+  const { data } = await sb.from("site_chat_messages").select("*").eq("chat_id", scOpen).order("created_at");
+  const c = scChats.find(x => x.id === scOpen) || {};
+  const th = $("#sc-thread");
+  th.innerHTML = (data || []).map(m => `<div class="bubble ${m.sender==="noah"?"mine":""}">${esc(m.body)}<span class="meta">${m.sender==="noah"?"You":esc(c.name||"Visitor")} · ${when(m.created_at)}</span></div>`).join("");
+  th.scrollTop = th.scrollHeight;
+  if (tab === "chats") markRead(scOpen);
+}
+$("#f-sc").onsubmit = async e => {
+  e.preventDefault();
+  const body = $("#sc-body").value.trim(); if (!body || !scOpen) return;
+  $("#sc-body").value = "";
+  const { error } = await sb.from("site_chat_messages").insert({ chat_id: scOpen, sender: "noah", body });
+  if (error) { alert(error.message); $("#sc-body").value = body; } else { loadScThread(); loadSiteChats(); }
+};
+$("#sc-body").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#f-sc").requestSubmit(); } });
+$("#sc-archive").onclick = async () => {
+  const c = scChats.find(x => x.id === scOpen); if (!c) return;
+  await sb.from("site_chats").update({ archived_at: c.archived_at ? null : new Date().toISOString() }).eq("id", c.id);
+  scOpen = null; $("#sc-open").classList.add("hidden"); $("#sc-empty").classList.remove("hidden");
+  loadSiteChats();
+};
+$$(".nav").forEach(t => t.onclick = () => openTab(t.dataset.tab));
+
+/* chat */
+async function loadMessages(){
+  const { data } = await sb.from("messages").select("*").eq("client_id", current.id).order("created_at");
+  let saved = new Set();
+  if (isAdmin()) {
+    const { data: ns } = await sb.from("notes").select("*").eq("client_id", current.id);
+    saved = new Set((ns || []).map(n => n.from_message).filter(Boolean));
+  }
+  const th = $("#thread");
+  th.innerHTML = data?.length ? data.map(m => {
+    const mine = m.sender_id === me.id;
+    const ask = isAdmin() && !mine && splitTasks(m.body).items.length;
+    const btn = !ask ? "" : saved.has(m.id) ? '<span class="addnote-btn added">✓ In notes</span>'
+      : `<button class="addnote-btn" data-tonote="${esc(m.id)}">+ Add to notes</button>`;
+    return `<div class="bubble ${mine?"mine":""}">${esc(m.body)}<span class="meta">${mine?"You":(isAdmin()?esc(current.full_name||"Client"):"Kortz Made")} · ${when(m.created_at)}</span>${btn}</div>`;
+  }).join("") : '<div class="empty">No messages yet. Say hello!</div>';
+  th.scrollTop = th.scrollHeight;
+  $$("[data-tonote]").forEach(b => b.onclick = async () => {
+    const m = data.find(x => x.id === b.dataset.tonote);
+    b.disabled = true;
+    const { error } = await sb.from("notes").insert({ client_id: current.id, author_id: me.id, body: m.body, from_message: m.id });
+    if (error) { b.disabled = false; return alert(error.message); }
+    loadMessages(); loadNotes();
+  });
+}
+$("#f-msg").onsubmit = async e => {
+  e.preventDefault();
+  const body = $("#msg-body").value.trim(); if (!body) return;
+  $("#msg-body").value = "";
+  const { error } = await sb.from("messages").insert({ client_id: current.id, sender_id: me.id, body });
+  if (error) { alert(error.message); $("#msg-body").value = body; } else loadMessages();
+};
+$("#msg-body").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); $("#f-msg").requestSubmit(); } });
+
+/* notes */
+const TASK_START = /^(please|pls|can you|could you|can we|could we|would you|let'?s|add|change|remove|update|make|fix|put|use|move|replace|delete|swap|include|create|upload|send|set up|set|show|hide|switch|edit|rewrite|redo|try|check|link|list|need|don'?t forget|remember to|maybe)\b/i;
+const TASK_ANY = /\b(can you|could you|can we|could we|i('d| would) like|i want|we want|we need|i need|needs to|need to|should be|don'?t forget|please)\b/i;
+const BULLET = /^\s*([-*•]|\d+[.)]|\[\s?\])\s+/;
+function splitTasks(body){
+  const items = [], info = [];
+  body.split(/\n+/).forEach(line => {
+    const bullet = BULLET.test(line);
+    const text = line.replace(BULLET, "").trim();
+    if (!text) return;
+    const parts = bullet ? [text] : text.split(/(?<=[.!?])\s+(?=[A-Z])/);
+    parts.forEach(part => {
+      const t = part.trim(); if (!t) return;
+      if (bullet || TASK_START.test(t) || TASK_ANY.test(t)) {
+        const clean = t.replace(/^(also\s+)?(please|pls|can you|could you|would you|can we|could we)\s+(also\s+)?/i, "").replace(/\s*(please)?[?.!]+$/i, "").trim();
+        items.push(clean.charAt(0).toUpperCase() + clean.slice(1));
+      } else info.push(t);
+    });
+  });
+  return { items, info };
+}
+function noteMeta(n){
+  const mine = n.author_id === me.id;
+  if (n.from_message) return `From ${isAdmin()?esc(current.full_name||"client"):"you"} in Chat · ${when(n.created_at)}${isAdmin() ? ` · <button class="linkbtn" data-ndel="${esc(n.id)}">Delete</button>` : ""}`;
+  return `${mine?"You":(isAdmin()?esc(current.full_name||"Client"):"Kortz Made")} · ${when(n.created_at)}${(mine || isAdmin()) ? ` · <button class="linkbtn" data-ndel="${esc(n.id)}">Delete</button>` : ""}`;
+}
+async function loadNotes(){
+  const { data } = await sb.from("notes").select("*").eq("client_id", current.id).order("created_at",{ascending:false});
+  const notes = (data || []).filter(n => !n.archived_at);
+  let html = "", open = 0, doneCount = 0;
+  if (isAdmin()) {
+    const rows = [];
+    notes.filter(n => n.author_id !== me.id || n.from_message).forEach(n => {
+      const { items } = splitTasks(n.body), checked = n.checked || [], cleared = n.cleared || [];
+      items.forEach((t, i) => { if (cleared.includes(i)) return; const done = checked.includes(i); if (done) doneCount++; else open++; rows.push({ n, i, t, done }); });
+    });
+    rows.sort((a, b) => a.done - b.done);
+    html += `<div class="todo"><div class="todo-head"><h3>To-do from ${esc(current.full_name || "client")}</h3><span>${open ? `${open} open` : rows.length ? "All done 🎉" : ""}${doneCount ? ` <button class="linkbtn" id="b-clear-done">Clear ${doneCount} done</button>` : ""}</span></div>` +
+      (rows.length ? rows.map(r => `<div class="todo-row"><label class="todo-item ${r.done ? "done" : ""}"><input type="checkbox" data-nid="${esc(r.n.id)}" data-i="${r.i}" ${r.done ? "checked" : ""}><span>${esc(r.t)}<small>From ${r.n.from_message ? "a chat message" : "a note"} on ${when(r.n.created_at)}</small></span></label>${r.done ? `<button class="linkbtn" data-clear="${esc(r.n.id)}" data-i="${r.i}">Clear</button>` : ""}</div>`).join("")
+        : '<p class="empty" style="padding:16px">When a client asks for changes in a note, they show up here as a checklist.</p>') + `</div>`;
+    html += `<h3 class="notes-sub">All notes</h3>`;
+  }
+  html += notes.length ? notes.map(n => `<div class="note-card"><p>${esc(n.body)}</p><small>${noteMeta(n)}</small></div>`).join("")
+    : '<div class="empty">No notes yet. Jot down ideas, colors you like, or sites you love.</div>';
+  $("#note-list").innerHTML = html;
+  const badge = $("#todo-count"); badge.textContent = open; badge.classList.toggle("hidden", !(isAdmin() && open));
+  $$("[data-ndel]").forEach(b => b.onclick = async () => {
+    const { error } = await sb.rpc("archive_note", { nid: b.dataset.ndel });
+    if (error) return alert(error.message);
+    loadNotes(); loadArchive(); alert(isAdmin() ? "Note moved to Archive." : "Note deleted.");
+  });
+  const clearItems = async list => {
+    for (const [nid, idx] of Object.entries(list)) {
+      const n = notes.find(x => x.id === nid);
+      const cleared = [...new Set([...(n.cleared || []), ...idx])];
+      const { error } = await sb.from("notes").update({ cleared }).eq("id", nid);
+      if (error) return alert(error.message);
+    }
+    loadNotes(); loadArchive();
+  };
+  $$("[data-clear]").forEach(b => b.onclick = () => clearItems({ [b.dataset.clear]: [+b.dataset.i] }));
+  const cd = $("#b-clear-done");
+  if (cd) cd.onclick = () => {
+    const list = {};
+    notes.forEach(n => (n.checked || []).forEach(i => { if (!(n.cleared || []).includes(i)) (list[n.id] = list[n.id] || []).push(i); }));
+    clearItems(list);
+  };
+  $$("[data-nid]").forEach(cb => cb.onchange = async () => {
+    const n = notes.find(x => x.id === cb.dataset.nid), i = +cb.dataset.i;
+    const checked = new Set(n.checked || []); cb.checked ? checked.add(i) : checked.delete(i);
+    const { error } = await sb.from("notes").update({ checked: [...checked] }).eq("id", n.id);
+    if (error) alert(error.message);
+    loadNotes();
+  });
+}
+$("#f-note").onsubmit = async e => {
+  e.preventDefault();
+  const body = $("#note-body").value.trim(); if (!body) return;
+  const { error } = await sb.from("notes").insert({ client_id: current.id, author_id: me.id, body });
+  if (error) return alert(error.message);
+  $("#note-body").value = ""; loadNotes();
+};
+
+/* upload */
+async function loadFiles(){
+  const { data: all } = await sb.from("files").select("*").eq("client_id", current.id).order("created_at",{ascending:false});
+  const data = (all || []).filter(f => !f.archived_at);
+  const list = $("#file-list");
+  if (!data?.length) { list.innerHTML = '<div class="empty">No files yet.</div>'; return; }
+  const imgs = data.filter(f => (f.mime||"").startsWith("image/")).map(f => f.path);
+  const thumbs = {};
+  if (imgs.length) { const { data: s } = await sb.storage.from(BUCKET).createSignedUrls(imgs, 600); (s||[]).forEach(x => thumbs[x.path] = x.signedUrl); }
+  list.innerHTML = data.map(f => {
+    const ext = (f.name.split(".").pop() || "file").slice(0,4).toUpperCase();
+    const mine = f.uploaded_by === me.id, by = mine ? "You" : (isAdmin() ? "Client" : "Kortz Made");
+    return `<div class="item"><div class="ico">${thumbs[f.path] ? `<img src="${esc(thumbs[f.path])}" alt="">` : esc(ext)}</div>
+      <div class="info"><b>${esc(f.name)}</b><small>${by} · ${size(f.size||0)} · ${when(f.created_at)}</small></div>
+      <div class="acts"><button class="btn ghost small" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">Download</button>
+      ${(mine || isAdmin()) ? `<button class="btn danger small" data-del="${esc(f.id)}" data-path="${esc(f.path)}">Delete</button>` : ""}</div></div>`;
+  }).join("");
+  bindDownloads("#file-list");
+  $$("[data-del]").forEach(b => b.onclick = async () => {
+    if (!confirm(isAdmin() ? "Move this file to Archive?" : "Delete this file?")) return;
+    const { error } = await sb.rpc("archive_file", { fid: b.dataset.del });
+    if (error) return alert(error.message);
+    loadFiles(); loadArchive();
+  });
+}
+function bindDownloads(scope){
+  document.querySelectorAll(scope + " [data-dl]").forEach(b => b.onclick = async () => {
+    const { data: s, error } = await sb.storage.from(BUCKET).createSignedUrl(b.dataset.dl, 60, { download: b.dataset.name });
+    if (error) return alert(error.message); location.href = s.signedUrl;
+  });
+}
+
+/* archive (admin only) */
+async function loadArchive(){
+  if (!isAdmin() || !current) return;
+  const [{ data: ns }, { data: fs }] = await Promise.all([
+    sb.from("notes").select("*").eq("client_id", current.id).order("created_at",{ascending:false}),
+    sb.from("files").select("*").eq("client_id", current.id).order("created_at",{ascending:false}),
+  ]);
+  const todos = [];
+  (ns || []).filter(n => !n.archived_at).forEach(n => {
+    const { items } = splitTasks(n.body);
+    (n.cleared || []).forEach(i => items[i] && !(n.removed || []).includes(i) && todos.push({ n, i, t: items[i] }));
+  });
+  const dNotes = (ns || []).filter(n => n.archived_at).sort((a,b) => a.archived_at < b.archived_at ? 1 : -1);
+  const dFiles = (fs || []).filter(f => f.archived_at).sort((a,b) => a.archived_at < b.archived_at ? 1 : -1);
+  const group = (title, body, n, kind) => `<div class="arch-group"><div class="arch-head"><h3>${title} <span>${n}</span></h3></div>${n ? body : '<p class="arch-empty">Nothing here.</p>'}</div>`;
+  $("#archive-list").innerHTML =
+    group("Cleared to-dos", todos.map(r => `<div class="item"><div class="info"><b class="struck">${esc(r.t)}</b><small>From ${r.n.from_message ? "a chat message" : "a note"} on ${when(r.n.created_at)}</small></div>
+      <div class="acts"><button class="btn restore small" data-unclear="${esc(r.n.id)}" data-i="${r.i}">Restore</button><button class="btn danger small" data-tpurge="${esc(r.n.id)}" data-i="${r.i}">Delete forever</button></div></div>`).join(""), todos.length, "todos") +
+    group("Deleted notes", dNotes.map(n => `<div class="item"><div class="info"><b style="font-weight:400;white-space:pre-wrap">${esc(n.body)}</b><small>Written ${when(n.created_at)} · deleted ${when(n.archived_at)}</small></div>
+      <div class="acts"><button class="btn restore small" data-nrestore="${esc(n.id)}">Restore</button><button class="btn danger small" data-npurge="${esc(n.id)}">Delete forever</button></div></div>`).join(""), dNotes.length, "notes") +
+    group("Deleted files", dFiles.map(f => `<div class="item"><div class="ico">${esc((f.name.split(".").pop() || "file").slice(0,4).toUpperCase())}</div><div class="info"><b>${esc(f.name)}</b><small>${size(f.size||0)} · deleted ${when(f.archived_at)}</small></div>
+      <div class="acts"><button class="btn ghost small" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">Download</button><button class="btn restore small" data-frestore="${esc(f.id)}">Restore</button><button class="btn danger small" data-fpurge="${esc(f.id)}" data-path="${esc(f.path)}">Delete forever</button></div></div>`).join(""), dFiles.length, "files");
+  const total = todos.length + dNotes.length + dFiles.length;
+  $("#arch-count").textContent = total; $("#arch-count").classList.toggle("hidden", !total);
+  bindDownloads("#archive-list");
+  const refresh = () => { loadArchive(); loadNotes(); loadFiles(); };
+  $$("[data-unclear]").forEach(b => b.onclick = async () => {
+    const n = (ns || []).find(x => x.id === b.dataset.unclear), i = +b.dataset.i;
+    await sb.from("notes").update({ cleared: (n.cleared || []).filter(x => x !== i), checked: (n.checked || []).filter(x => x !== i) }).eq("id", n.id); refresh();
+  });
+  $$("[data-nrestore]").forEach(b => b.onclick = async () => { await sb.from("notes").update({ archived_at: null }).eq("id", b.dataset.nrestore); refresh(); });
+  $$("[data-frestore]").forEach(b => b.onclick = async () => { await sb.from("files").update({ archived_at: null }).eq("id", b.dataset.frestore); refresh(); });
+  const purgeTodos = async list => {
+    for (const r of list) {
+      const n = (ns || []).find(x => x.id === r.n.id);
+      n.removed = [...new Set([...(n.removed || []), r.i])];
+      const { error } = await sb.from("notes").update({ removed: n.removed }).eq("id", n.id);
+      if (error) return alert(error.message);
+    }
+    refresh();
+  };
+  const purgeNotes = async ids => { const { error } = await sb.from("notes").delete().in("id", ids); if (error) alert(error.message); refresh(); };
+  const purgeFiles = async list => {
+    const { error } = await sb.storage.from(BUCKET).remove(list.map(f => f.path));
+    if (error) return alert(error.message);
+    await sb.from("files").delete().in("id", list.map(f => f.id)); refresh();
+  };
+  $$("[data-tpurge]").forEach(b => b.onclick = () => { if (confirm("Delete this to-do forever? This can't be undone.")) purgeTodos([{ n: { id: b.dataset.tpurge }, i: +b.dataset.i }]); });
+  $$("[data-purgeall]").forEach(b => b.onclick = () => {
+    const k = b.dataset.purgeall, n = k === "todos" ? todos.length : k === "notes" ? dNotes.length : dFiles.length;
+    if (!confirm(`Delete all ${n} archived ${k === "todos" ? "to-dos" : k} forever? This can't be undone.`)) return;
+    if (k === "todos") purgeTodos(todos); else if (k === "notes") purgeNotes(dNotes.map(x => x.id)); else purgeFiles(dFiles);
+  });
+  $$("[data-npurge]").forEach(b => b.onclick = async () => { if (confirm("Delete this note forever? This can't be undone.")) { await sb.from("notes").delete().eq("id", b.dataset.npurge); refresh(); } });
+  $$("[data-fpurge]").forEach(b => b.onclick = async () => {
+    if (!confirm("Delete this file forever? This can't be undone.")) return;
+    const { error } = await sb.storage.from(BUCKET).remove([b.dataset.path]);
+    if (error) return alert(error.message);
+    await sb.from("files").delete().eq("id", b.dataset.fpurge); refresh();
+  });
+}
+
+async function upload(files){
+  const p = $("#up-progress"); let n = 0;
+  for (const file of files) {
+    if (file.size > 52428800) { alert(`${file.name} is over 50 MB.`); continue; }
+    p.textContent = `Uploading ${++n} of ${files.length}: ${file.name}…`;
+    const safe = file.name.replace(/[^\w.\- ]+/g, "_").slice(-120);
+    const path = `${current.id}/${crypto.randomUUID()}-${safe}`;
+    const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type || undefined });
+    if (error) { alert(`${file.name}: ${error.message}`); continue; }
+    await sb.from("files").insert({ client_id: current.id, uploaded_by: me.id, name: file.name, path, size: file.size, mime: file.type });
+  }
+  p.textContent = n ? "Upload complete." : ""; setTimeout(() => p.textContent = "", 3000);
+  loadFiles();
+}
+const fi = $("#file-input");
+$("#drop").onclick = () => fi.click();
+fi.onchange = () => { if (fi.files.length) upload([...fi.files]); fi.value = ""; };
+const overlay = $("#drop-overlay");
+let dragDepth = 0;
+const hasFiles = e => [...(e.dataTransfer?.types || [])].includes("Files");
+const canDrop = () => !$("#v-app").classList.contains("hidden") && current && $("#invite-modal").classList.contains("hidden");
+const hideOverlay = () => { dragDepth = 0; overlay.classList.add("hidden"); };
+window.addEventListener("dragenter", e => {
+  if (!hasFiles(e) || !canDrop()) return;
+  e.preventDefault(); dragDepth++;
+  $("#drop-who").textContent = isAdmin() ? `Sends to ${nameOf(current)}` : "Sends to Kortz Made";
+  overlay.classList.remove("hidden");
+});
+window.addEventListener("dragover", e => { if (hasFiles(e)) { e.preventDefault(); e.dataTransfer.dropEffect = canDrop() ? "copy" : "none"; } });
+window.addEventListener("dragleave", e => { if (hasFiles(e) && --dragDepth <= 0) hideOverlay(); });
+window.addEventListener("drop", e => {
+  if (!hasFiles(e)) return;
+  e.preventDefault(); hideOverlay();
+  if (!canDrop() || !e.dataTransfer.files.length) return;
+  openTab("upload"); upload([...e.dataTransfer.files]);
+});
+window.addEventListener("blur", hideOverlay);
+
+/* invoices & links */
+async function loadLinks(){
+  const { data } = await sb.from("links").select("*").eq("client_id", current.id).order("created_at",{ascending:false});
+  const list = $("#link-list");
+  const due = (data||[]).filter(l => l.kind === "invoice" && !l.paid).length;
+  $("#due-count").textContent = due; $("#due-count").classList.toggle("hidden", !due);
+  if (!data?.length) { list.innerHTML = '<div class="empty">Nothing here yet. Invoices and site previews will show up here.</div>'; return; }
+  const label = { invoice:"Invoice", preview:"Site preview", link:"Link" };
+  list.innerHTML = data.map(l => `<div class="item">
+    <div class="ico">${l.kind==="invoice"?"$":l.kind==="preview"?"WEB":"↗"}</div>
+    <div class="info"><b>${esc(l.title)}</b><small>${label[l.kind]}${l.amount!=null?` · $${Number(l.amount).toFixed(2)}`:""} · ${when(l.created_at)}
+      ${l.kind==="invoice" ? (l.paid ? ' <span class="pill paid">Paid</span>' : ' <span class="pill due">Due</span>') : ""}</small></div>
+    <div class="acts"><a class="btn small" href="${esc(l.url)}" target="_blank" rel="noopener">${l.kind==="invoice" && !l.paid && !isAdmin() ? "Pay" : "Open"}</a>
+    ${isAdmin() && l.kind==="invoice" ? `<button class="btn ghost small" data-paid="${esc(l.id)}" data-v="${!l.paid}">${l.paid?"Mark due":"Mark paid"}</button>` : ""}
+    ${isAdmin() ? `<button class="btn danger small" data-ldel="${esc(l.id)}" aria-label="Remove">✕</button>` : ""}</div></div>`).join("");
+  $$("[data-paid]").forEach(b => b.onclick = async () => { await sb.from("links").update({ paid: b.dataset.v === "true" }).eq("id", b.dataset.paid); loadLinks(); });
+  $$("[data-ldel]").forEach(b => b.onclick = async () => { if (confirm("Remove this item?")) { await sb.from("links").delete().eq("id", b.dataset.ldel); loadLinks(); } });
+}
+$("#f-link").onsubmit = async e => {
+  e.preventDefault();
+  const amt = $("#lk-amount").value;
+  const { error } = await sb.from("links").insert({ client_id: current.id, kind: $("#lk-kind").value, title: $("#lk-title").value.trim(), url: $("#lk-url").value.trim(), amount: amt === "" ? null : +amt });
+  if (error) return alert(error.message.includes("check") ? "Links must start with http:// or https://" : error.message);
+  e.target.reset(); loadLinks();
+};
+
+/* invite */
+$("#b-invite").onclick = () => { $("#f-invite").reset(); say($("#m-invite"), ""); $("#invite-modal").classList.remove("hidden"); };
+$("#b-invite-cancel").onclick = () => $("#invite-modal").classList.add("hidden");
+$("#f-invite").onsubmit = async e => {
+  e.preventDefault();
+  const m = $("#m-invite"); say(m, "Sending…", true);
+  const { data, error } = await sb.functions.invoke("invite-client", { body: {
+    email: $("#iv-email").value.trim(), full_name: $("#iv-name").value.trim(), business_name: $("#iv-biz").value.trim() || null, redirect_to: HOME } });
+  if (error || data?.error) {
+    let msg = data?.error; try { msg = msg || (await error.context.json()).error; } catch {}
+    return say(m, msg || error.message);
+  }
+  say(m, "Invite sent!", true);
+  await loadClients();
+  setTimeout(() => $("#invite-modal").classList.add("hidden"), 900);
+};
+
+boot();
+</script>
+</body>
+</html>
