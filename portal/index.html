@@ -365,6 +365,15 @@ body.chat-mode .bell{top:calc(var(--chat-top,0px) + 10px + env(safe-area-inset-t
 .f-filters{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;gap:6px}
 .f-chip{font-size:13px;padding:6px 12px;min-height:34px}
 }
+
+/* email alerts switch */
+.em-panel{display:flex;align-items:center;gap:14px}
+.em-ico{width:44px;height:44px;border-radius:12px;background:#eef5ec;display:grid;place-items:center;flex:none}.em-ico svg{stroke:#2f6b3a}
+.em-txt{flex:1;min-width:0}.em-txt b{display:block;font-size:16px}.em-txt small{color:var(--muted);font-size:13.5px;line-height:1.4}
+.em-sw{position:relative;width:52px;height:30px;flex:none;cursor:pointer}.em-sw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.em-sw span{position:absolute;inset:0;border-radius:999px;background:#cfd3cb;transition:.2s}.em-sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
+.em-sw input:checked+span{background:#2f8a4a}.em-sw input:checked+span::after{transform:translateX(22px)}
+.em-sw input:focus-visible+span{outline:2px solid #2f8a4a;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -598,6 +607,7 @@ body.chat-mode .bell{top:calc(var(--chat-top,0px) + 10px + env(safe-area-inset-t
             </div>
           </div>
         </div>
+        <div class="panel em-panel hidden" id="em-panel"><span class="em-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span><div class="em-txt"><b>Email alerts</b><small id="em-sub"></small></div><label class="em-sw" id="em-sw"><input type="checkbox" id="em-on" aria-label="Email alerts"><span></span></label></div>
       </section>
     </div>
   </main>
@@ -685,6 +695,21 @@ const WANT_CHATS = location.hash === "#chats";
 let me = null, current = null, clients = [], channel = null, recovering = false;
 let tab = "chat", scChats = [], scOpen = null, scArch = false, adminCh = null, newFrom = new Set();
 const isAdmin = () => me?.role === "admin";
+function syncEmailPref(){
+  const p = $("#em-panel"); if (!p || !current) return;
+  const on = current.email_alerts !== false;
+  p.classList.remove("hidden"); $("#em-sw").classList.toggle("hidden", isAdmin()); $("#em-on").checked = on;
+  $("#em-sub").textContent = isAdmin()
+    ? (on ? "On. They get an email when you send a message they haven't read yet." : "Off. This client turned off email alerts, so they only see messages in the portal.")
+    : (on ? "On. We email you when Noah sends a message you haven't read yet." : "Off. You'll still see every message here in the portal.");
+}
+document.addEventListener("change", async e => {
+  if (e.target.id !== "em-on" || isAdmin()) return;
+  const on = e.target.checked;
+  const { error } = await sb.from("profiles").update({ email_alerts: on }).eq("id", me.id);
+  if (error) { e.target.checked = !on; return alert(error.message); }
+  me.email_alerts = on; if (current && current.id === me.id) current.email_alerts = on; syncEmailPref();
+});
 
 function show(view){
   ["loading","login","setup","join","password","mfa","inactive","app"].forEach(v => $("#v-"+v).classList.toggle("hidden", v !== view));
@@ -921,6 +946,7 @@ function renderStatus(){
   $("#w-sub").textContent = isAdmin() ? `${current.full_name || ""} · ${current.email}` : `Your ${current.business_name ? current.business_name + " " : ""}website`;
   $("#track").innerHTML = STAGES.map((st,i) => `<div class="step ${i<s?"done":i===s?"now":""}"><div class="bar"></div><span>${st}</span></div>`).join("");
   $("#w-note").textContent = current.status_note || "";
+  syncEmailPref();
   $("#w-note").classList.toggle("hidden", !current.status_note);
   const facts = [
     ["Current stage", STAGES[s]],
