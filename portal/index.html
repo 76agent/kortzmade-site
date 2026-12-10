@@ -329,6 +329,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .vw-x{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
 .seen-tag{align-self:flex-end;font-size:12px;color:#8a8f86;margin:-4px 6px 8px 0;font-weight:500}
 .rn-row{display:flex;align-items:center;gap:6px;margin-bottom:10px}.rn-row input{flex:1;margin:0}.rn-ext{color:#8a8f86;font-size:14px}.rn-modal label{display:block;font-size:13px;margin:4px 0}
+.rn-prev{width:52px;height:52px;flex:none;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--soil);overflow:hidden;border:1px solid rgba(0,0,0,.06)}.rn-prev img,.rn-prev canvas{width:100%;height:100%;object-fit:cover;display:block}.pdf-ico{display:grid;place-items:center;cursor:pointer}.pdf-ico.has-thumb{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:10px;box-sizing:border-box}.ico canvas.pdf-thumb{width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:#fff}.rn-prev canvas{object-position:top;background:#fff}
 </style>
 </head>
 <body>
@@ -1303,23 +1304,28 @@ async function loadFiles(){
   const imgs = data.filter(f => (f.mime||"").startsWith("image/")).map(f => f.path);
   const thumbs = {};
   if (imgs.length) { const { data: s } = await sb.storage.from(BUCKET).createSignedUrls(imgs, 600); (s||[]).forEach(x => thumbs[x.path] = x.signedUrl); }
+  const pdfs = data.filter(isPdf).map(f => f.path), pdfUrl = {};
+  if (pdfs.length) { const { data: s } = await sb.storage.from(BUCKET).createSignedUrls(pdfs, 600); (s||[]).forEach(x => pdfUrl[x.path] = x.signedUrl); }
   list.innerHTML = data.map(f => {
     const ext = (f.name.split(".").pop() || "file").slice(0,4).toUpperCase();
     const mine = f.uploaded_by === me.id, noah = isNoah(f);
     const from = `<span class="from-tag ${noah ? "noah" : ""}">${noah ? (isAdmin() ? "You" : "Noah") : (isAdmin() ? esc(who) : "You")}</span>`;
     const live = f.live_at ? '<span class="live-badge" title="Used on the live website">✓ On live site</span>' : "";
-    return `<div class="item ${f.live_at ? "is-live" : ""}"><div class="ico">${thumbs[f.path] ? `<button class="thumb-btn" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}" title="View larger"><img src="${esc(thumbs[f.path])}" alt=""></button>` : esc(ext)}</div>
+    return `<div class="item ${f.live_at ? "is-live" : ""}"><div class="ico">${thumbs[f.path] ? `<button class="thumb-btn" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}" title="View larger"><img src="${esc(thumbs[f.path])}" alt=""></button>` : pdfUrl[f.path] ? `<button class="thumb-btn pdf-ico" data-openpdf="${esc(pdfUrl[f.path])}" title="Open PDF">${esc(ext)}</button>` : esc(ext)}</div>
       <div class="info"><b>${esc(f.name)}${live}</b><small>${from}${size(f.size||0)} · ${when(f.created_at)}${f.live_at ? " · live since " + day(f.live_at) : ""}</small></div>
       <div class="acts">${isAdmin() ? `<button class="btn small ${f.live_at ? "live-on" : "ghost"}" data-live="${esc(f.id)}" data-on="${f.live_at ? 1 : 0}" title="${f.live_at ? "Tap if it's no longer on the site" : "Tap when this is used on their website"}">${f.live_at ? "✓ Live" : "Mark live"}</button>` : ""}
       ${thumbs[f.path] ? `<button class="btn ghost small" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}">View</button>` : ""}
+      ${!thumbs[f.path] && pdfUrl[f.path] ? `<button class="btn ghost small" data-openpdf="${esc(pdfUrl[f.path])}">View</button>` : ""}
       ${isAdmin() && thumbs[f.path] ? `<button class="btn ghost small" data-copyimg="${esc(thumbs[f.path])}" title="Copy the picture so you can paste it into Claude or anywhere else">Copy image</button>` : ""}
       <button class="btn ghost small" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">Download</button>
-      ${(mine || isAdmin()) ? `<button class="btn ghost small" data-rename="${esc(f.id)}" data-name="${esc(f.name)}">Rename</button>` : ""}
+      ${(mine || isAdmin()) ? `<button class="btn ghost small" data-rename="${esc(f.id)}" data-name="${esc(f.name)}" data-prev="${esc(thumbs[f.path] || pdfUrl[f.path] || "")}" data-mime="${esc(f.mime || "")}">Rename</button>` : ""}
       ${(mine || isAdmin()) ? `<button class="btn danger small" data-del="${esc(f.id)}" data-path="${esc(f.path)}">Delete</button>` : ""}</div></div>`;
   }).join("");
   bindDownloads("#file-list");
   $$("[data-copyimg]").forEach(b => b.onclick = () => copyImage(b));
   $$("#file-list [data-view]").forEach(b => b.onclick = () => openViewer(b.dataset.view, b.dataset.name));
+  $$("#file-list [data-openpdf]").forEach(b => b.onclick = () => window.open(b.dataset.openpdf, "_blank", "noopener"));
+  $$("#file-list .pdf-ico").forEach(b => pdfThumb(b.dataset.openpdf, b));
   $$("[data-live]").forEach(b => b.onclick = async () => {
     b.disabled = true;
     const { error } = await sb.from("files").update({ live_at: b.dataset.on === "1" ? null : new Date().toISOString() }).eq("id", b.dataset.live);
@@ -1327,7 +1333,7 @@ async function loadFiles(){
     loadFiles();
   });
   $$("[data-rename]").forEach(b => b.onclick = async () => {
-    const got = await askNames([b.dataset.name], "Rename file", "Save");
+    const got = await askNames([b.dataset.name], "Rename file", "Save", [{ url: b.dataset.prev, mime: b.dataset.mime, name: b.dataset.name }]);
     if (!got || got[0] === b.dataset.name) return;
     const { error } = await sb.rpc("rename_file", { fid: b.dataset.rename, new_name: got[0] });
     if (error) return alert(error.message);
@@ -1442,13 +1448,45 @@ async function loadArchive(){
 /* Ask for file names. The extension (.jpg etc.) is kept automatically.
    Resolves to the list of full names, or null if cancelled. */
 const splitExt = n => { const i = n.lastIndexOf("."); return i > 0 && n.length - i <= 6 ? [n.slice(0, i), n.slice(i)] : [n, ""]; };
-function askNames(list, title, okLabel){
+/* PDF first-page thumbnails: pdf.js, hosted with the portal, loaded only when a PDF is shown. */
+const PDFJS = "/portal/vendor/pdfjs/";
+let pdfjsP = null;
+const pdfjs = () => pdfjsP || (pdfjsP = import(PDFJS + "pdf.min.mjs").then(m => { m.GlobalWorkerOptions.workerSrc = PDFJS + "pdf.worker.min.mjs"; return m; }));
+const isPdf = f => (f.mime || f.type || "") === "application/pdf" || /\.pdf$/i.test(f.name || "");
+async function pdfThumb(src, box){
+  try {
+    const lib = await pdfjs();
+    const doc = await lib.getDocument(typeof src === "string" ? { url: src } : { data: src }).promise;
+    const page = await doc.getPage(1), v1 = page.getViewport({ scale: 1 });
+    const vp = page.getViewport({ scale: Math.max(box.clientWidth, box.clientHeight, 44) * 2 / v1.width });
+    const c = document.createElement("canvas"); c.width = Math.ceil(vp.width); c.height = Math.ceil(vp.height);
+    await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+    c.className = "pdf-thumb"; box.textContent = ""; box.appendChild(c); box.classList.add("has-thumb");
+    doc.destroy();
+  } catch (e) { /* keep the plain PDF badge */ }
+}
+/* Fill a small preview box from a picked File or a signed URL. */
+function fillPreview(box, p){
+  if (!p) return;
+  const mime = p.file ? p.file.type : (p.mime || "");
+  if (mime.startsWith("image/")) {
+    const img = new Image(); img.alt = "";
+    img.src = p.file ? URL.createObjectURL(p.file) : p.url;
+    if (!p.file && !p.url) return;
+    box.textContent = ""; box.appendChild(img); box.classList.add("has-thumb");
+  } else if (isPdf({ mime, name: p.file ? p.file.name : p.name })) {
+    if (p.file) p.file.arrayBuffer().then(buf => pdfThumb(new Uint8Array(buf), box));
+    else if (p.url) pdfThumb(p.url, box);
+  }
+}
+function askNames(list, title, okLabel, previews){
   return new Promise(done => {
     const bg = document.createElement("div"); bg.className = "modal-bg"; bg.style.zIndex = 1100;
     bg.innerHTML = `<form class="modal rn-modal"><h2>${esc(title)}</h2><p class="muted" style="margin:6px 0 12px">${okLabel === "Upload" ? "Optional. Change the name if you'd like, or leave it as is." : "The file type stays the same."}</p>
-      ${list.map((n, i) => { const [b, x] = splitExt(n); return `<label for="rn-${i}">${list.length > 1 ? "Photo " + (i + 1) : "Name"}</label><div class="rn-row"><input id="rn-${i}" value="${esc(b)}" maxlength="180" required><span class="rn-ext">${esc(x)}</span></div>`; }).join("")}
+      ${list.map((n, i) => { const [b, x] = splitExt(n); return `<label for="rn-${i}">${list.length > 1 ? "File " + (i + 1) : "Name"}</label><div class="rn-row"><div class="rn-prev" id="rnp-${i}">${esc((x || ".file").slice(1, 5).toUpperCase())}</div><input id="rn-${i}" value="${esc(b)}" maxlength="180" required><span class="rn-ext">${esc(x)}</span></div>`; }).join("")}
       <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button type="button" class="btn ghost" data-rn="cancel">Cancel</button><button class="btn">${esc(okLabel)}</button></div></form>`;
     document.body.appendChild(bg);
+    (previews || []).forEach((p, i) => fillPreview(bg.querySelector("#rnp-" + i), p));
     const first = bg.querySelector("input"); if (first) { first.focus(); first.select(); }
     const close = v => { bg.remove(); done(v); };
     bg.querySelector('[data-rn="cancel"]').onclick = () => close(null);
@@ -1458,10 +1496,12 @@ function askNames(list, title, okLabel){
 }
 async function upload(files){
   const p = $("#up-progress"); let n = 0;
-  const pics = files.filter(f => (f.type || "").startsWith("image/") && f.size <= 52428800);
+  const pics = files.filter(f => f.size <= 52428800);
   const names = new Map();
   if (pics.length) {
-    const chosen = await askNames(pics.map(f => f.name), pics.length > 1 ? "Name these photos" : "Name this photo", "Upload");
+    const allPics = pics.every(f => (f.type || "").startsWith("image/"));
+    const what = allPics ? (pics.length > 1 ? "these photos" : "this photo") : (pics.length > 1 ? "these files" : "this file");
+    const chosen = await askNames(pics.map(f => f.name), "Name " + what, "Upload", pics.map(f => ({ file: f })));
     if (!chosen) return;
     pics.forEach((f, i) => names.set(f, chosen[i]));
   }
