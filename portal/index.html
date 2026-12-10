@@ -245,8 +245,12 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .fact small{color:var(--muted);font-size:13px;display:block}.fact b{font-weight:600;overflow-wrap:anywhere}
 .admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
 .inline{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:8px;align-items:end}
-.inv-form{display:grid;grid-template-columns:130px minmax(0,1fr) minmax(0,1fr) 110px auto;gap:8px;align-items:end;margin-bottom:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.inv-form{display:grid;grid-template-columns:120px minmax(0,1.5fr) minmax(0,1fr) 100px 200px auto;gap:8px;align-items:end;margin-bottom:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .inv-form label,.inline label{margin-top:0}
+.inv-hint{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
+.btn.pay{background:#635bff;border-color:#635bff;color:#fff}.btn.pay:hover{filter:brightness(1.08)}.btn.pay:disabled{opacity:.6}
+.pay-note{margin:0 0 12px;padding:12px 14px;border-radius:12px;font-weight:600;background:var(--sprout);color:var(--leaf)}.pay-note.warn{background:#f7ecd5;color:var(--warn)}
+.paid-via{color:var(--muted);font-weight:400}
 .getapp{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:var(--leaf);font-weight:600}
 .getapp svg{stroke:var(--leaf)}
 .app-steps{margin:12px 0 0;padding-left:20px}.app-steps li{margin:6px 0}
@@ -531,10 +535,13 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
           <form class="inv-form hidden" id="f-link">
             <div><label>Type</label><select id="lk-kind"><option value="invoice">Invoice</option><option value="preview">Site preview</option><option value="link">Link</option></select></div>
             <div><label>Title</label><input id="lk-title" required placeholder="Deposit – 50%"></div>
-            <div><label>URL</label><input id="lk-url" type="url" required placeholder="https://…"></div>
+            <div><label id="lk-url-l">Link (optional)</label><input id="lk-url" type="url" placeholder="https://…"></div>
             <div><label>Amount ($)</label><input id="lk-amount" type="number" step="0.01" min="0"></div>
+            <div id="lk-split-w"><label>Payments</label><select id="lk-split"><option value="0">One payment</option><option value="50">50% deposit + 50% final</option><option value="30">30% deposit + 70% final</option></select></div>
             <button class="btn">Add</button>
+            <p class="inv-hint" id="lk-hint">Invoices get a <b>Pay now</b> button (card, Apple Pay, Google Pay) and mark themselves paid when the client pays.</p>
           </form>
+          <div class="pay-note hidden" id="pay-note"></div>
           <div class="list" id="link-list"></div>
         </div>
       </section>
@@ -643,6 +650,7 @@ const nameOf = c => c.business_name || c.full_name || c.email;
 
 const INVITE = new URLSearchParams(location.search).get("invite");
 const WANT_CHATS = location.hash === "#chats";
+const _q = new URLSearchParams(location.search), PAID_ID = _q.get("paid"), PAY_CANCEL = _q.get("pay") === "cancel";
 let me = null, current = null, clients = [], channel = null, recovering = false;
 let tab = "chat", scChats = [], scOpen = null, scArch = false, adminCh = null, newFrom = new Set();
 const isAdmin = () => me?.role === "admin";
@@ -783,7 +791,24 @@ async function startApp(){
     watchAdmin(); await loadSiteChats();
     openTab(WANT_CHATS ? "chats" : "overview");
     booted = true;
+    if (PAID_ID) { const { data: l } = await sb.from("links").select("client_id").eq("id", PAID_ID).maybeSingle(); if (l) selectClient(l.client_id); }
   } else { selectClient(me.id); $("#bell").classList.remove("hidden"); loadBell(); }
+  if (PAID_ID || PAY_CANCEL) payReturn();
+}
+
+/* back from Stripe checkout: say thanks and watch for the "paid" mark (the webhook can take a few seconds) */
+async function payReturn(){
+  openTab("invoices");
+  const n = $("#pay-note");
+  n.classList.remove("hidden", "warn");
+  if (PAY_CANCEL) { n.classList.add("warn"); n.textContent = "Payment canceled. Nothing was charged. You can tap Pay now any time."; return; }
+  n.textContent = "Thank you! Your payment went through. Confirming it now…";
+  for (let i = 0; i < 10; i++) {
+    const { data } = await sb.from("links").select("paid").eq("id", PAID_ID).maybeSingle();
+    if (data?.paid) { n.textContent = "✓ Thank you! Your payment went through and this invoice is marked paid."; return loadLinks(); }
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  n.textContent = "Thank you! Your payment went through. It can take a minute to show as paid here.";
 }
 
 /* client: bell with what's new since they last looked */
@@ -1453,19 +1478,46 @@ async function loadLinks(){
   list.innerHTML = data.map(l => `<div class="item">
     <div class="ico">${l.kind==="invoice"?"$":l.kind==="preview"?"WEB":"↗"}</div>
     <div class="info"><b>${esc(l.title)}</b><small>${label[l.kind]}${l.amount!=null?` · $${Number(l.amount).toFixed(2)}`:""} · ${when(l.created_at)}
-      ${l.kind==="invoice" ? (l.paid ? ' <span class="pill paid">Paid</span>' : ' <span class="pill due">Due</span>') : ""}</small></div>
-    <div class="acts"><a class="btn small" href="${esc(l.url)}" target="_blank" rel="noopener">${l.kind==="invoice" && !l.paid && !isAdmin() ? "Pay" : "Open"}</a>
+      ${l.kind==="invoice" ? (l.paid ? ` <span class="pill paid">Paid</span>${l.paid_at ? ` <span class="paid-via">${when(l.paid_at)}${l.paid_via ? " · " + (l.paid_via.startsWith("stripe") ? "paid online" + (l.paid_via.includes("test") ? " (test)" : "") : esc(l.paid_via)) : ""}</span>` : ""}` : ' <span class="pill due">Due</span>') : ""}</small></div>
+    <div class="acts">${l.kind==="invoice" && !l.paid && Number(l.amount) >= 0.5 ? `<button class="btn small ${isAdmin() ? "ghost" : "pay"}" data-pay="${esc(l.id)}">${isAdmin() ? "Test pay" : "Pay now"}</button>` : ""}
+    ${l.url ? `<a class="btn ${l.kind==="invoice" && !l.paid && Number(l.amount) >= 0.5 ? "ghost " : ""}small" href="${esc(l.url)}" target="_blank" rel="noopener">Open</a>` : ""}
     ${isAdmin() && l.kind==="invoice" ? `<button class="btn ghost small" data-paid="${esc(l.id)}" data-v="${!l.paid}">${l.paid?"Mark due":"Mark paid"}</button>` : ""}
     ${isAdmin() ? `<button class="btn danger small" data-ldel="${esc(l.id)}" aria-label="Remove">✕</button>` : ""}</div></div>`).join("");
-  $$("[data-paid]").forEach(b => b.onclick = async () => { await sb.from("links").update({ paid: b.dataset.v === "true" }).eq("id", b.dataset.paid); loadLinks(); });
+  $$("[data-paid]").forEach(b => b.onclick = async () => { const p = b.dataset.v === "true"; await sb.from("links").update({ paid: p, paid_at: p ? new Date().toISOString() : null, paid_via: p ? "marked by Noah" : null }).eq("id", b.dataset.paid); loadLinks(); });
+  $$("[data-pay]").forEach(b => b.onclick = () => payNow(b));
   $$("[data-ldel]").forEach(b => b.onclick = async () => { if (confirm("Remove this item?")) { await sb.from("links").delete().eq("id", b.dataset.ldel); loadLinks(); } });
 }
+async function payNow(b){
+  if (b.disabled) return;
+  const label = b.textContent; b.disabled = true; b.textContent = "Opening…";
+  const { data, error } = await sb.functions.invoke("stripe-pay", { body: { link_id: b.dataset.pay, return_url: HOME } });
+  let msg = data?.error;
+  if (error && !msg) { try { msg = (await error.context.json()).error; } catch {} }
+  if (data?.url) { location.href = data.url; return; }
+  b.disabled = false; b.textContent = label;
+  alert(msg || "Couldn't open the payment page. Please try again.");
+}
+function linkForm(){
+  const inv = $("#lk-kind").value === "invoice";
+  $("#lk-split-w").classList.toggle("hidden", !inv); $("#lk-hint").classList.toggle("hidden", !inv);
+  $("#lk-url").required = !inv; $("#lk-url-l").textContent = inv ? "Link (optional)" : "URL";
+  $("#lk-title").placeholder = inv ? "Website build" : $("#lk-kind").value === "preview" ? "Homepage preview" : "Google Drive folder";
+}
+$("#lk-kind").onchange = linkForm; linkForm();
 $("#f-link").onsubmit = async e => {
   e.preventDefault();
-  const amt = $("#lk-amount").value;
-  const { error } = await sb.from("links").insert({ client_id: current.id, kind: $("#lk-kind").value, title: $("#lk-title").value.trim(), url: $("#lk-url").value.trim(), amount: amt === "" ? null : +amt });
+  const kind = $("#lk-kind").value, title = $("#lk-title").value.trim(), url = $("#lk-url").value.trim() || null;
+  const amt = $("#lk-amount").value === "" ? null : +$("#lk-amount").value, split = kind === "invoice" ? +$("#lk-split").value : 0;
+  let rows = [{ client_id: current.id, kind, title, url, amount: amt }];
+  if (split && amt) {
+    const dep = Math.round(amt * split) / 100;
+    const t = Date.now();
+    rows = [{ ...rows[0], title: `${title} – Deposit (${split}%)`, amount: dep, created_at: new Date(t - 1000).toISOString() },
+            { ...rows[0], title: `${title} – Final (${100 - split}%)`, amount: Math.round((amt - dep) * 100) / 100, created_at: new Date(t).toISOString() }];
+  }
+  const { error } = await sb.from("links").insert(rows);
   if (error) return alert(error.message.includes("check") ? "Links must start with http:// or https://" : error.message);
-  e.target.reset(); loadLinks();
+  e.target.reset(); linkForm(); loadLinks();
 };
 
 /* sign-up link: one click makes a one-time link (expires in 7 days) and copies it */
