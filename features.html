@@ -3,17 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Add-ons · Kortz Made</title>
+<title>Website Add-ons and Live Features | Kortz Made, Kalamazoo</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=4">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=4">
 <link rel="manifest" href="/site.webmanifest">
 <meta name="claude:viewport-fit-sides" content="cover">
-<style id="ed-hold">main{visibility:hidden}</style><script>setTimeout(function(){var s=document.getElementById("ed-hold");if(s)s.remove()},1500)</script>
-<link rel="stylesheet" href="editor.css">
+<script>/* owner edit mode only loads inside the Claude preview, so visitors never wait for it */if(window.claude){document.write('<style id="ed-hold">main{visibility:hidden}</style><link rel="stylesheet" href="editor.css">');setTimeout(function(){var s=document.getElementById("ed-hold");if(s)s.remove()},1500)}</script>
 <link rel="stylesheet" href="chatbot.css">
-<meta name="description" content="Live features we can add to your website: open-now hours, live scoreboards, booking, chat, Discord, quote calculators and more. Flat prices.">
+<meta name="description" content="Add live features to your small business website: open-now hours, online booking, quote calculators, live chat, Google reviews, scoreboards and more. Try the demos. Flat prices.">
+<link rel="canonical" href="https://kortzmade.com/features.html">
+<meta name="theme-color" content="#1fa35a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Kortz Made">
+<meta property="og:url" content="https://kortzmade.com/features.html">
+<meta property="og:title" content="Website Add-ons and Live Features | Kortz Made, Kalamazoo">
+<meta property="og:description" content="Add live features to your small business website: open-now hours, online booking, quote calculators, live chat, Google reviews, scoreboards and more. Try the demos. Flat prices.">
+<meta property="og:image" content="https://kortzmade.com/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Kortz Made: Kalamazoo web design, made easy">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Home",
+     "item": "https://kortzmade.com/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Website add-ons",
+     "item": "https://kortzmade.com/features.html"
+    }
+   ]
+  }
+ ]
+}
+</script>
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
@@ -55,6 +92,8 @@
   --text-grad:linear-gradient(90deg,#c9b8ff,#8fa4ff 60%,#ff9fd0);
   --shadow:0 18px 40px rgba(0,0,0,.35); --btn-shadow:0 10px 28px rgba(123,92,255,.35); color-scheme:dark}
 *{box-sizing:border-box}
+picture{display:contents}
+@media (max-width:720px){body footer .wrap{padding-bottom:84px}}
 body{background:var(--birch);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.6}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--lake)}
 .wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -696,7 +735,7 @@ header.lake{overflow:visible}
 <section class="fx-sec">
   <div class="wrap">
     <div class="chat-card">
-      <img class="chat-face" src="noah.jpg" alt="Noah, founder of Kortz Made" width="600" height="600" loading="lazy">
+      <picture><source srcset="noah.webp" type="image/webp"><img class="chat-face" src="noah.jpg" alt="Noah, founder of Kortz Made" width="600" height="600" loading="lazy"></picture>
       <div class="chat-copy">
         <h2>Not sure what your site needs?</h2>
         <p>Tell Noah about your business and we’ll suggest the add-ons that would actually help, with no pressure to buy.</p>
@@ -708,7 +747,7 @@ header.lake{overflow:visible}
 </main>
 
 
-<footer><div class="wrap"><span><span class="foot-logo">Kortz <span class="made">Made</span></span> · © 2026 · Kalamazoo, Michigan</span><span>Websites made easy for small businesses · <a href="/portal/" style="color:inherit">Client login</a></span></div></footer>
+<footer><div class="wrap"><span><span class="foot-logo">Kortz <span class="made">Made</span></span> · © 2026 · Web design in Kalamazoo, Michigan, serving Southwest Michigan</span><span><a href="business-systems.html" style="color:inherit">Business systems</a> · <a href="features.html" style="color:inherit">Website add-ons</a> · <a href="/portal/" style="color:inherit">Client login</a></span></div></footer>
 
 <script>
 /* always open the add-ons page at the top (unless a link points to a section) */
@@ -822,6 +861,6 @@ addEventListener('resize',function(){if(innerWidth>720)set(false);});})();
 </script>
 <script src="chatbot.js"></script>
 <script src="nohash.js"></script>
-<script src="editor.js"></script>
+<script>if(window.claude)document.write('<script src="editor.js"><\/script>')</script>
 </body>
 </html>
