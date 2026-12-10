@@ -328,6 +328,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .vw-bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .vw-x{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
 .seen-tag{align-self:flex-end;font-size:12px;color:#8a8f86;margin:-4px 6px 8px 0;font-weight:500}
+.rn-row{display:flex;align-items:center;gap:6px;margin-bottom:10px}.rn-row input{flex:1;margin:0}.rn-ext{color:#8a8f86;font-size:14px}.rn-modal label{display:block;font-size:13px;margin:4px 0}
 </style>
 </head>
 <body>
@@ -1313,6 +1314,7 @@ async function loadFiles(){
       ${thumbs[f.path] ? `<button class="btn ghost small" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}">View</button>` : ""}
       ${isAdmin() && thumbs[f.path] ? `<button class="btn ghost small" data-copyimg="${esc(thumbs[f.path])}" title="Copy the picture so you can paste it into Claude or anywhere else">Copy image</button>` : ""}
       <button class="btn ghost small" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">Download</button>
+      ${(mine || isAdmin()) ? `<button class="btn ghost small" data-rename="${esc(f.id)}" data-name="${esc(f.name)}">Rename</button>` : ""}
       ${(mine || isAdmin()) ? `<button class="btn danger small" data-del="${esc(f.id)}" data-path="${esc(f.path)}">Delete</button>` : ""}</div></div>`;
   }).join("");
   bindDownloads("#file-list");
@@ -1322,6 +1324,13 @@ async function loadFiles(){
     b.disabled = true;
     const { error } = await sb.from("files").update({ live_at: b.dataset.on === "1" ? null : new Date().toISOString() }).eq("id", b.dataset.live);
     if (error) { b.disabled = false; return alert(error.message); }
+    loadFiles();
+  });
+  $$("[data-rename]").forEach(b => b.onclick = async () => {
+    const got = await askNames([b.dataset.name], "Rename file", "Save");
+    if (!got || got[0] === b.dataset.name) return;
+    const { error } = await sb.rpc("rename_file", { fid: b.dataset.rename, new_name: got[0] });
+    if (error) return alert(error.message);
     loadFiles();
   });
   $$("[data-del]").forEach(b => b.onclick = async () => {
@@ -1430,8 +1439,32 @@ async function loadArchive(){
   });
 }
 
+/* Ask for file names. The extension (.jpg etc.) is kept automatically.
+   Resolves to the list of full names, or null if cancelled. */
+const splitExt = n => { const i = n.lastIndexOf("."); return i > 0 && n.length - i <= 6 ? [n.slice(0, i), n.slice(i)] : [n, ""]; };
+function askNames(list, title, okLabel){
+  return new Promise(done => {
+    const bg = document.createElement("div"); bg.className = "modal-bg"; bg.style.zIndex = 1100;
+    bg.innerHTML = `<form class="modal rn-modal"><h2>${esc(title)}</h2><p class="muted" style="margin:6px 0 12px">${okLabel === "Upload" ? "Optional. Change the name if you'd like, or leave it as is." : "The file type stays the same."}</p>
+      ${list.map((n, i) => { const [b, x] = splitExt(n); return `<label for="rn-${i}">${list.length > 1 ? "Photo " + (i + 1) : "Name"}</label><div class="rn-row"><input id="rn-${i}" value="${esc(b)}" maxlength="180" required><span class="rn-ext">${esc(x)}</span></div>`; }).join("")}
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:16px"><button type="button" class="btn ghost" data-rn="cancel">Cancel</button><button class="btn">${esc(okLabel)}</button></div></form>`;
+    document.body.appendChild(bg);
+    const first = bg.querySelector("input"); if (first) { first.focus(); first.select(); }
+    const close = v => { bg.remove(); done(v); };
+    bg.querySelector('[data-rn="cancel"]').onclick = () => close(null);
+    bg.onclick = e => { if (e.target === bg) close(null); };
+    bg.querySelector("form").onsubmit = e => { e.preventDefault(); close(list.map((n, i) => bg.querySelector("#rn-" + i).value.trim() + splitExt(n)[1])); };
+  });
+}
 async function upload(files){
   const p = $("#up-progress"); let n = 0;
+  const pics = files.filter(f => (f.type || "").startsWith("image/") && f.size <= 52428800);
+  const names = new Map();
+  if (pics.length) {
+    const chosen = await askNames(pics.map(f => f.name), pics.length > 1 ? "Name these photos" : "Name this photo", "Upload");
+    if (!chosen) return;
+    pics.forEach((f, i) => names.set(f, chosen[i]));
+  }
   for (const file of files) {
     if (file.size > 52428800) { alert(`${file.name} is over 50 MB.`); continue; }
     p.textContent = `Uploading ${++n} of ${files.length}: ${file.name}…`;
@@ -1439,7 +1472,7 @@ async function upload(files){
     const path = `${current.id}/${crypto.randomUUID()}-${safe}`;
     const { error } = await sb.storage.from(BUCKET).upload(path, file, { contentType: file.type || undefined });
     if (error) { alert(`${file.name}: ${error.message}`); continue; }
-    await sb.from("files").insert({ client_id: current.id, uploaded_by: me.id, name: file.name, path, size: file.size, mime: file.type });
+    await sb.from("files").insert({ client_id: current.id, uploaded_by: me.id, name: names.get(file) || file.name, path, size: file.size, mime: file.type });
   }
   p.textContent = n ? "Upload complete." : ""; setTimeout(() => p.textContent = "", 3000);
   loadFiles();
