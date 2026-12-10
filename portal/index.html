@@ -252,6 +252,10 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .btn.pay{background:#635bff;border-color:#635bff;color:#fff}.btn.pay:hover{filter:brightness(1.08)}.btn.pay:disabled{opacity:.6}
 .pay-note{margin:0 0 12px;padding:12px 14px;border-radius:12px;font-weight:600;background:var(--sprout);color:var(--leaf)}.pay-note.warn{background:#f7ecd5;color:var(--warn)}
 .paid-via{color:var(--muted);font-weight:400}
+.paid-pop{text-align:center;max-width:380px}.paid-pop h2{margin:10px 0 2px}
+.paid-check{width:64px;height:64px;margin:0 auto;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:700;background:var(--sprout);color:var(--leaf);animation:pop .35s ease-out}
+.paid-check.wait{background:#f7ecd5;color:var(--warn)}.paid-amt{font-size:28px;font-weight:700;margin:8px 0 0}
+@keyframes pop{0%{transform:scale(.4);opacity:0}80%{transform:scale(1.1)}100%{transform:scale(1);opacity:1}}
 .getapp{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;color:var(--leaf);font-weight:600}
 .getapp svg{stroke:var(--leaf)}
 .app-steps{margin:12px 0 0;padding-left:20px}.app-steps li{margin:6px 0}
@@ -641,6 +645,15 @@ body.chat-mode .bell{top:calc(var(--chat-top,0px) + 10px + env(safe-area-inset-t
   </div>
 </div>
 
+<div class="modal-bg hidden" id="paid-modal">
+  <div class="modal paid-pop" role="dialog" aria-live="polite">
+    <div class="paid-check" id="pm-icon">✓</div>
+    <h2 id="pm-title">Payment received!</h2>
+    <p id="pm-amt" class="paid-amt"></p>
+    <p id="pm-text" style="color:var(--muted);margin:6px 0 0"></p>
+    <button class="btn" id="pm-ok" style="margin-top:18px;width:100%">Done</button>
+  </div>
+</div>
 <div class="modal-bg hidden" id="invite-modal">
   <form class="modal" id="f-invite">
     <h2>Invite a client</h2>
@@ -837,18 +850,23 @@ async function startApp(){
 }
 
 /* back from Stripe checkout: say thanks and watch for the "paid" mark (the webhook can take a few seconds) */
-async function payReturn(){
+async function payReturn(id = PAID_ID){
   openTab("invoices");
-  const n = $("#pay-note");
-  n.classList.remove("hidden", "warn");
-  if (PAY_CANCEL) { n.classList.add("warn"); n.textContent = "Payment canceled. Nothing was charged. You can tap Pay now any time."; return; }
-  n.textContent = "Thank you! Your payment went through. Confirming it now…";
+  const m = $("#paid-modal"), ic = $("#pm-icon"), set = (icon, wait, title, amt, text) => {
+    ic.textContent = icon; ic.classList.toggle("wait", wait); $("#pm-title").textContent = title; $("#pm-amt").textContent = amt; $("#pm-text").textContent = text; };
+  $("#pm-ok").onclick = () => m.classList.add("hidden");
+  m.onclick = e => { if (e.target === m) m.classList.add("hidden"); };
+  if (PAY_CANCEL && !id) { set("!", true, "Payment canceled", "", "Nothing was charged. You can tap Pay now any time."); m.classList.remove("hidden"); return; }
+  set("✓", false, "Payment received!", "", "Confirming with the bank…"); m.classList.remove("hidden");
   for (let i = 0; i < 10; i++) {
-    const { data } = await sb.from("links").select("paid").eq("id", PAID_ID).maybeSingle();
-    if (data?.paid) { n.textContent = "✓ Thank you! Your payment went through and this invoice is marked paid."; return loadLinks(); }
+    const { data } = await sb.from("links").select("paid, title, amount").eq("id", id).maybeSingle();
+    if (data?.paid) {
+      set("✓", false, "Payment received!", "$" + Number(data.amount).toFixed(2), `Thank you! "${data.title}" is paid. A receipt is on its way by email.`);
+      return loadLinks();
+    }
     await new Promise(r => setTimeout(r, 2000));
   }
-  n.textContent = "Thank you! Your payment went through. It can take a minute to show as paid here.";
+  set("✓", false, "Payment received!", "", "Thank you! It can take a minute to show as paid here, and your receipt will arrive by email.");
 }
 
 /* client: bell with what's new since they last looked */
