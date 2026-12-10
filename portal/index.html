@@ -374,6 +374,20 @@ body.chat-mode .bell{top:calc(var(--chat-top,0px) + 10px + env(safe-area-inset-t
 .em-sw span{position:absolute;inset:0;border-radius:999px;background:#cfd3cb;transition:.2s}.em-sw span::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:.2s}
 .em-sw input:checked+span{background:#2f8a4a}.em-sw input:checked+span::after{transform:translateX(22px)}
 .em-sw input:focus-visible+span{outline:2px solid #2f8a4a;outline-offset:2px}
+
+/* desktop chat: page stays put, only the messages scroll */
+@media (min-width:761px){
+body.desk-chat{overflow:hidden}
+body.desk-chat .shell{height:calc(100vh - var(--chat-top,0px));min-height:0}
+body.desk-chat .side{overflow-y:auto;min-height:0}
+body.desk-chat main{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-bottom:20px}
+body.desk-chat #workspace{flex:1;min-height:0;display:flex;flex-direction:column}
+body.desk-chat #t-chat{flex:1;min-height:0;display:flex;flex-direction:column}
+body.desk-chat #t-chat>.head{flex:none}
+body.desk-chat #t-chat .panel{flex:1;min-height:0;display:flex;flex-direction:column;margin-bottom:0}
+body.desk-chat #thread{flex:1;height:auto;min-height:0}
+body.desk-chat .compose{flex:none}
+}
 </style>
 </head>
 <body>
@@ -977,6 +991,9 @@ const phone = () => matchMedia("(max-width:760px)").matches;
 function syncChatMode(){
   const on = phone() && tab === "chat" && !$("#v-app").classList.contains("hidden") && !!current;
   document.body.classList.toggle("chat-mode", on);
+  const dk = !phone() && tab === "chat" && !$("#v-app").classList.contains("hidden") && !!current;
+  document.body.classList.toggle("desk-chat", dk);
+  if (dk) { const d = document.querySelector(".demo"); document.documentElement.style.setProperty("--chat-top", (d ? d.offsetHeight : 0) + "px"); const t = $("#thread"); if (t) t.scrollTop = t.scrollHeight; }
   if (!on) return;
   const demo = document.querySelector(".demo"); document.documentElement.style.setProperty("--chat-top", (demo ? demo.offsetHeight : 0) + "px");
   const tb = $("#tabbar"); document.documentElement.style.setProperty("--tabbar-h", (tb && !tb.classList.contains("hidden") ? tb.offsetHeight : 0) + "px");
