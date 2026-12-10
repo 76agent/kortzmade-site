@@ -16,3 +16,26 @@ self.addEventListener("fetch", e => {
   }
   e.respondWith(caches.match(r).then(hit => hit || fetch(r)));
 });
+
+/* "Turn on alerts": show the notification the portal's server pushed (free Web Push). */
+self.addEventListener("push", e => {
+  let d = {};
+  try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : "" }; }
+  e.waitUntil(self.registration.showNotification(d.title || "Kortz Made", {
+    body: d.body || "You have a new message.",
+    icon: "/portal/icon-192.png?v=5",
+    badge: "/portal/icon-192.png?v=5",
+    tag: d.tag || "km",
+    renotify: true,
+    data: { url: d.url || "/portal/" },
+  }));
+});
+self.addEventListener("notificationclick", e => {
+  e.notification.close();
+  const url = new URL((e.notification.data && e.notification.data.url) || "/portal/", self.location.origin).href;
+  e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then(list => {
+    const open = list.find(c => new URL(c.url).pathname.startsWith("/portal/"));
+    if (!open) return self.clients.openWindow(url);
+    return open.focus().then(c => (c || open).navigate(url)).catch(() => self.clients.openWindow(url));
+  }));
+});

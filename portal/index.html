@@ -252,6 +252,14 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .getapp svg{stroke:var(--leaf)}
 .app-steps{margin:12px 0 0;padding-left:20px}.app-steps li{margin:6px 0}
 .app-icon{width:56px;height:56px;border-radius:14px;display:block;margin-bottom:12px}
+.al-card{display:flex;align-items:center;gap:12px;background:var(--sprout);border:1px solid #c5dcc0;border-radius:14px;padding:12px 14px;margin-bottom:14px}
+.al-card .al-ic{flex:none;width:40px;height:40px;border-radius:12px;background:var(--leaf);display:grid;place-items:center}.al-card .al-ic svg{stroke:#fff}
+.al-card .al-txt{flex:1;min-width:0}.al-card b{display:block;color:var(--leaf)}.al-card small{color:var(--muted);font-size:13px}
+.al-card .btn{flex:none}.al-card .al-x{flex:none;color:var(--muted);font-size:16px;padding:4px 6px}
+@media (max-width:560px){.al-card{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:start}.al-card .btn{grid-column:1/-1;grid-row:2}.al-card .al-x{grid-column:3;grid-row:1}}
+.al-big{width:56px;height:56px;border-radius:14px;background:var(--leaf);display:grid;place-items:center;margin-bottom:12px}.al-big svg{stroke:#fff}
+[data-alerts].al-on svg{fill:currentColor}.nav[data-alerts].al-on svg{fill:none}
+.al-panel{display:flex;align-items:center;gap:12px;margin-top:16px}.al-panel .al-txt{flex:1;min-width:0}.al-panel b{display:block}.al-panel small{color:var(--muted);font-size:13px}.shell.is-admin .al-panel{display:none}
 .standalone .getapp-wrap{display:none!important}
 .shell.is-admin .side .brand .getapp-wrap{display:none}
 .modal-bg{position:fixed;inset:0;background:rgba(40,30,20,.4);display:grid;place-items:center;padding:16px;z-index:20}
@@ -445,6 +453,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
       <div class="who" id="h-who"></div>
       <div class="row2"><span class="stagepill" id="h-stage"></span><button class="linkbtn" data-signout>Sign out</button></div>
       <div class="getapp-wrap" style="margin-top:10px"><button class="linkbtn getapp" data-getapp><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Get the app</button></div>
+      <div style="margin-top:8px"><button class="linkbtn getapp" data-alerts><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="al-label">Turn on alerts</span></button></div>
     </div>
   </aside>
 
@@ -492,6 +501,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 
       <section id="t-chat">
         <div class="head"><h1>Chat</h1><p id="chat-sub"></p></div>
+        <div class="al-card hidden" id="al-card"><span class="al-ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div class="al-txt"><b>Get a notification when Noah replies</b><small>On your phone or computer. Free, and you can turn it off any time.</small></div><button class="btn small" data-alerts>Turn on alerts</button><button class="linkbtn al-x" id="al-x" aria-label="Not now" title="Not now">✕</button></div>
         <div class="panel">
           <div class="thread" id="thread"></div>
           <form class="compose" id="f-msg">
@@ -561,6 +571,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
             </div>
           </div>
         </div>
+        <div class="panel al-panel"><span class="al-big" style="width:44px;height:44px;margin:0;flex:none"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span><div class="al-txt"><b>Alerts</b><small>Get a notification on this device when Noah messages you.</small></div><button class="btn small ghost" data-alerts><span class="al-label">Turn on alerts</span></button></div>
       </section>
     </div>
   </main>
@@ -582,6 +593,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
   <button class="nav" data-tab="invoices"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 10h18M7 15h4"/></svg>Invoices</button>
   <button class="nav" data-tab="project"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v4M12 16h.01"/></svg>Project info</button>
   <button class="nav" data-tab="archive"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive</button>
+  <button class="nav" data-alerts><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="al-label">Turn on alerts</span></button>
   <button class="nav getapp-wrap" data-getapp><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>Get the app</button>
   <button class="nav" data-signout><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 17l5-5-5-5M15 12H3"/></svg>Sign out</button>
 </div></div>
@@ -594,6 +606,16 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
     <p class="muted" style="margin:8px 0 0">Put the portal on your home screen or desktop. It opens in its own window and works just like this page.</p>
     <div id="app-how"></div>
     <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:18px"><button type="button" class="btn ghost" id="app-close">Close</button><button type="button" class="btn hidden" id="app-install">Install</button></div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="alerts-modal">
+  <div class="modal">
+    <span class="al-big"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg></span>
+    <h2 id="al-title">Turn on alerts</h2>
+    <div id="al-how"></div>
+    <div class="msg" id="al-msg"></div>
+    <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px"><button type="button" class="btn ghost" id="al-close">Close</button><button type="button" class="btn hidden" id="al-go"></button></div>
   </div>
 </div>
 
@@ -645,6 +667,7 @@ const nameOf = c => c.business_name || c.full_name || c.email;
 
 const INVITE = new URLSearchParams(location.search).get("invite");
 const WANT_CHATS = location.hash === "#chats";
+const OPEN_CLIENT = new URLSearchParams(location.search).get("client"); // from an alert tap
 let me = null, current = null, clients = [], channel = null, recovering = false;
 let tab = "chat", scChats = [], scOpen = null, scArch = false, adminCh = null, newFrom = new Set();
 const isAdmin = () => me?.role === "admin";
@@ -763,7 +786,7 @@ $("#f-join").onsubmit = async e => {
   cleanUrl(); boot();
 };
 
-$$("[data-signout]").forEach(b => b.onclick = async () => { await sb.auth.signOut(); location.replace(HOME); });
+$$("[data-signout]").forEach(b => b.onclick = async () => { await alertsForget(); await sb.auth.signOut(); location.replace(HOME); });
 
 async function startApp(){
   show("app");
@@ -785,7 +808,9 @@ async function startApp(){
     watchAdmin(); await loadSiteChats();
     openTab(WANT_CHATS ? "chats" : "overview");
     booted = true;
+    if (OPEN_CLIENT && clients.some(c => c.id === OPEN_CLIENT)) { selectClient(OPEN_CLIENT); openTab("chat"); }
   } else { selectClient(me.id); $("#bell").classList.remove("hidden"); loadBell(); }
+  syncAlerts();
 }
 
 /* client: bell with what's new since they last looked */
@@ -1131,6 +1156,104 @@ $$("[data-getapp]").forEach(b => b.onclick = openGetApp);
 $("#app-close").onclick = () => $("#app-modal").classList.add("hidden");
 $("#app-modal").onclick = e => { if (e.target.id === "app-modal") $("#app-modal").classList.add("hidden"); };
 $("#app-install").onclick = async () => { if (!installEvt) return; installEvt.prompt(); await installEvt.userChoice; installEvt = null; $("#app-modal").classList.add("hidden"); };
+
+/* "Turn on alerts": free notifications on this phone or computer (standard Web Push, no outside service).
+   iPhone/iPad: only inside the home-screen app (iOS 16.4+). */
+const PUSH_FN = "https://yxqpkjsjezgqsyupobjb.supabase.co/functions/v1/notify";
+const isIOS = () => { const ua = navigator.userAgent; return /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1); };
+const pushOK = () => "serviceWorker" in navigator && "PushManager" in window && "Notification" in window;
+const devWord = () => /iPhone|Android.*Mobile/.test(navigator.userAgent) ? "phone" : /iPad|Android/.test(navigator.userAgent) || isIOS() ? "tablet" : "computer";
+const alertWho = () => isAdmin() ? "a client or website visitor messages you" : "Noah messages you";
+let pushOn = false;
+async function pushReg(){ return pushOK() ? navigator.serviceWorker.getRegistration("/portal/") : null; }
+async function pushSub(){
+  if (window.PUSH_DEMO) return window.PUSH_DEMO_ON ? {} : null;
+  const reg = await pushReg();
+  return reg ? reg.pushManager.getSubscription() : null;
+}
+function deviceName(){
+  const ua = navigator.userAgent;
+  const os = /iPhone/.test(ua) ? "iPhone" : /iPad/.test(ua) || isIOS() ? "iPad" : /Android/.test(ua) ? "Android" : /Mac/.test(ua) ? "Mac" : /Windows/.test(ua) ? "Windows" : /Linux|CrOS/.test(ua) ? "Linux/ChromeOS" : "Device";
+  const br = /Edg\//.test(ua) ? "Edge" : /Firefox|FxiOS/.test(ua) ? "Firefox" : /Chrome|CriOS/.test(ua) ? "Chrome" : /Safari/.test(ua) ? "Safari" : "";
+  return (isStandalone() ? os + " app" : os + (br ? " · " + br : ""));
+}
+function saveSub(sub){
+  const j = sub.toJSON();
+  return sb.rpc("push_subscribe", { p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth, p_device: deviceName() });
+}
+async function syncAlerts(){
+  let sub = null;
+  try { sub = await pushSub(); } catch {}
+  pushOn = !!sub && (window.PUSH_DEMO || Notification.permission === "granted");
+  if (pushOn && !window.PUSH_DEMO && me) saveSub(sub).then(() => {}); // keeps this device linked to whoever is signed in
+  $$("[data-alerts] .al-label").forEach(l => l.textContent = pushOn ? "Alerts on" : "Turn on alerts");
+  $$("[data-alerts]").forEach(b => { b.classList.toggle("al-on", pushOn); b.title = pushOn ? "Alerts are on for this " + devWord() : "Get a notification when " + alertWho(); });
+  $("#al-card").classList.toggle("hidden", pushOn || !me || isAdmin() || localStorage.getItem("km-al-x") === "1");
+}
+function openAlerts(){
+  $("#more-sheet").classList.add("hidden");
+  const how = $("#al-how"), go = $("#al-go");
+  $("#al-msg").className = "msg"; $("#al-msg").textContent = "";
+  let title = "Turn on alerts", html, btn = null;
+  const denied = !window.PUSH_DEMO && pushOK() && Notification.permission === "denied";
+  if (pushOn) { title = "Alerts are on"; html = `<p>You'll get a notification on this ${devWord()} when ${alertWho()}.</p><p class="muted" style="margin-top:8px">Want them on another device too? Sign in to the portal there and tap <b>Turn on alerts</b>.</p>`; btn = ["Turn off", "ghost", alertsOff]; }
+  else if (isIOS() && !isStandalone()) { title = "Alerts on iPhone"; html = `<p>On iPhone and iPad, alerts work in the Kortz Made app. It takes a few seconds:</p><ol class="app-steps"><li>In <b>Safari</b>, tap the <b>Share</b> button (the square with the arrow).</li><li>Tap <b>Add to Home Screen</b>, then <b>Add</b>.</li><li>Open <b>Kortz Made</b> from your home screen and tap <b>Turn on alerts</b>.</li></ol><p class="muted" style="margin-top:8px;font-size:13px">Needs iOS 16.4 or newer.</p>`; }
+  else if (!pushOK()) html = `<p>This browser can't show notifications. Open the portal in <b>Chrome</b>, <b>Edge</b>, <b>Firefox</b> or <b>Safari</b> and tap <b>Turn on alerts</b> there.</p>`;
+  else if (denied) { title = "Notifications are blocked"; html = isIOS() ? `<p>Open your iPhone's <b>Settings</b>, tap <b>Notifications</b>, then <b>Kortz Made</b>, and turn on <b>Allow Notifications</b>. Then come back and tap <b>Turn on alerts</b>.</p>`
+      : /Android/.test(navigator.userAgent) ? `<p>Tap the icon left of the web address (or the browser menu), open <b>Permissions</b> or <b>Site settings</b>, and set <b>Notifications</b> to <b>Allow</b>. Then reload the page and tap <b>Turn on alerts</b>.</p>`
+      : `<p>Click the icon at the left end of the address bar, set <b>Notifications</b> to <b>Allow</b>, then reload the page and tap <b>Turn on alerts</b>.</p>`; }
+  else { html = `<p>Get a notification on this ${devWord()} when ${alertWho()}, even when the portal is closed.</p><p class="muted" style="margin-top:8px">Free, and you can turn it off any time. Your browser will ask you to allow notifications.</p>`; btn = ["Turn on alerts", "", alertsOnNow]; }
+  $("#al-title").textContent = title; how.innerHTML = html;
+  go.classList.toggle("hidden", !btn);
+  if (btn) { go.textContent = btn[0]; go.className = "btn " + btn[1]; go.onclick = btn[2]; }
+  $("#alerts-modal").classList.remove("hidden");
+}
+function pushKeyBytes(s){ const t = s.replace(/-/g, "+").replace(/_/g, "/"); const b = atob(t + "===".slice((t.length + 3) % 4)); return Uint8Array.from(b, c => c.charCodeAt(0)); }
+async function alertsOnNow(){
+  const msg = $("#al-msg"), go = $("#al-go");
+  msg.className = "msg"; msg.textContent = "Turning on…"; go.disabled = true;
+  try {
+    if (window.PUSH_DEMO) { await new Promise(r => setTimeout(r, 600)); window.PUSH_DEMO_ON = true; }
+    else {
+      const perm = await Notification.requestPermission(); // must be the first step after the tap (iPhone)
+      if (perm !== "granted") throw new Error(perm === "denied" ? "Notifications were blocked. You can allow them in your settings, then try again." : "No problem. Tap Turn on alerts whenever you're ready.");
+      const reg = (await pushReg()) || await navigator.serviceWorker.register("/portal/sw.js", { scope: "/portal/" });
+      await navigator.serviceWorker.ready;
+      let sub = await reg.pushManager.getSubscription();
+      if (!sub) {
+        const { publicKey } = await (await fetch(PUSH_FN, { method: "POST", body: '{"action":"vapid"}' })).json();
+        sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: pushKeyBytes(publicKey) });
+      }
+      const { error } = await saveSub(sub);
+      if (error) throw new Error("Couldn't save this device: " + error.message);
+      reg.showNotification("Alerts are on ✓", { body: "You'll get a notification here when " + alertWho() + ".", icon: "/portal/icon-192.png?v=5", badge: "/portal/icon-192.png?v=5", tag: "km-alerts-on" });
+    }
+    await syncAlerts();
+    msg.className = "msg ok"; msg.textContent = "✓ Alerts are on for this " + devWord() + ".";
+    go.classList.add("hidden");
+    setTimeout(() => $("#alerts-modal").classList.add("hidden"), 1800);
+  } catch (e) { msg.className = "msg err"; msg.textContent = e.message || String(e); }
+  go.disabled = false;
+}
+async function alertsOff(){
+  await alertsForget();
+  await syncAlerts();
+  $("#alerts-modal").classList.add("hidden");
+}
+/* turn alerts off on this device (also on sign-out, so the next person on this device doesn't get them) */
+async function alertsForget(){
+  try {
+    if (window.PUSH_DEMO) { window.PUSH_DEMO_ON = false; return; }
+    const sub = await pushSub();
+    if (!sub) return;
+    await Promise.race([sb.rpc("push_unsubscribe", { p_endpoint: sub.endpoint }), new Promise(r => setTimeout(r, 2500))]);
+    await sub.unsubscribe();
+  } catch {}
+}
+$$("[data-alerts]").forEach(b => b.onclick = openAlerts);
+$("#al-close").onclick = () => $("#alerts-modal").classList.add("hidden");
+$("#alerts-modal").onclick = e => { if (e.target.id === "alerts-modal") $("#alerts-modal").classList.add("hidden"); };
+$("#al-x").onclick = () => { localStorage.setItem("km-al-x", "1"); $("#al-card").classList.add("hidden"); };
 
 $("#tb-more").onclick = () => $("#more-sheet").classList.remove("hidden");
 $("#more-sheet").onclick = e => { if (e.target.id === "more-sheet") $("#more-sheet").classList.add("hidden"); };
