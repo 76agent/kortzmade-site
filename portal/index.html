@@ -275,7 +275,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 /* ---------- phones ---------- */
 .tabbar,.sheet-bg,.m-out,.sc-back{display:none}
 @media (max-width:760px){
-  body{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
+  body{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
   .side{position:static;padding:12px 14px 10px;gap:8px}
   .side nav,.side #nav-overview,.side #nav-archive,.side .side-label{display:none!important}
   .side .brand{display:flex;align-items:center;justify-content:space-between}
@@ -304,7 +304,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
   .nav.sc-nav{top:12px!important;right:12px!important;padding:6px 10px}
   .sc-btn-txt small{display:none}
   .thread{height:calc(100vh - 330px);min-height:300px}
-  .compose{position:sticky;bottom:calc(70px + env(safe-area-inset-bottom));background:var(--card);padding-top:8px}
+  .compose{position:sticky;bottom:calc(92px + env(safe-area-inset-bottom));background:var(--card);padding-top:8px}
   .sc-wrap.has-open .sc-list,.sc-wrap:not(.has-open) .sc-main{display:none}
   .sc-back{display:block;margin:0 0 8px;font-size:15px}
   .sc-top{flex-wrap:wrap}
@@ -348,6 +348,7 @@ body.chat-mode #al-card{margin:8px 12px 0;padding:8px 10px;flex:none}
 body.chat-mode #al-card .al-txt small{display:none}body.chat-mode #al-card:not(.hidden){display:flex;flex-wrap:nowrap;align-items:center;gap:8px}body.chat-mode #al-card .al-ic{display:none}body.chat-mode #al-card .al-txt{flex:1;min-width:0}body.chat-mode #al-card .al-txt b{font-size:13.5px;line-height:1.25}body.chat-mode #al-card [data-alerts]{width:auto;flex:none;padding:7px 12px;font-size:13px}
 body.chat-mode .bell{top:calc(var(--chat-top,0px) + 10px + env(safe-area-inset-top));z-index:37}
 }
+@media (max-width:760px){.tabbar{padding:8px 6px calc(16px + max(env(safe-area-inset-bottom), 6px))}.tb{font-size:12.5px;min-height:56px;gap:3px}.tb svg{width:24px;height:24px}.tb:not(.on){color:#5f665b}.tb:not(.on) svg{stroke:#5f665b}}
 </style>
 </head>
 <body>
