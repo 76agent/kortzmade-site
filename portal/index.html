@@ -349,6 +349,22 @@ body.chat-mode #al-card .al-txt small{display:none}body.chat-mode #al-card:not(.
 body.chat-mode .bell{top:calc(var(--chat-top,0px) + 10px + env(safe-area-inset-top));z-index:37}
 }
 @media (max-width:760px){.tabbar{padding:8px 6px calc(16px + max(env(safe-area-inset-bottom), 6px))}.tb{font-size:12.5px;min-height:56px;gap:3px}.tb svg{width:24px;height:24px}.tb:not(.on){color:#5f665b}.tb:not(.on) svg{stroke:#5f665b}}
+
+/* file row icon buttons */
+.ic-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+@media (min-width:761px){.item:has(> .f-acts){flex-wrap:wrap}.item:has(> .f-acts) .info{flex:1 1 260px;min-width:0}}.acts.f-acts{margin-left:auto}
+.l-sh{display:none}
+.ic-btn .ic{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+@media (max-width:760px){
+.acts.f-acts{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.acts.f-acts .ic-btn{flex-direction:column;gap:4px;padding:8px 2px;min-height:56px;font-size:11px;line-height:1.1;white-space:nowrap;min-width:0}
+.acts.f-acts .ic-btn .ic{width:20px;height:20px}
+.acts.f-acts .ic-l{overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.acts.f-acts.crowd{gap:5px}.acts.f-acts.crowd .ic-btn{padding:8px 0;font-size:10.5px}
+.acts.f-acts.crowd .l-lg{display:none}.acts.f-acts.crowd .l-sh{display:inline}
+.f-filters{flex-wrap:wrap;overflow:visible;margin-right:0;padding-right:0;gap:6px}
+.f-chip{font-size:13px;padding:6px 12px;min-height:34px}
+}
 </style>
 </head>
 <body>
@@ -1331,6 +1347,16 @@ $("#f-note").onsubmit = async e => {
 
 /* upload */
 let fFilter = "all";
+const FIC = {
+  view:'<path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>',
+  copy:'<rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>',
+  dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/>',
+  ren:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
+  del:'<path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
+  live:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
+  on:'<path d="M20 6L9 17l-5-5"/>'
+};
+const fib = (k, label, short) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${FIC[k]}</svg><span class="ic-l">${short ? `<span class="l-lg">${label}</span><span class="l-sh">${short}</span>` : label}</span>`;
 async function loadFiles(){
   const { data: all } = await sb.from("files").select("*").eq("client_id", current.id).order("created_at",{ascending:false});
   const files = (all || []).filter(f => !f.archived_at);
@@ -1363,16 +1389,17 @@ async function loadFiles(){
     const live = f.live_at ? '<span class="live-badge" title="Used on the live website">✓ On live site</span>' : "";
     return `<div class="item ${f.live_at ? "is-live" : ""}"><div class="ico">${thumbs[f.path] ? `<button class="thumb-btn" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}" title="View larger"><img src="${esc(thumbs[f.path])}" alt=""></button>` : pdfUrl[f.path] ? `<button class="thumb-btn pdf-ico" data-openpdf="${esc(pdfUrl[f.path])}" title="Open PDF">${esc(ext)}</button>` : esc(ext)}</div>
       <div class="info"><b>${esc(f.name)}${live}</b><small>${from}${size(f.size||0)} · ${when(f.created_at)}${f.live_at ? " · live since " + day(f.live_at) : ""}</small></div>
-      <div class="acts">${isAdmin() ? `<button class="btn small ${f.live_at ? "live-on" : "ghost"}" data-live="${esc(f.id)}" data-on="${f.live_at ? 1 : 0}" title="${f.live_at ? "Tap if it's no longer on the site" : "Tap when this is used on their website"}">${f.live_at ? "✓ Live" : "Mark live"}</button>` : ""}
-      ${thumbs[f.path] ? `<button class="btn ghost small" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}">View</button>` : ""}
-      ${!thumbs[f.path] && pdfUrl[f.path] ? `<button class="btn ghost small" data-openpdf="${esc(pdfUrl[f.path])}">View</button>` : ""}
-      ${isAdmin() && thumbs[f.path] ? `<button class="btn ghost small" data-copyimg="${esc(thumbs[f.path])}" title="Copy the picture so you can paste it into Claude or anywhere else">Copy image</button>` : ""}
-      <button class="btn ghost small" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">Download</button>
-      ${(mine || isAdmin()) ? `<button class="btn ghost small" data-rename="${esc(f.id)}" data-name="${esc(f.name)}" data-prev="${esc(thumbs[f.path] || pdfUrl[f.path] || "")}" data-mime="${esc(f.mime || "")}">Rename</button>` : ""}
-      ${(mine || isAdmin()) ? `<button class="btn danger small" data-del="${esc(f.id)}" data-path="${esc(f.path)}">Delete</button>` : ""}</div></div>`;
+      <div class="acts f-acts">${isAdmin() ? `<button class="btn small ic-btn ${f.live_at ? "live-on" : "ghost"}" aria-label="${f.live_at ? "On live site" : "Mark live"}" data-live="${esc(f.id)}" data-on="${f.live_at ? 1 : 0}" title="${f.live_at ? "Tap if it's no longer on the site" : "Tap when this is used on their website"}">${f.live_at ? fib("on", "Live") : fib("live", "Mark live", "Mark")}</button>` : ""}
+      ${thumbs[f.path] ? `<button class="btn ghost small ic-btn" aria-label="View" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}">${fib("view", "View")}</button>` : ""}
+      ${!thumbs[f.path] && pdfUrl[f.path] ? `<button class="btn ghost small ic-btn" aria-label="View" data-openpdf="${esc(pdfUrl[f.path])}">${fib("view", "View")}</button>` : ""}
+      ${isAdmin() && thumbs[f.path] ? `<button class="btn ghost small ic-btn" aria-label="Copy image" data-copyimg="${esc(thumbs[f.path])}" title="Copy the picture so you can paste it into Claude or anywhere else">${fib("copy", "Copy")}</button>` : ""}
+      <button class="btn ghost small ic-btn" aria-label="Download" data-dl="${esc(f.path)}" data-name="${esc(f.name)}">${fib("dl", "Download", "Save")}</button>
+      ${(mine || isAdmin()) ? `<button class="btn ghost small ic-btn" aria-label="Rename" data-rename="${esc(f.id)}" data-name="${esc(f.name)}" data-prev="${esc(thumbs[f.path] || pdfUrl[f.path] || "")}" data-mime="${esc(f.mime || "")}">${fib("ren", "Rename")}</button>` : ""}
+      ${(mine || isAdmin()) ? `<button class="btn danger small ic-btn" aria-label="Delete" data-del="${esc(f.id)}" data-path="${esc(f.path)}">${fib("del", "Delete")}</button>` : ""}</div></div>`;
   }).join("");
   bindDownloads("#file-list");
   $$("[data-copyimg]").forEach(b => b.onclick = () => copyImage(b));
+  $$(".f-acts").forEach(a => a.classList.toggle("crowd", a.children.length > 5));
   $$("#file-list [data-view]").forEach(b => b.onclick = () => openViewer(b.dataset.view, b.dataset.name));
   $$("#file-list [data-openpdf]").forEach(b => b.onclick = () => window.open(b.dataset.openpdf, "_blank", "noopener"));
   $$("#file-list .pdf-ico").forEach(b => pdfThumb(b.dataset.openpdf, b));
@@ -1415,7 +1442,7 @@ function openViewer(src, name){
 /* Copy a picture to the clipboard as PNG (the format every app accepts when pasting).
    The ClipboardItem gets a promise right away so Safari/iPhone keeps the tap's permission. */
 function copyImage(b){
-  const label = b.textContent, done = t => { b.textContent = t; setTimeout(() => b.textContent = label, 1800); };
+  const l = b.querySelector(".ic-l") || b, label = l.textContent, done = t => { l.textContent = t; setTimeout(() => l.textContent = label, 1800); };
   const png = fetch(b.dataset.copyimg).then(r => r.blob()).then(blob => new Promise((ok, bad) => {
     const img = new Image(), url = URL.createObjectURL(blob);
     img.onload = () => { const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
@@ -1652,7 +1679,7 @@ $("#f-invite").onsubmit = async e => {
   await loadClients();
   setTimeout(() => $("#invite-modal").classList.add("hidden"), 900);
 };
-document.addEventListener("visibilitychange", () => { if (!document.hidden) seenClient(); });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { seenClient(); if (isAdmin()) loadSiteChats(); } });
 
 boot();
 </script>
