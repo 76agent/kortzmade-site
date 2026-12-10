@@ -7,8 +7,9 @@
 <title>Kortz Made Client Portal</title>
 <link rel="manifest" href="/portal/manifest.webmanifest">
 <meta name="theme-color" content="#2f6b3f">
-<link rel="icon" type="image/png" sizes="192x192" href="/portal/icon-192.png?v=4">
-<link rel="apple-touch-icon" href="/portal/apple-touch-icon.png?v=4">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png?v=5">
+<link rel="apple-touch-icon" href="/portal/apple-touch-icon.png?v=5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kortz Made">
@@ -330,6 +331,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .vw-bar{position:absolute;top:0;left:0;right:0;display:flex;align-items:center;gap:10px;padding:10px 14px;color:#fff}
 .vw-bar b{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .vw-x{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:50%;width:38px;height:38px;font-size:18px;cursor:pointer}
+.seen-tag{align-self:flex-end;font-size:12px;color:#8a8f86;margin:-4px 6px 8px 0;font-weight:500}
 </style>
 </head>
 <body>
@@ -594,7 +596,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 
 <div class="modal-bg hidden" id="app-modal">
   <div class="modal">
-    <img class="app-icon" src="/portal/apple-touch-icon.png?v=4" alt="">
+    <img class="app-icon" src="/portal/apple-touch-icon.png?v=5" alt="">
     <h2>Get the Kortz Made app</h2>
     <p class="muted" style="margin:8px 0 0">Put the portal on your home screen or desktop. It opens in its own window and works just like this page.</p>
     <div id="app-how"></div>
@@ -1160,6 +1162,28 @@ $("#more-sheet").onclick = e => { if (e.target.id === "more-sheet") $("#more-she
 $("#sc-back").onclick = () => { scOpen = null; $(".sc-wrap").classList.remove("has-open"); $("#sc-open").classList.add("hidden"); $("#sc-empty").classList.remove("hidden"); loadSiteChats(); };
 
 /* chat */
+/* Read receipts: "Seen" under the last of my messages the other side has read
+   (client: when they open Chat or reply; Noah: when he opens that client's chat or replies). */
+let chatMsgs = [], seenTimer = null;
+async function renderSeen(fresh){
+  if (!current || !me) return;
+  const th = $("#thread"); if (!th) return;
+  let seenAt = 0;
+  if (fresh !== false) {
+    const { data: p } = await sb.from("profiles").select("admin_seen_at, client_chat_seen_at").eq("id", current.id).single();
+    if (p) { current.admin_seen_at = p.admin_seen_at; current.client_chat_seen_at = p.client_chat_seen_at; }
+  }
+  const t = x => x ? new Date(x).getTime() : 0;
+  seenAt = isAdmin() ? t(current.client_chat_seen_at) : t(current.admin_seen_at);
+  const theirs = chatMsgs.filter(m => m.sender_id !== me.id);
+  if (theirs.length) seenAt = Math.max(seenAt, t(theirs[theirs.length - 1].created_at));
+  const seen = chatMsgs.filter(m => m.sender_id === me.id && t(m.created_at) <= seenAt).pop();
+  th.querySelectorAll(".seen-tag").forEach(x => x.remove());
+  if (!seen) return;
+  const b = th.querySelector(`[data-mid="${CSS.escape(seen.id)}"]`);
+  if (b) b.insertAdjacentHTML("afterend", '<div class="seen-tag">Seen</div>');
+}
+setInterval(() => { if (typeof tab !== "undefined" && tab === "chat" && !document.hidden && chatMsgs.length) renderSeen(true); }, 15000);
 async function loadMessages(){
   const { data } = await sb.from("messages").select("*").eq("client_id", current.id).order("created_at");
   let saved = new Set();
@@ -1173,8 +1197,10 @@ async function loadMessages(){
     const ask = isAdmin() && !mine && splitTasks(m.body).items.length;
     const btn = !ask ? "" : saved.has(m.id) ? '<span class="addnote-btn added">✓ In notes</span>'
       : `<button class="addnote-btn" data-tonote="${esc(m.id)}">+ Add to notes</button>`;
-    return `<div class="bubble ${mine?"mine":""}">${rich(m.body)}<span class="meta">${mine?"You":(isAdmin()?esc(current.full_name||"Client"):"Kortz Made")} · ${when(m.created_at)}</span>${btn}</div>`;
+    return `<div class="bubble ${mine?"mine":""}" data-mid="${esc(m.id)}">${rich(m.body)}<span class="meta">${mine?"You":(isAdmin()?esc(current.full_name||"Client"):"Kortz Made")} · ${when(m.created_at)}</span>${btn}</div>`;
   }).join("") : '<div class="empty">No messages yet. Say hello!</div>';
+  chatMsgs = data || [];
+  renderSeen(true);
   th.scrollTop = th.scrollHeight;
   $$("[data-tonote]").forEach(b => b.onclick = async () => {
     const m = data.find(x => x.id === b.dataset.tonote);
