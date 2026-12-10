@@ -330,6 +330,24 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .seen-tag{align-self:flex-end;font-size:12px;color:#8a8f86;margin:-4px 6px 8px 0;font-weight:500}
 .rn-row{display:flex;align-items:center;gap:6px;margin-bottom:10px}.rn-row input{flex:1;margin:0}.rn-ext{color:#8a8f86;font-size:14px}.rn-modal label{display:block;font-size:13px;margin:4px 0}
 .rn-prev{width:52px;height:52px;flex:none;border-radius:10px;background:var(--bg);display:grid;place-items:center;font-size:11px;font-weight:700;color:var(--soil);overflow:hidden;border:1px solid rgba(0,0,0,.06)}.rn-prev img,.rn-prev canvas{width:100%;height:100%;object-fit:cover;display:block}.pdf-ico{display:grid;place-items:center;cursor:pointer}.pdf-ico.has-thumb{background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:10px;box-sizing:border-box}.ico canvas.pdf-thumb{width:100%;height:100%;object-fit:cover;object-position:top;display:block;background:#fff}.rn-prev canvas{object-position:top;background:#fff}
+@media (max-width:760px){
+.chat-top{display:none}
+body.chat-mode{overflow:hidden}
+body.chat-mode #t-chat{position:fixed;left:0;right:0;top:var(--chat-top,0px);bottom:var(--tabbar-h,72px);z-index:36;display:flex;flex-direction:column;background:var(--card)}
+body.chat-mode.kb-open #t-chat{bottom:auto;height:var(--vvh,100%)}
+body.chat-mode.kb-open .tabbar{visibility:hidden}
+body.chat-mode #t-chat>.head{display:none}
+body.chat-mode .chat-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 66px 10px 12px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.98);flex:none}
+.ct-back{all:unset;cursor:pointer;font-size:30px;line-height:1;padding:0 6px 4px 2px;color:var(--soil)}
+.ct-av{width:38px;height:38px;border-radius:50%;background:var(--leaf);color:#fff;display:grid;place-items:center;font-weight:700;flex:none}
+.ct-name{min-width:0}.ct-name b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:16px}.ct-name small{display:block;color:#8a8f86;font-size:12.5px}
+body.chat-mode #t-chat .panel{flex:1;min-height:0;display:flex;flex-direction:column;border:0;border-radius:0;padding:0 12px;margin:0;box-shadow:none}
+body.chat-mode #thread{flex:1;min-height:0;height:auto;max-height:none;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:12px 2px}
+body.chat-mode .compose{position:static;flex:none;padding:8px 0 10px;background:var(--card)}
+body.chat-mode #al-card{margin:8px 12px 0;padding:8px 10px;flex:none}
+body.chat-mode #al-card .al-txt small{display:none}body.chat-mode #al-card:not(.hidden){display:flex;flex-wrap:nowrap;align-items:center;gap:8px}body.chat-mode #al-card .al-ic{display:none}body.chat-mode #al-card .al-txt{flex:1;min-width:0}body.chat-mode #al-card .al-txt b{font-size:13.5px;line-height:1.25}body.chat-mode #al-card [data-alerts]{width:auto;flex:none;padding:7px 12px;font-size:13px}
+body.chat-mode .bell{top:calc(var(--chat-top,0px) + 10px + env(safe-area-inset-top));z-index:37}
+}
 </style>
 </head>
 <body>
@@ -654,6 +672,7 @@ const isAdmin = () => me?.role === "admin";
 function show(view){
   ["loading","login","setup","join","password","mfa","inactive","app"].forEach(v => $("#v-"+v).classList.toggle("hidden", v !== view));
   $("#tabbar").classList.toggle("hidden", view !== "app");
+  if (typeof syncChatMode === "function") syncChatMode();
 }
 
 async function boot(){
@@ -909,10 +928,39 @@ function syncMain(){
   $("#workspace").classList.toggle("hidden", sc || !current);
   $("#no-client").classList.toggle("hidden", sc || !!current || !isAdmin());
 }
+/* Phones: Chat fills the screen like a messaging app. Only the messages scroll;
+   a slim header shows who you're talking to and the composer sits above the tab bar. */
+const phone = () => matchMedia("(max-width:760px)").matches;
+function syncChatMode(){
+  const on = phone() && tab === "chat" && !$("#v-app").classList.contains("hidden") && !!current;
+  document.body.classList.toggle("chat-mode", on);
+  if (!on) return;
+  const demo = document.querySelector(".demo"); document.documentElement.style.setProperty("--chat-top", (demo ? demo.offsetHeight : 0) + "px");
+  const tb = $("#tabbar"); document.documentElement.style.setProperty("--tabbar-h", (tb && !tb.classList.contains("hidden") ? tb.offsetHeight : 0) + "px");
+  let top = $("#chat-top");
+  if (!top) {
+    top = document.createElement("div"); top.id = "chat-top"; top.className = "chat-top";
+    $("#t-chat").prepend(top);
+  }
+  const big = isAdmin() ? nameOf(current) : "Kortz Made";
+  const small = isAdmin() ? (current.full_name && current.full_name !== big ? current.full_name : "Client") : "Noah Kortz";
+  top.innerHTML = (isAdmin() ? '<button class="ct-back" id="ct-back" aria-label="Back to clients">‹</button>' : "")
+    + `<div class="ct-av">${esc((big || "?").trim().charAt(0).toUpperCase())}</div><div class="ct-name"><b>${esc(big)}</b><small>${esc(small)}</small></div>`;
+  const back = $("#ct-back"); if (back) back.onclick = () => openTab(isAdmin() ? "overview" : "summary");
+  const th = $("#thread"); if (th) th.scrollTop = th.scrollHeight;
+}
+addEventListener("resize", () => syncChatMode());
+if (window.visualViewport) visualViewport.addEventListener("resize", () => {
+  const kb = innerHeight - visualViewport.height > 120;
+  document.body.classList.toggle("kb-open", kb);
+  document.documentElement.style.setProperty("--vvh", visualViewport.height + "px");
+  if (kb) { const th = $("#thread"); if (th) th.scrollTop = th.scrollHeight; }
+});
 function openTab(name){
   tab = name;
   $$(".nav").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
   ["summary","chat","notes","upload","invoices","project","archive"].forEach(n => $("#t-"+n).classList.toggle("hidden", n !== name));
+  syncChatMode();
   syncMain();
   if (name === "chat") { $("#thread").scrollTop = 1e9; seenClient(); $("#chat-dot").classList.add("hidden"); $("#tb-chat-dot").classList.add("hidden"); }
   if (name === "chats") { loadSiteChats(); if (scOpen) markRead(scOpen); }
@@ -1177,6 +1225,7 @@ async function loadMessages(){
     return `<div class="bubble ${mine?"mine":""}" data-mid="${esc(m.id)}">${rich(m.body)}<span class="meta">${mine?"You":(isAdmin()?esc(current.full_name||"Client"):"Kortz Made")} · ${when(m.created_at)}</span>${btn}</div>`;
   }).join("") : '<div class="empty">No messages yet. Say hello!</div>';
   chatMsgs = data || [];
+  syncChatMode();
   renderSeen(true);
   th.scrollTop = th.scrollHeight;
   $$("[data-tonote]").forEach(b => b.onclick = async () => {
