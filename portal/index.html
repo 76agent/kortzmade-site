@@ -280,6 +280,14 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .al-panel{display:flex;align-items:center;gap:12px;margin-top:16px}.al-panel .al-txt{flex:1;min-width:0}.al-panel b{display:block}.al-panel small{color:var(--muted);font-size:13px}.shell.is-admin .al-panel{display:none}
 .standalone .getapp-wrap{display:none!important}
 .shell.is-admin .side .brand .getapp-wrap{display:none}
+.site-pick-bg{padding:12px}
+.site-pick{width:min(1200px,100%);height:min(92vh,1000px);background:var(--card);border-radius:16px;display:flex;flex-direction:column;overflow:hidden}
+.site-pick-head{display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid rgba(0,0,0,.08)}
+.site-pick-head img{width:44px;height:44px;object-fit:cover;border-radius:8px;flex:none}
+.site-pick-head div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.site-pick-head b{font-size:16px}
+.site-msg{font-size:14px;color:#5c5246}
+.site-pick iframe{flex:1;width:100%;border:0;background:#fff}
+.btn.site-btn{background:#2f6b3f;border-color:#2f6b3f;color:#fff}
 .modal-bg{position:fixed;inset:0;background:rgba(40,30,20,.4);display:grid;place-items:center;padding:16px;z-index:20}
 .modal{width:100%;max-width:420px;background:var(--card);border-radius:16px;padding:24px}
 
@@ -647,8 +655,8 @@ body.on-dash #client-select{display:none}
         <div class="panel">
           <div class="drop" id="drop">
             <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
-            <strong>Drag files here, or click to choose</strong>
-            <span style="font-size:14px">You can also drop files anywhere on the page</span>
+            <strong>Drag files here, paste a photo, or click to choose</strong>
+            <span style="font-size:14px">You can also drop files anywhere, or paste a copied photo with ⌘V / Ctrl+V</span>
           </div>
           <input type="file" id="file-input" multiple class="hidden">
           <div class="progress" id="up-progress"></div>
@@ -1745,10 +1753,12 @@ const FIC = {
   ren:'<path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>',
   del:'<path d="M3 6h18"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>',
   live:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
-  on:'<path d="M20 6L9 17l-5-5"/>'
+  on:'<path d="M20 6L9 17l-5-5"/>',
+  site:'<rect x="2" y="3" width="20" height="18" rx="2"/><path d="M2 8h20"/><circle cx="8.5" cy="13.5" r="1.5"/><path d="M21 19l-5-5-6 6"/>'
 };
 const fib = (k, label, short) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${FIC[k]}</svg><span class="ic-l">${short ? `<span class="l-lg">${label}</span><span class="l-sh">${short}</span>` : label}</span>`;
 async function loadFiles(){
+  const si = await loadSite();
   const { data: all } = await sb.from("files").select("*").eq("client_id", current.id).order("created_at",{ascending:false});
   const files = (all || []).filter(f => !f.archived_at);
   const list = $("#file-list");
@@ -1781,6 +1791,7 @@ async function loadFiles(){
     return `<div class="item ${f.live_at ? "is-live" : ""}"><div class="ico">${thumbs[f.path] ? `<button class="thumb-btn" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}" title="View larger"><img src="${esc(thumbs[f.path])}" alt=""></button>` : pdfUrl[f.path] ? `<button class="thumb-btn pdf-ico" data-openpdf="${esc(pdfUrl[f.path])}" title="Open PDF">${esc(ext)}</button>` : esc(ext)}</div>
       <div class="info"><b>${esc(f.name)}${live}</b><small>${from}${size(f.size||0)} · ${when(f.created_at)}${f.live_at ? " · live since " + day(f.live_at) : ""}</small></div>
       <div class="acts f-acts">${isAdmin() ? `<button class="btn small ic-btn ${f.live_at ? "live-on" : "ghost"}" aria-label="${f.live_at ? "On live site" : "Mark live"}" data-live="${esc(f.id)}" data-on="${f.live_at ? 1 : 0}" title="${f.live_at ? "Tap if it's no longer on the site" : "Tap when this is used on their website"}">${f.live_at ? fib("on", "Live") : fib("live", "Mark live", "Mark")}</button>` : ""}
+      ${isAdmin() && si.site && thumbs[f.path] ? `<button class="btn small ic-btn site-btn" aria-label="Put on website" data-onsite="${esc(f.id)}" data-thumb="${esc(thumbs[f.path])}" title="Put this photo on the live website">${fib("site", "Put on website", "Website")}</button>` : ""}
       ${thumbs[f.path] ? `<button class="btn ghost small ic-btn" aria-label="View" data-view="${esc(thumbs[f.path])}" data-name="${esc(f.name)}">${fib("view", "View")}</button>` : ""}
       ${!thumbs[f.path] && pdfUrl[f.path] ? `<button class="btn ghost small ic-btn" aria-label="View" data-openpdf="${esc(pdfUrl[f.path])}">${fib("view", "View")}</button>` : ""}
       ${isAdmin() && thumbs[f.path] ? `<button class="btn ghost small ic-btn" aria-label="Copy image" data-copyimg="${esc(thumbs[f.path])}" title="Copy the picture so you can paste it into Claude or anywhere else">${fib("copy", "Copy")}</button>` : ""}
@@ -1792,6 +1803,7 @@ async function loadFiles(){
   $$("[data-copyimg]").forEach(b => b.onclick = () => copyImage(b));
   $$(".f-acts").forEach(a => a.classList.toggle("crowd", a.children.length > 5));
   $$("#file-list [data-view]").forEach(b => b.onclick = () => openViewer(b.dataset.view, b.dataset.name));
+  $$("#file-list [data-onsite]").forEach(b => b.onclick = () => putOnSite(files.find(f => f.id === b.dataset.onsite), b.dataset.thumb));
   $$("#file-list [data-openpdf]").forEach(b => b.onclick = () => window.open(b.dataset.openpdf, "_blank", "noopener"));
   $$("#file-list .pdf-ico").forEach(b => pdfThumb(b.dataset.openpdf, b));
   $$("[data-live]").forEach(b => b.onclick = async () => {
@@ -2008,6 +2020,111 @@ window.addEventListener("drop", e => {
   openTab("upload"); upload([...e.dataTransfer.files]);
 });
 window.addEventListener("blur", hideOverlay);
+/* paste a copied photo (or file) anywhere in the portal to add it to Files */
+window.addEventListener("paste", e => {
+  if (!canDrop()) return;
+  const items = [...(e.clipboardData?.items || [])].filter(i => i.kind === "file");
+  if (!items.length) return;
+  e.preventDefault();
+  const stamp = new Date().toLocaleDateString("en-US", { month: "short", day: "numeric" });
+  const files = items.map((it, i) => {
+    const f = it.getAsFile(); if (!f) return null;
+    if (f.name && !/^image\.(png|jpe?g|gif|webp|heic)$/i.test(f.name)) return f;
+    const ext = ((f.type || "image/png").split("/")[1] || "png").replace("jpeg", "jpg");
+    return new File([f], `Pasted photo ${stamp}${items.length > 1 ? " " + (i + 1) : ""}.${ext}`, { type: f.type || "image/png" });
+  }).filter(Boolean);
+  if (!files.length) return;
+  openTab("upload"); upload(files);
+});
+
+/* website photo spots: put a photo from Files on the client's live website (no deploy needed) */
+const SITE_BUCKET = "site-photos";
+let siteInfo = { for: null, site: null, slots: [] };
+async function loadSite(){
+  if (!current || !isAdmin()) return { site: null, slots: [] };
+  if (siteInfo.for === current.id) return siteInfo;
+  const { data: acc } = await sb.from("site_access").select("site").eq("user_id", current.id).limit(1);
+  const site = acc?.[0]?.site || null;
+  let slots = [], url = null;
+  if (site) {
+    const [{ data: sl }, { data: st }] = await Promise.all([sb.from("site_slots").select("*").eq("site", site).order("sort"), sb.from("sites").select("url").eq("site", site).limit(1)]);
+    slots = sl || []; url = st?.[0]?.url || null;
+  }
+  siteInfo = { for: current.id, site, slots, url };
+  return siteInfo;
+}
+async function sitePhotoMap(site){
+  const { data } = await sb.from("site_photos").select("*").eq("site", site);
+  const m = {}; (data || []).forEach(p => m[p.slot] = p); return m;
+}
+/* web-sized copy: phone photos can be several MB, the site only needs ~1600px */
+async function webCopy(blob, mime){
+  try {
+    if (/gif|svg/.test(mime)) return { blob, mime, ext: mime.includes("gif") ? "gif" : "svg" };
+    const bmp = await createImageBitmap(blob);
+    const k = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement("canvas"); c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(bmp, 0, 0, c.width, c.height);
+    const out = await new Promise(r => c.toBlob(r, "image/jpeg", 0.86));
+    if (out) return { blob: out, mime: "image/jpeg", ext: "jpg" };
+  } catch (_) {}
+  return { blob, mime, ext: (mime.split("/")[1] || "jpg").replace("jpeg", "jpg") };
+}
+async function putOnSite(f, thumb){
+  if (!f) return;
+  const si = await loadSite(); if (!si.site || !si.url) return;
+  let photos = await sitePhotoMap(si.site);
+  const siteOrigin = new URL(si.url).origin;
+  const bg = document.createElement("div"); bg.className = "modal-bg site-pick-bg"; bg.style.zIndex = 1100;
+  bg.innerHTML = `<div class="site-pick" role="dialog" aria-label="Put on website">
+    <div class="site-pick-head"><img src="${esc(thumb)}" alt=""><div><b>Put on website</b><span class="site-msg" aria-live="polite">Loading the website…</span></div><button type="button" class="btn ghost small" data-x>Done</button></div>
+    <iframe title="Website" src="${esc(si.url)}?pick=1"></iframe></div>`;
+  document.body.appendChild(bg);
+  const frame = bg.querySelector("iframe"), msg = bg.querySelector(".site-msg");
+  const say = t => msg.textContent = t;
+  const post = m => frame.contentWindow && frame.contentWindow.postMessage(m, siteOrigin);
+  let ready = false;
+  const hello = setInterval(() => { if (ready) return clearInterval(hello); post({ type: "hwc-hello" }); }, 400);
+  const late = setTimeout(() => { if (!ready) say("The website isn't ready for this yet. It needs its next update (deploy) first."); }, 9000);
+  const close = () => { clearInterval(hello); clearTimeout(late); window.removeEventListener("message", onMsg); bg.remove(); loadFiles(); };
+  bg.querySelector("[data-x]").onclick = close;
+  let busy = false;
+  async function onMsg(e){
+    if (e.origin !== siteOrigin || e.source !== frame.contentWindow || !e.data || typeof e.data !== "object") return;
+    if (e.data.type === "hwc-ready") { ready = true; say(`Tap a highlighted spot to put “${f.name}” there.`); return; }
+    if (e.data.type !== "hwc-pick" && e.data.type !== "hwc-unpick") return;
+    const slot = String(e.data.slot || ""), s = si.slots.find(x => x.slot === slot);
+    if (!s) { say("That spot isn't set up yet. Ask Claude to add it."); post({ type: "hwc-failed" }); return; }
+    if (busy) return; busy = true;
+    const old = photos[slot];
+    try {
+      if (e.data.type === "hwc-pick") {
+        say(`Putting it on “${s.label}”…`);
+        const { data: blob, error: e1 } = await sb.storage.from(BUCKET).download(f.path); if (e1) throw e1;
+        const w = await webCopy(blob, f.mime || blob.type || "image/jpeg");
+        const path = `${si.site}/${slot}-${crypto.randomUUID().slice(0, 8)}.${w.ext}`;
+        const { error: e2 } = await sb.storage.from(SITE_BUCKET).upload(path, w.blob, { contentType: w.mime }); if (e2) throw e2;
+        const url = sb.storage.from(SITE_BUCKET).getPublicUrl(path).data.publicUrl;
+        const { error: e3 } = await sb.from("site_photos").upsert({ site: si.site, slot, label: s.label, path, url, file_id: f.id, updated_at: new Date().toISOString(), updated_by: me.id }, { onConflict: "site,slot" }); if (e3) throw e3;
+        if (old) await sb.storage.from(SITE_BUCKET).remove([old.path]);
+        await sb.rpc("mark_file_live", { fid: f.id, on_site: true });
+        post({ type: "hwc-show", slot, url });
+        say(`Done. “${s.label}” now shows this photo on the live website.`);
+      } else {
+        if (!old) { post({ type: "hwc-show", slot, url: null }); busy = false; return; }
+        say(`Taking the photo off “${s.label}”…`);
+        const { error } = await sb.from("site_photos").delete().eq("site", si.site).eq("slot", slot); if (error) throw error;
+        await sb.storage.from(SITE_BUCKET).remove([old.path]);
+        if (old.file_id) { const { data: still } = await sb.from("site_photos").select("slot").eq("file_id", old.file_id).limit(1); if (!still?.length) await sb.rpc("mark_file_live", { fid: old.file_id, on_site: false }); }
+        post({ type: "hwc-show", slot, url: null });
+        say(`Removed. “${s.label}” is back to how it was.`);
+      }
+      photos = await sitePhotoMap(si.site);
+    } catch (err) { post({ type: "hwc-failed" }); say("That didn't work: " + (err.message || err) + ". Try again in a moment."); }
+    busy = false;
+  }
+  window.addEventListener("message", onMsg);
+}
 
 /* invoices & links */
 async function loadLinks(){
