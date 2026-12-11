@@ -1,7 +1,7 @@
 /* Kortz Made Portal app. Always loads the newest portal when online; shows the last copy when offline.
    Never caches Supabase or other sites, so your data is always live. */
-const CACHE = "km-portal-v5";
-const SHELL = ["/portal/", "/portal/manifest.webmanifest", "/portal/icon-192.png?v=5", "/portal/icon-512.png?v=5", "/portal/apple-touch-icon.png?v=5"];
+const CACHE = "km-portal-v6";
+const SHELL = ["/portal/", "/portal/manifest.webmanifest", "/portal/icon-192.png?v=6", "/portal/icon-512.png?v=6", "/portal/apple-touch-icon.png?v=6"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {
   e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim()));
