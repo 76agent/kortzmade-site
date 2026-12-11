@@ -305,7 +305,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .al-card .btn{flex:none}.al-card .al-x{flex:none;color:var(--muted);font-size:16px;padding:4px 6px}
 @media (max-width:560px){.al-card{display:grid;grid-template-columns:40px minmax(0,1fr) auto;align-items:start}.al-card .btn{grid-column:1/-1;grid-row:2}.al-card .al-x{grid-column:3;grid-row:1}}
 .al-big{width:56px;height:56px;border-radius:14px;background:var(--leaf);display:grid;place-items:center;margin-bottom:12px}.al-big svg{stroke:#fff}
-[data-alerts].al-on svg{fill:currentColor}.nav[data-alerts].al-on svg{fill:none}
+[data-alerts].al-on,[data-alerts].al-on .al-label{color:#d9443b!important}[data-alerts].al-on svg{stroke:#d9443b!important;fill:none}.btn[data-alerts].al-on{border-color:#efc9c4!important;background:#fff!important}[data-alerts].al-on:hover{background:#fdecea!important}
 .al-panel{display:flex;align-items:center;gap:12px;margin-top:16px}.al-panel .al-txt{flex:1;min-width:0}.al-panel b{display:block}.al-panel small{color:var(--muted);font-size:13px}.shell.is-admin .al-panel{display:none}
 .standalone .getapp-wrap{display:none!important}
 .shell.is-admin .side .brand .getapp-wrap{display:none}
@@ -1640,8 +1640,8 @@ async function syncAlerts(){
   try { sub = await pushSub(); } catch {}
   pushOn = !!sub && (window.PUSH_DEMO || Notification.permission === "granted");
   if (pushOn && !window.PUSH_DEMO && me) saveSub(sub).then(() => {}); // keeps this device linked to whoever is signed in
-  $$("[data-alerts] .al-label").forEach(l => l.textContent = pushOn ? "Alerts on" : "Turn on alerts");
-  $$("[data-alerts]").forEach(b => { b.classList.toggle("al-on", pushOn); b.title = pushOn ? "Alerts are on for this " + devWord() : "Get a notification when " + alertWho(); });
+  $$("[data-alerts] .al-label").forEach(l => l.textContent = pushOn ? "Turn off alerts" : "Turn on alerts");
+  $$("[data-alerts]").forEach(b => { b.classList.toggle("al-on", pushOn); b.title = pushOn ? "Alerts are on for this " + devWord() + ". Tap to turn them off." : "Get a notification when " + alertWho(); });
   $("#al-card").classList.toggle("hidden", pushOn || !me || isAdmin() || localStorage.getItem("km-al-x") === "1");
 }
 function openAlerts(){
@@ -1704,7 +1704,13 @@ async function alertsForget(){
     await sub.unsubscribe();
   } catch {}
 }
-$$("[data-alerts]").forEach(b => b.onclick = openAlerts);
+$$("[data-alerts]").forEach(b => b.onclick = () => pushOn ? alertsOffNow(b) : openAlerts());
+/* red "Turn off alerts": one tap removes this device from the alert list and unsubscribes it */
+async function alertsOffNow(b){
+  $("#more-sheet").classList.add("hidden");
+  const l = b.querySelector(".al-label") || b; b.disabled = true; l.textContent = "Turning off…";
+  await alertsForget(); await syncAlerts(); b.disabled = false;
+}
 $("#al-close").onclick = () => $("#alerts-modal").classList.add("hidden");
 $("#alerts-modal").onclick = e => { if (e.target.id === "alerts-modal") $("#alerts-modal").classList.add("hidden"); };
 $("#al-x").onclick = () => { localStorage.setItem("km-al-x", "1"); $("#al-card").classList.add("hidden"); };
