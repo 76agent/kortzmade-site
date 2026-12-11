@@ -72,7 +72,7 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .bp-item:hover{background:var(--bg)}.bp-item .ic{font-size:18px;line-height:1.2}.bp-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.bp-item.new{background:#fff6f4}
 @media (max-width:760px){.bell{top:12px;right:12px}.bell-panel{top:62px;right:12px}.shell:not(.is-admin) main{padding-top:64px}}
 .shell:not(.is-admin) main{position:relative}
-.inv-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.inv-row{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}#b-invite{white-space:nowrap}
 #b-link{display:inline-flex;align-items:center;gap:6px;color:#c4580b;font-weight:600;font-size:13px;line-height:1;background:#fdebdc;border:1px solid #f6cfae;border-radius:999px;padding:6px 12px 6px 10px;text-decoration:none!important;transition:background .15s}#b-link:hover{background:#fbdcc2}#b-link:disabled{opacity:.7}
 #b-link::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E") center/contain no-repeat}
 .sl-copy{display:flex;gap:8px}.sl-copy input{font-size:14px;color:var(--soil);background:var(--bg)}
@@ -443,6 +443,8 @@ button,input,select,textarea{font-family:inherit}
 /* Dashboard page: light green background */
 body.on-dash{background:#e8f3e4}
 body.on-dash .ov-stat,body.on-dash .panel{box-shadow:0 1px 3px rgba(31,90,50,.06)}
+/* Every other page: light orange background */
+body.on-page{background:#fdf0e3}
 </style>
 </head>
 <body>
@@ -544,7 +546,7 @@ body.on-dash .ov-stat,body.on-dash .panel{box-shadow:0 1px 3px rgba(31,90,50,.06
     <div class="picker hidden" id="picker">
       <select id="client-select" aria-label="Client"></select>
       <div class="pick-unread hidden" id="pick-unread"></div>
-      <div class="inv-row"><button class="linkbtn" id="b-invite">+ Invite a client</button><button class="linkbtn" id="b-link" title="Make a one-time sign-up link" aria-label="Make a sign-up link">Link</button></div>
+      <div class="inv-row"><button class="linkbtn" id="b-invite" title="Add a specific client by email">+ Add by email</button><button class="linkbtn" id="b-link" title="Make a one-time sign-up link" aria-label="Make a sign-up link">Invite</button></div>
       <div class="sl-msg hidden" id="sl-msg"></div>
     </div>
     <nav id="nav">
@@ -568,7 +570,7 @@ body.on-dash .ov-stat,body.on-dash .panel{box-shadow:0 1px 3px rgba(31,90,50,.06
     <button class="nav sc-nav hidden" id="nav-chats" data-tab="chats"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="sc-btn-txt"><small>Potential clients</small>Website chats</span><span class="count hidden" id="chats-count"></span></button>
     <button class="bell hidden" id="bell" aria-label="Notifications" title="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bcount hidden" id="bell-count"></span></button>
     <div class="bell-panel hidden" id="bell-panel"><h4>What's new</h4><div id="bell-list"></div></div>
-    <div id="no-client" class="hidden"><div class="head"><h1>No clients yet</h1><p>Use “+ Invite a client” in the sidebar. They'll get an email to set their password.</p></div></div>
+    <div id="no-client" class="hidden"><div class="head"><h1>No clients yet</h1><p>Use “+ Add by email” in the sidebar. They'll get an email to set their password.</p></div></div>
 
     <section id="t-overview" class="hidden">
       <div class="head"><h1>Dashboard</h1><p id="ov-sub">Everything across your clients and website chats.</p></div>
@@ -751,7 +753,7 @@ body.on-dash .ov-stat,body.on-dash .panel{box-shadow:0 1px 3px rgba(31,90,50,.06
 
 <div class="modal-bg hidden" id="invite-modal">
   <form class="modal" id="f-invite">
-    <h2>Invite a client</h2>
+    <h2>Add a client by email</h2>
     <p style="color:var(--muted);margin:6px 0 0">They'll get an email with a link to set their password.</p>
     <label>Client name</label><input id="iv-name" required>
     <label>Business name</label><input id="iv-biz">
@@ -1191,6 +1193,7 @@ if (window.visualViewport) visualViewport.addEventListener("resize", () => {
 function openTab(name){
   tab = name;
   document.body.classList.toggle("on-dash", name === "overview");
+  document.body.classList.toggle("on-page", name !== "overview");
   $$(".nav").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
   ["summary","chat","notes","upload","invoices","project","archive"].forEach(n => $("#t-"+n).classList.toggle("hidden", n !== name));
   syncChatMode();
@@ -1306,7 +1309,7 @@ async function loadOverview(){
       <td><span class="stagepill">${STAGES[p.c.stage || 0]}</span></td>
       <td class="hide-sm">${p.last ? `${p.last.sender_id === me.id ? "You" : "Client"} · ${ago2(p.last.created_at)}` : "None yet"}</td>
       <td>${p.todo || "—"}</td><td class="hide-sm">${p.dueN ? money(p.dueAmt) : "—"}</td></tr>`).join("")}</tbody></table>`
-    : '<div class="empty">No clients yet. Use “+ Invite a client” in the sidebar.</div>';
+    : '<div class="empty">No clients yet. Use “+ Add by email” in the sidebar.</div>';
   $$("[data-ovc]").forEach(r => r.onclick = () => { selectClient(r.dataset.ovc); openTab(r.dataset.tab2 || "chat"); });
   $$("[data-ovsc]").forEach(r => r.onclick = () => { openTab("chats"); openSc(r.dataset.ovsc); });
   $$("[data-ov]").forEach(b => b.onclick = () => {
@@ -2038,14 +2041,14 @@ $("#b-link").onclick = async () => {
   btn.disabled = true; btn.textContent = "…";
   const { data: token, error } = await sb.rpc("create_invite_link", { p_label: null });
   btn.disabled = false;
-  if (error || !token) { btn.textContent = "Link"; return alert(error ? error.message : "Couldn't make a link. Try again."); }
+  if (error || !token) { btn.textContent = "Invite"; return alert(error ? error.message : "Couldn't make a link. Try again."); }
   const url = HOME + "?invite=" + token, copied = await copyText(url);
-  btn.textContent = copied ? "✓ Copied" : "Link";
+  btn.textContent = copied ? "✓ Copied" : "Invite";
   box.innerHTML = copied ? "Link copied. Paste it in a text or email. It works once and expires in 7 days."
     : `Copy this link (works once, expires in 7 days):<input readonly value="${esc(url)}" onclick="this.select()">`;
   box.classList.remove("hidden");
   clearTimeout(slTimer);
-  slTimer = setTimeout(() => { btn.textContent = "Link"; if (copied) box.classList.add("hidden"); }, copied ? 6000 : 60000);
+  slTimer = setTimeout(() => { btn.textContent = "Invite"; if (copied) box.classList.add("hidden"); }, copied ? 6000 : 60000);
 };
 
 /* invite */
