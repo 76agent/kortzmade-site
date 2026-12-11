@@ -420,6 +420,10 @@ button,input,select,textarea{font-family:inherit}
 .who-banner span{color:rgba(255,255,255,.9)}
 @media (min-width:761px){.who-banner{margin-right:24px}}
 @media (max-width:760px){.who-banner{margin:-2px 0 18px;padding:14px 16px 16px;border-radius:16px}}
+
+/* admin bell sits top-right; the Website chats pill moves left of it */
+.shell.is-admin .nav.sc-nav{right:80px}
+@media (max-width:760px){.shell.is-admin .nav.sc-nav{right:64px!important}.shell.is-admin .sc-btn-txt{display:none}}
 </style>
 </head>
 <body>
@@ -989,6 +993,7 @@ $("#bell").onclick = e => {
   const p = $("#bell-panel"), opening = p.classList.contains("hidden");
   p.classList.toggle("hidden");
   if (!opening) return;
+  if (isAdmin()) return renderAdminBell(p);
   $("#bell-list").innerHTML = bellItems.length ? bellItems.map((x, i) => `<button class="bp-item ${x.isNew ? "new" : ""}" data-bp="${i}"><span class="ic">${x.ic}</span><span>${x.isNew ? '<span class="udot"></span>' : ""}<b>${esc(x.t)}</b><small>${esc(x.s)} · ${when(x.at)}</small></span></button>`).join("") : '<div class="empty">Nothing new yet. We\'ll let you know here.</div>';
   $$("[data-bp]").forEach(b => b.onclick = () => { openTab(bellItems[+b.dataset.bp].go); p.classList.add("hidden"); });
   me.client_seen_at = new Date().toISOString();
@@ -1238,8 +1243,8 @@ function markClients(){
   // red dot on Chat when ANY client has unread messages (not just the one being viewed)
   const cu = [...newFrom].some(id => !(tab === "chat" && current && id === current.id));
   $("#tb-chat-dot").classList.toggle("hidden", !cu); $("#chat-dot").classList.toggle("hidden", !cu);
-  $("#pick-unread").textContent = un.length ? `🔴 ${un.length} unread: ${un.map(nameOf).join(", ")}` : "";
-  $("#pick-unread").classList.toggle("hidden", !un.length);
+  $("#pick-unread").classList.add("hidden"); // replaced by the bell (Noah, 2026-12-11)
+  syncAdminBell();
   const n = newFrom.size + scChats.filter(unreadChat).length;
   document.title = (n ? `(${n}) ` : "") + document.title.replace(/^\(\d+\) /, "");
 }
@@ -1282,6 +1287,28 @@ async function markRead(id){
   if (!c || !unreadChat(c)) return;
   await sb.from("site_chats").update({ admin_read_at: new Date().toISOString() }).eq("id", id);
   loadSiteChats();
+}
+/* admin bell: count of clients with unread chat + unread website chats */
+function adminBellItems(){
+  return clients.filter(c => newFrom.has(c.id)).map(c => ({ ic: "💬", t: "New message from " + nameOf(c), s: c.full_name && c.full_name !== nameOf(c) ? c.full_name : "Client chat", client: c.id }))
+    .concat(scChats.filter(unreadChat).map(c => ({ ic: "🌐", t: "Website chat from " + (c.name || "a visitor"), s: c.contact || "Website chat", sc: c.id, at: c.last_message_at })));
+}
+function syncAdminBell(){
+  if (!me || !isAdmin()) return;
+  const n = adminBellItems().length, b = $("#bell"), c = $("#bell-count");
+  b.classList.remove("hidden");
+  const was = +(c.dataset.n || 0); c.dataset.n = n;
+  c.textContent = n > 9 ? "9+" : n; c.classList.toggle("hidden", !n);
+  if (n > was) { b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); }
+  if (!n) b.classList.remove("ring");
+}
+function renderAdminBell(p){
+  const items = adminBellItems();
+  $("#bell-list").innerHTML = items.length ? items.map((x, i) => `<button class="bp-item new" data-abp="${i}"><span class="ic">${x.ic}</span><span><span class="udot"></span><b>${esc(x.t)}</b><small>${esc(x.s)}${x.at ? " · " + when(x.at) : ""}</small></span></button>`).join("") : '<div class="empty">You\'re all caught up.</div>';
+  $$("[data-abp]").forEach(b => b.onclick = () => {
+    const x = items[+b.dataset.abp]; p.classList.add("hidden");
+    if (x.client) { selectClient(x.client); openTab("chat"); } else { openTab("chats"); openSc(x.sc); }
+  });
 }
 function openSc(id){
   scOpen = id;
