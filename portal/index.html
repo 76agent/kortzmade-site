@@ -250,8 +250,10 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .fact small{color:var(--muted);font-size:13px;display:block}.fact b{font-weight:600;overflow-wrap:anywhere}
 .admin-box{border-top:1px solid var(--line);margin-top:20px;padding-top:6px}
 .inline{display:grid;grid-template-columns:160px minmax(0,1fr) auto;gap:8px;align-items:end}
-.inv-form{display:grid;grid-template-columns:120px minmax(0,1.5fr) minmax(0,1fr) 100px 200px auto;gap:8px;align-items:end;margin-bottom:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.inv-form{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;margin-bottom:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
 .inv-form label,.inline label{margin-top:0}
+.inv-form>div{flex:1 1 120px;min-width:0}.inv-form>div.wide{flex:2 1 200px}.inv-form>.btn{flex:0 0 auto}.inv-form .inv-hint{flex:1 1 100%}
+#plans-box{margin:0;padding:0;border:0}.plans-sum{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.plans-sum:empty{display:none}
 .inv-hint{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted)}
 .btn.pay{background:#635bff;border-color:#635bff;color:#fff}.btn.pay:hover{filter:brightness(1.08)}.btn.pay:disabled{opacity:.6}
 .plans-box{margin-bottom:18px;padding-bottom:16px;border-bottom:1px solid var(--line)}
@@ -313,7 +315,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
   main{padding:18px 14px}
   .thread{height:58vh}
   .bubble{max-width:88%}
-  .inline,.inv-form{grid-template-columns:1fr}
+  .inline{grid-template-columns:1fr}.inv-form>div,.inv-form>div.wide{flex:1 1 100%}
   .item{flex-wrap:wrap}.acts{width:100%}
   .step span{font-size:11px}
 }
@@ -682,28 +684,19 @@ body.on-dash #client-select{display:none}
       <section id="t-invoices" class="hidden">
         <div class="head"><h1>Invoices</h1><p>Payments and links for your project.</p></div>
         <div class="panel">
-          <div class="plans-box" id="plans-box">
-            <div class="sub-h"><h3>Recurring plans</h3><small id="plans-sum"></small></div>
-            <form class="plan-form hidden" id="f-plan">
-              <div><label for="pl-title">Plan</label><input id="pl-title" required maxlength="120" placeholder="Monthly care plan"></div>
-              <div><label for="pl-amount">Amount ($)</label><input id="pl-amount" type="number" step="0.01" min="0.5" required></div>
-              <div><label for="pl-every">Every</label><select id="pl-every"><option value="month">Month</option><option value="year">Year</option></select></div>
-              <button class="btn">Add plan</button>
-              <p class="inv-hint">The client gets a <b>Set up payment</b> button. After that, Stripe charges their card on schedule, and you get an alert if a payment fails or a card stops working.</p>
-            </form>
-            <div class="list" id="plan-list"></div>
-          </div>
-          <div class="sub-h"><h3>Invoices and links</h3></div>
           <form class="inv-form hidden" id="f-link">
-            <div><label>Type</label><select id="lk-kind"><option value="invoice">Invoice</option><option value="preview">Site preview</option><option value="link">Link</option></select></div>
-            <div><label>Title</label><input id="lk-title" required placeholder="Deposit – 50%"></div>
-            <div><label id="lk-url-l">Link (optional)</label><input id="lk-url" type="url" placeholder="https://…"></div>
-            <div><label>Amount ($)</label><input id="lk-amount" type="number" step="0.01" min="0"></div>
-            <div id="lk-split-w"><label>Payments</label><select id="lk-split"><option value="0">One payment</option><option value="50">50% deposit + 50% final</option><option value="30">30% deposit + 70% final</option></select></div>
-            <button class="btn">Add</button>
-            <p class="inv-hint" id="lk-hint">Invoices get a <b>Pay now</b> button (card, Apple Pay, Google Pay) and mark themselves paid when the client pays.</p>
+            <div><label for="lk-kind">Type</label><select id="lk-kind"><option value="invoice">Invoice</option><option value="preview">Site preview</option><option value="link">Link</option></select></div>
+            <div id="lk-bill-w"><label for="lk-bill">Billing</label><select id="lk-bill"><option value="once">One time</option><option value="recurring">Recurring</option></select></div>
+            <div id="lk-every-w" class="hidden"><label for="lk-every">How often</label><select id="lk-every"><option value="month">Every month</option><option value="year">Every year</option></select></div>
+            <div class="wide"><label for="lk-title">Title</label><input id="lk-title" required maxlength="120" placeholder="Deposit – 50%"></div>
+            <div id="lk-url-w"><label id="lk-url-l" for="lk-url">Link (optional)</label><input id="lk-url" type="url" placeholder="https://…"></div>
+            <div><label for="lk-amount">Amount ($)</label><input id="lk-amount" type="number" step="0.01" min="0"></div>
+            <div id="lk-split-w"><label for="lk-split">Payments</label><select id="lk-split"><option value="0">One payment</option><option value="50">50% deposit + 50% final</option><option value="30">30% deposit + 70% final</option></select></div>
+            <button class="btn" id="lk-add">Add</button>
+            <p class="inv-hint" id="lk-hint"></p>
           </form>
           <div class="pay-note hidden" id="pay-note"></div>
+          <div id="plans-box"><small class="plans-sum" id="plans-sum"></small><div class="list" id="plan-list"></div></div>
           <div class="list" id="link-list"></div>
           <div class="plans-box remind-box hidden" id="remind-box">
             <div class="sub-h"><h3>Reminders</h3><small>Only you see these. Your phone gets an alert ahead of each date.</small></div>
@@ -2226,10 +2219,10 @@ async function loadPlans(){
   const list = $("#plan-list"), box = $("#plans-box");
   const shown = (plans || []).filter(p => isAdmin() || p.status !== "canceled");
   box.classList.toggle("hidden", !isAdmin() && !shown.length);
-  $("#f-plan").classList.toggle("hidden", !isAdmin());
   const monthly = (plans || []).filter(p => p.status === "active" && !p.ends_at).reduce((t, p) => t + (p.every === "year" ? Number(p.amount) / 12 : Number(p.amount)), 0);
-  $("#plans-sum").textContent = isAdmin() && monthly ? `About ${money(monthly)} a month` : "";
-  if (!shown.length) { list.innerHTML = isAdmin() ? '<div class="empty">No plans yet. Add one above, like a monthly care plan or a yearly domain charge.</div>' : ""; return; }
+  $("#plans-sum").textContent = isAdmin() && monthly ? `Recurring: about ${money(monthly)} a month` : "";
+  box.classList.toggle("hidden", !shown.length);
+  if (!shown.length) { list.innerHTML = ""; return; }
   list.innerHTML = shown.map(p => {
     const [cls, label] = PLAN_PILL[p.status] || ["due", p.status];
     const ps = (pays || []).filter(x => x.plan_id === p.id);
@@ -2265,12 +2258,6 @@ async function planAct(b){
   if (data?.ok) return loadPlans();
   alert(msg || "Couldn't reach the payment system. Please try again.");
 }
-$("#f-plan").onsubmit = async e => {
-  e.preventDefault();
-  const { error } = await sb.from("plans").insert({ client_id: current.id, title: $("#pl-title").value.trim(), amount: +$("#pl-amount").value, every: $("#pl-every").value });
-  if (error) return alert(error.message);
-  e.target.reset(); loadPlans();
-};
 async function planReturn(){
   openTab("invoices");
   const n = $("#pay-note"); n.className = "pay-note";
@@ -2319,14 +2306,25 @@ async function payNow(b){
   alert(msg || "Couldn't open the payment page. Please try again.");
 }
 function linkForm(){
-  const inv = $("#lk-kind").value === "invoice";
-  $("#lk-split-w").classList.toggle("hidden", !inv); $("#lk-hint").classList.toggle("hidden", !inv);
+  const inv = $("#lk-kind").value === "invoice", rec = inv && $("#lk-bill").value === "recurring";
+  $("#lk-bill-w").classList.toggle("hidden", !inv); $("#lk-every-w").classList.toggle("hidden", !rec);
+  $("#lk-split-w").classList.toggle("hidden", !inv || rec); $("#lk-url-w").classList.toggle("hidden", rec);
+  $("#lk-hint").classList.toggle("hidden", !inv);
   $("#lk-url").required = !inv; $("#lk-url-l").textContent = inv ? "Link (optional)" : "URL";
-  $("#lk-title").placeholder = inv ? "Website build" : $("#lk-kind").value === "preview" ? "Homepage preview" : "Google Drive folder";
+  $("#lk-amount").required = rec; $("#lk-amount").min = rec ? "0.5" : "0";
+  $("#lk-title").placeholder = rec ? ($("#lk-every").value === "year" ? "Domain and hosting" : "Monthly care plan") : inv ? "Website build" : $("#lk-kind").value === "preview" ? "Homepage preview" : "Google Drive folder";
+  $("#lk-hint").innerHTML = rec
+    ? "The client gets a <b>Set up payment</b> button. After that, their card is charged automatically every " + $("#lk-every").value + ", with a receipt each time, and you get an alert if a payment fails."
+    : "Invoices get a <b>Pay now</b> button (card, Apple Pay, Google Pay) and mark themselves paid when the client pays.";
 }
-$("#lk-kind").onchange = linkForm; linkForm();
+["#lk-kind", "#lk-bill", "#lk-every"].forEach(id => $(id).onchange = linkForm); linkForm();
 $("#f-link").onsubmit = async e => {
   e.preventDefault();
+  if ($("#lk-kind").value === "invoice" && $("#lk-bill").value === "recurring") {
+    const { error } = await sb.from("plans").insert({ client_id: current.id, title: $("#lk-title").value.trim(), amount: +$("#lk-amount").value, every: $("#lk-every").value });
+    if (error) return alert(error.message);
+    e.target.reset(); linkForm(); return loadPlans();
+  }
   const kind = $("#lk-kind").value, title = $("#lk-title").value.trim(), url = $("#lk-url").value.trim() || null;
   const amt = $("#lk-amount").value === "" ? null : +$("#lk-amount").value, split = kind === "invoice" ? +$("#lk-split").value : 0;
   let rows = [{ client_id: current.id, kind, title, url, amount: amt }];
