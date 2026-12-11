@@ -421,9 +421,11 @@ button,input,select,textarea{font-family:inherit}
 @media (min-width:761px){.who-banner{margin-right:24px}}
 @media (max-width:760px){.who-banner{margin:-2px 0 18px;padding:14px 16px 16px;border-radius:16px}}
 
-/* admin bell sits top-right; the Website chats pill moves left of it */
-.shell.is-admin .nav.sc-nav{right:80px}
-@media (max-width:760px){.shell.is-admin .nav.sc-nav{right:64px!important}.shell.is-admin .sc-btn-txt{display:none}}
+/* admin bell lives in the left sidebar, next to the logo */
+.side .bell{position:relative!important;top:auto!important;right:auto!important;width:40px;height:40px;flex:none;z-index:1}
+.shell.is-admin .side .brand{justify-content:space-between}
+.side .bell-panel{position:fixed;top:70px;left:14px;right:auto;z-index:60;width:min(340px,calc(100vw - 28px))}
+@media (max-width:760px){.side .bell-panel{top:62px;left:8px;right:8px;width:auto}.shell.is-admin .side .brand{justify-content:flex-start;gap:12px}.shell.is-admin .sc-btn-txt{display:none}}
 </style>
 </head>
 <body>
@@ -1015,6 +1017,35 @@ async function loadClients(){
   $("#client-select").innerHTML = clients.map(c => `<option value="${esc(c.id)}"></option>`).join("");
   markClients();
   if (current) $("#client-select").value = current.id;
+  loadAdminNew();
+}
+/* admin bell: new files and notes from clients since Noah last opened that tab for that client (kept per device) */
+let adminNew = [];
+const aSeenKey = (cid, t) => "km-a-seen-" + cid + "-" + t;
+const aSeen = (cid, t) => +(localStorage.getItem(aSeenKey(cid, t)) || localStorage.getItem("km-a-base") || 0);
+async function loadAdminNew(){
+  if (!me || !isAdmin() || !clients.length) return;
+  if (!localStorage.getItem("km-a-base")) localStorage.setItem("km-a-base", Date.now());
+  const since = new Date(Math.min(...clients.flatMap(c => [aSeen(c.id, "upload"), aSeen(c.id, "notes")]))).toISOString();
+  const [f, n] = await Promise.all([
+    sb.from("files").select("client_id, uploaded_by, created_at, archived_at").neq("uploaded_by", me.id).gt("created_at", since),
+    sb.from("notes").select("client_id, author_id, created_at, from_message").neq("author_id", me.id).gt("created_at", since),
+  ]);
+  const out = [];
+  clients.forEach(c => {
+    const fs = (f.data || []).filter(x => x.client_id === c.id && !x.archived_at && new Date(x.created_at).getTime() > aSeen(c.id, "upload"));
+    const ns = (n.data || []).filter(x => x.client_id === c.id && !x.from_message && new Date(x.created_at).getTime() > aSeen(c.id, "notes"));
+    if (fs.length) out.push({ client: c.id, kind: "upload", n: fs.length, at: fs.map(x => x.created_at).sort().pop() });
+    if (ns.length) out.push({ client: c.id, kind: "notes", n: ns.length, at: ns.map(x => x.created_at).sort().pop() });
+  });
+  adminNew = out; syncAdminBell();
+}
+function markAdminSeen(){
+  if (!me || !isAdmin() || !current || !["upload", "notes"].includes(tab)) return;
+  localStorage.setItem(aSeenKey(current.id, tab), Date.now());
+  const before = adminNew.length;
+  adminNew = adminNew.filter(x => !(x.client === current.id && x.kind === tab));
+  if (adminNew.length !== before) syncAdminBell();
 }
 /* admin has read this client's chat */
 let booted = false;
@@ -1037,7 +1068,7 @@ function selectClient(id){
   current = isAdmin() ? clients.find(c => c.id === id) : me;
   if (!current) return;
   syncMain();
-  if (isAdmin()) { $("#client-select").value = id; seenClient(); markClients(); }
+  if (isAdmin()) { $("#client-select").value = id; seenClient(); markClients(); markAdminSeen(); }
   renderStatus();
   fFilter = "all";
   loadMessages(); loadNotes(); loadFiles(); loadLinks(); loadArchive();
@@ -1126,6 +1157,7 @@ function openTab(name){
   if (name === "chat" && isAdmin() && booted && newFrom.size && !(current && newFrom.has(current.id))) { const nx = clients.find(c => newFrom.has(c.id)); if (nx) selectClient(nx.id); }
   if (name === "chat") { $("#thread").scrollTop = 1e9; seenClient(); $("#chat-dot").classList.add("hidden"); $("#tb-chat-dot").classList.add("hidden"); }
   if (me && isAdmin() && clients.length) markClients();
+  markAdminSeen();
   if (me && !isAdmin() && DOT_TABS.includes(name)) { localStorage.setItem("km-seen-" + name, Date.now()); syncTabDots(); }
   if (name === "chats") { loadSiteChats(); if (scOpen) markRead(scOpen); }
   if (name === "overview") loadOverview();
@@ -1291,12 +1323,16 @@ async function markRead(id){
 /* admin bell: count of clients with unread chat + unread website chats */
 function adminBellItems(){
   return clients.filter(c => newFrom.has(c.id)).map(c => ({ ic: "💬", t: "New message from " + nameOf(c), s: c.full_name && c.full_name !== nameOf(c) ? c.full_name : "Client chat", client: c.id }))
-    .concat(scChats.filter(unreadChat).map(c => ({ ic: "🌐", t: "Website chat from " + (c.name || "a visitor"), s: c.contact || "Website chat", sc: c.id, at: c.last_message_at })));
+    .concat(scChats.filter(unreadChat).map(c => ({ ic: "🌐", t: "Website chat from " + (c.name || "a visitor"), s: c.contact || "Website chat", sc: c.id, at: c.last_message_at })))
+    .concat(adminNew.map(x => { const c = clients.find(k => k.id === x.client), one = x.n === 1;
+      return { ic: x.kind === "upload" ? "📎" : "📝", t: `${x.n} ${x.kind === "upload" ? (one ? "new file" : "new files") : (one ? "new note" : "new notes")} from ${c ? nameOf(c) : "a client"}`, s: x.kind === "upload" ? "Files" : "Notes", at: x.at, go: x.kind, client: x.client }; }));
 }
 function syncAdminBell(){
   if (!me || !isAdmin()) return;
   const n = adminBellItems().length, b = $("#bell"), c = $("#bell-count");
   b.classList.remove("hidden");
+  const sp = document.querySelector(".side .brand > span");
+  if (sp && b.parentElement !== sp) { sp.appendChild(b); document.querySelector(".side").appendChild($("#bell-panel")); }
   const was = +(c.dataset.n || 0); c.dataset.n = n;
   c.textContent = n > 9 ? "9+" : n; c.classList.toggle("hidden", !n);
   if (n > was) { b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); }
@@ -1307,7 +1343,7 @@ function renderAdminBell(p){
   $("#bell-list").innerHTML = items.length ? items.map((x, i) => `<button class="bp-item new" data-abp="${i}"><span class="ic">${x.ic}</span><span><span class="udot"></span><b>${esc(x.t)}</b><small>${esc(x.s)}${x.at ? " · " + when(x.at) : ""}</small></span></button>`).join("") : '<div class="empty">You\'re all caught up.</div>';
   $$("[data-abp]").forEach(b => b.onclick = () => {
     const x = items[+b.dataset.abp]; p.classList.add("hidden");
-    if (x.client) { selectClient(x.client); openTab("chat"); } else { openTab("chats"); openSc(x.sc); }
+    if (x.client) { selectClient(x.client); openTab(x.go || "chat"); } else { openTab("chats"); openSc(x.sc); }
   });
 }
 function openSc(id){
