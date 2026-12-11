@@ -72,8 +72,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid v
 .bp-item:hover{background:var(--bg)}.bp-item .ic{font-size:18px;line-height:1.2}.bp-item small{display:block;color:var(--muted);font-size:12px;margin-top:2px}.bp-item.new{background:#fff6f4}
 @media (max-width:760px){.bell{top:12px;right:12px}.bell-panel{top:62px;right:12px}.shell:not(.is-admin) main{padding-top:64px}}
 .shell:not(.is-admin) main{position:relative}
-.inv-row{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-#b-link{display:inline-flex;align-items:center;gap:5px;color:#c4580b;font-weight:600}
+.inv-row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+#b-link{display:inline-flex;align-items:center;gap:6px;color:#c4580b;font-weight:600;font-size:13px;line-height:1;background:#fdebdc;border:1px solid #f6cfae;border-radius:999px;padding:6px 12px 6px 10px;text-decoration:none!important;transition:background .15s}#b-link:hover{background:#fbdcc2}#b-link:disabled{opacity:.7}
 #b-link::before{content:"";width:14px;height:14px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7'/%3E%3Cpath d='M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7'/%3E%3C/svg%3E") center/contain no-repeat}
 .sl-copy{display:flex;gap:8px}.sl-copy input{font-size:14px;color:var(--soil);background:var(--bg)}
 .sl-item{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
@@ -544,7 +544,7 @@ body.on-dash .ov-stat,body.on-dash .panel{box-shadow:0 1px 3px rgba(31,90,50,.06
     <div class="picker hidden" id="picker">
       <select id="client-select" aria-label="Client"></select>
       <div class="pick-unread hidden" id="pick-unread"></div>
-      <div class="inv-row"><button class="linkbtn" id="b-invite">+ Invite a client</button><button class="linkbtn" id="b-link">Sign-up link</button></div>
+      <div class="inv-row"><button class="linkbtn" id="b-invite">+ Invite a client</button><button class="linkbtn" id="b-link" title="Make a one-time sign-up link" aria-label="Make a sign-up link">Link</button></div>
       <div class="sl-msg hidden" id="sl-msg"></div>
     </div>
     <nav id="nav">
@@ -2035,17 +2035,17 @@ let slTimer = null;
 $("#b-link").onclick = async () => {
   const btn = $("#b-link"), box = $("#sl-msg");
   if (btn.disabled) return;
-  btn.disabled = true; btn.textContent = "Making link…";
+  btn.disabled = true; btn.textContent = "…";
   const { data: token, error } = await sb.rpc("create_invite_link", { p_label: null });
   btn.disabled = false;
-  if (error || !token) { btn.textContent = "Sign-up link"; return alert(error ? error.message : "Couldn't make a link. Try again."); }
+  if (error || !token) { btn.textContent = "Link"; return alert(error ? error.message : "Couldn't make a link. Try again."); }
   const url = HOME + "?invite=" + token, copied = await copyText(url);
-  btn.textContent = copied ? "✓ Copied!" : "Sign-up link";
+  btn.textContent = copied ? "✓ Copied" : "Link";
   box.innerHTML = copied ? "Link copied. Paste it in a text or email. It works once and expires in 7 days."
     : `Copy this link (works once, expires in 7 days):<input readonly value="${esc(url)}" onclick="this.select()">`;
   box.classList.remove("hidden");
   clearTimeout(slTimer);
-  slTimer = setTimeout(() => { btn.textContent = "Sign-up link"; if (copied) box.classList.add("hidden"); }, copied ? 6000 : 60000);
+  slTimer = setTimeout(() => { btn.textContent = "Link"; if (copied) box.classList.add("hidden"); }, copied ? 6000 : 60000);
 };
 
 /* invite */
