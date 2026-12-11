@@ -394,7 +394,7 @@ body.chat-mode .bell{top:calc(var(--chat-top,0px) + 10px + env(safe-area-inset-t
 /* desktop chat: page stays put, only the messages scroll */
 @media (min-width:761px){
 body.desk-chat{overflow:hidden}
-body.desk-chat .shell{height:calc(100vh - var(--chat-top,0px));min-height:0}
+body.desk-chat .shell{height:calc(100vh - var(--chat-top,0px));min-height:0;grid-template-rows:minmax(0,1fr)}
 body.desk-chat .side{overflow-y:auto;min-height:0}
 body.desk-chat main{display:flex;flex-direction:column;min-height:0;overflow:hidden;padding-bottom:20px}
 body.desk-chat #workspace{flex:1;min-height:0;display:flex;flex-direction:column}
