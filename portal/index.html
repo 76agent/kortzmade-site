@@ -412,6 +412,14 @@ h1{font-size:clamp(24px,3.2vw,30px)}
 .ov-stat b{font-size:26px}
 .drop-overlay>div{letter-spacing:-.02em}
 button,input,select,textarea{font-family:inherit}
+
+/* "You're working with" banner: solid orange card, clearly separate from the page */
+.who-banner{background:linear-gradient(135deg,#e5601a,#d24f12);border:0;border-radius:18px;max-width:none;margin:-6px 0 28px;padding:18px 24px 20px;box-shadow:0 10px 26px rgba(210,79,18,.25);color:#fff}
+.who-banner small{color:rgba(255,255,255,.82)}
+.who-banner b{color:#fff;margin:6px 0 4px}
+.who-banner span{color:rgba(255,255,255,.9)}
+@media (min-width:761px){.who-banner{margin-right:24px}}
+@media (max-width:760px){.who-banner{margin:-2px 0 18px;padding:14px 16px 16px;border-radius:16px}}
 </style>
 </head>
 <body>
