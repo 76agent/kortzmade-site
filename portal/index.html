@@ -432,6 +432,10 @@ button,input,select,textarea{font-family:inherit}
 .ov-ic svg{stroke:#2f6b3a}
 .ov-stat.warn .ov-ic{background:#fdecea}.ov-stat.warn .ov-ic svg{stroke:#c0392b}
 .ov-stat.lead .ov-ic{background:#ffefcc}.ov-stat.lead .ov-ic svg{stroke:#a86200}
+
+/* Dashboard page: light green background */
+body.on-dash{background:#e8f3e4}
+body.on-dash .ov-stat,body.on-dash .panel{box-shadow:0 1px 3px rgba(31,90,50,.06)}
 </style>
 </head>
 <body>
@@ -1156,6 +1160,7 @@ if (window.visualViewport) visualViewport.addEventListener("resize", () => {
 });
 function openTab(name){
   tab = name;
+  document.body.classList.toggle("on-dash", name === "overview");
   $$(".nav").forEach(x => x.classList.toggle("on", x.dataset.tab === name));
   ["summary","chat","notes","upload","invoices","project","archive"].forEach(n => $("#t-"+n).classList.toggle("hidden", n !== name));
   syncChatMode();
