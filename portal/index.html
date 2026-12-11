@@ -1050,6 +1050,7 @@ async function loadClients(){
   $("#client-select").innerHTML = clients.map(c => `<option value="${esc(c.id)}"></option>`).join("");
   markClients();
   if (current) $("#client-select").value = current.id;
+  syncPickerPh();
   loadAdminNew();
 }
 /* admin bell: new files and notes from clients since Noah last opened that tab for that client (kept per device) */
@@ -1097,7 +1098,9 @@ function seenClient(){
 }
 $("#client-select").onchange = e => {
   const id = e.target.value, to = clients.find(c => c.id === id);
-  if (!current || !to || id === current.id) return selectClient(id);
+  if (!to) return syncPickerPh();
+  if (tab === "overview") { selectClient(id); openTab("summary"); return; }
+  if (!current || id === current.id) return selectClient(id);
   $("#client-select").value = current.id;
   $("#sw-from").textContent = nameOf(current);
   $("#sw-to").textContent = nameOf(to);
@@ -1114,7 +1117,7 @@ function selectClient(id){
   current = isAdmin() ? clients.find(c => c.id === id) : me;
   if (!current) return;
   syncMain();
-  if (isAdmin()) { $("#client-select").value = id; seenClient(); markClients(); markAdminSeen(); }
+  if (isAdmin()) { $("#client-select").value = id; syncPickerPh(); seenClient(); markClients(); markAdminSeen(); }
   renderStatus();
   fFilter = "all";
   loadMessages(); loadNotes(); loadFiles(); loadLinks(); loadArchive();
@@ -1210,6 +1213,16 @@ function openTab(name){
   if (name === "chats") { loadSiteChats(); if (scOpen) markRead(scOpen); }
   if (name === "overview") loadOverview();
   if (name === "summary") loadSummary();
+  syncPickerPh();
+}
+/* On the Dashboard (all clients) the picker shows no client: "Choose a client…" */
+function syncPickerPh(){
+  if (!me || !isAdmin()) return;
+  const sel = $("#client-select"); let ph = sel.querySelector("option[data-ph]");
+  if (tab === "overview") {
+    if (!ph) { ph = document.createElement("option"); ph.value = ""; ph.dataset.ph = "1"; ph.textContent = "Choose a client…"; sel.prepend(ph); }
+    sel.value = "";
+  } else { if (ph) ph.remove(); if (current) sel.value = current.id; }
 }
 
 /* icons for the dashboard stat boxes */
