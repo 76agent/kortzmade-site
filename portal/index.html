@@ -1027,6 +1027,14 @@ async function loadBell(){
   $("#tb-chat-dot").classList.toggle("hidden", $("#chat-dot").classList.contains("hidden"));
   syncTabDots();
   document.title = (n ? `(${n}) ` : "") + document.title.replace(/^\(\d+\) /, "");
+  setAppBadge(n);
+}
+/* App icon badge (Home Screen / Dock app): same number as the bell */
+function setAppBadge(n){
+  try {
+    if ("setAppBadge" in navigator) (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {});
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage({ badge: n });
+  } catch {}
 }
 $("#bell").onclick = e => {
   e.stopPropagation();
@@ -1041,6 +1049,7 @@ $("#bell").onclick = e => {
   bellItems.forEach(x => setTimeout(() => x.isNew = false, 0));
   $("#bell-count").classList.add("hidden"); $("#bell").classList.remove("ring");
   document.title = document.title.replace(/^\(\d+\) /, "");
+  setAppBadge(0);
 };
 document.addEventListener("click", e => { if (!e.target.closest("#bell-panel")) $("#bell-panel").classList.add("hidden"); });
 
@@ -1411,6 +1420,7 @@ function syncAdminBell(){
   if (sp && b.parentElement !== sp) { sp.appendChild(b); document.querySelector(".side").appendChild($("#bell-panel")); }
   const was = +(c.dataset.n || 0); c.dataset.n = n;
   c.textContent = n > 9 ? "9+" : n; c.classList.toggle("hidden", !n);
+  setAppBadge(n);
   if (n > was) { b.classList.remove("ring"); void b.offsetWidth; b.classList.add("ring"); }
   if (!n) b.classList.remove("ring");
 }
