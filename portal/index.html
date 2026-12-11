@@ -445,6 +445,7 @@ body.on-dash{background:#fdf0e3}
 body.on-dash .ov-stat,body.on-dash .panel{box-shadow:0 1px 3px rgba(150,70,10,.07)}
 /* Every other page (the client you are viewing): light green background */
 body.on-page{background:#e8f3e4}
+body.on-dash #client-select{border-color:#f2b98c;background-color:#fff7f0;color:#b8480c;font-weight:600}
 /* Dashboard highlight is orange in the sidebar and phone tab bar */
 .nav[data-tab="overview"].on{background:#fde3cc;color:#b8480c}.nav[data-tab="overview"].on svg{stroke:#c4580b}
 /* Phone: Dashboard (all clients) button sits up top by the bell; the bottom bar is only for the client you are viewing */
@@ -1215,12 +1216,12 @@ function openTab(name){
   if (name === "summary") loadSummary();
   syncPickerPh();
 }
-/* On the Dashboard (all clients) the picker shows no client: "Choose a client…" */
+/* On the Dashboard the picker reads "All clients" */
 function syncPickerPh(){
   if (!me || !isAdmin()) return;
   const sel = $("#client-select"); let ph = sel.querySelector("option[data-ph]");
   if (tab === "overview") {
-    if (!ph) { ph = document.createElement("option"); ph.value = ""; ph.dataset.ph = "1"; ph.textContent = "Choose a client…"; sel.prepend(ph); }
+    if (!ph) { ph = document.createElement("option"); ph.value = ""; ph.dataset.ph = "1"; ph.textContent = "All clients"; sel.prepend(ph); }
     sel.value = "";
   } else { if (ph) ph.remove(); if (current) sel.value = current.id; }
 }
