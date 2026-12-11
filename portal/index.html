@@ -448,6 +448,8 @@ body.on-dash .ov-stat,body.on-dash .panel{box-shadow:0 1px 3px rgba(150,70,10,.0
 /* Every other page (the client you are viewing): light green background */
 body.on-page{background:#e8f3e4}
 body.on-dash #client-select{display:none}
+/* Phone: drop the header below the iPhone status-bar blur */
+@media (max-width:760px){.side{padding-top:30px}.nav.sc-nav{top:30px!important}.shell:not(.is-admin) .bell{top:30px}.shell:not(.is-admin) .bell-panel{top:80px}body.chat-mode .chat-top{padding-top:calc(28px + env(safe-area-inset-top))}body.chat-mode .bell{top:calc(var(--chat-top,0px) + 28px + env(safe-area-inset-top))}}
 /* Dashboard highlight is orange in the sidebar and phone tab bar */
 .nav[data-tab="overview"].on{background:#fde3cc;color:#b8480c}.nav[data-tab="overview"].on svg{stroke:#c4580b}
 /* Phone: Dashboard (all clients) button sits up top by the bell; the bottom bar is only for the client you are viewing */
