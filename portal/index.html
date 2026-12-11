@@ -271,6 +271,15 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .pay-note{margin:0 0 12px;padding:12px 14px;border-radius:12px;font-weight:600;background:var(--sprout);color:var(--leaf)}.pay-note.warn{background:#f7ecd5;color:var(--warn)}
 .paid-via{color:var(--muted);font-weight:400}
 .paid-pop{text-align:center;max-width:380px}.paid-pop h2{margin:10px 0 2px}
+/* One-time client notice */
+#terms-modal{z-index:100}
+.terms-pop{max-width:520px;max-height:calc(100vh - 32px);overflow:auto}
+.terms-ic{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--sprout);stroke:var(--leaf)}
+.terms-pop h2{margin:12px 0 0}
+.terms-list{margin:0;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.45}
+.terms-ok{display:flex;align-items:center;gap:10px;margin-top:16px;padding:12px 14px;border-radius:12px;background:#f4efe8;font-weight:600;cursor:pointer}
+.terms-ok input{width:20px;height:20px;accent-color:var(--leaf);flex:none}
+#terms-go:disabled{opacity:.5;cursor:not-allowed}
 /* Switch-client confirm */
 .sw-pop{max-width:380px;text-align:center}.sw-pop h2{margin:10px 0 14px}
 .sw-ic{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:#fdebdc;stroke:#d24f12}
@@ -780,6 +789,24 @@ body.on-dash #client-select{display:none}
   </div>
 </div>
 
+<div class="modal-bg hidden" id="terms-modal">
+  <div class="modal terms-pop" role="dialog" aria-modal="true" aria-labelledby="terms-title">
+    <span class="terms-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
+    <h2 id="terms-title">Before you start</h2>
+    <p class="muted" style="margin:6px 0 14px">A quick note about your Kortz Made portal.</p>
+    <ul class="terms-list">
+      <li><b>It's private to you.</b> Only you and Kortz Made can see your messages, notes, files and invoices.</li>
+      <li><b>Trusted services run it.</b> We use a few well-known providers to host the portal, store your files, send alerts, take payments (Stripe) and help us work faster (including AI tools). They only use your information to provide those services to us.</li>
+      <li><b>We never see your password or card number.</b> Sign-in is handled securely, and card payments go straight to Stripe.</li>
+      <li><b>Please don't share very sensitive details here,</b> like Social Security numbers, bank account numbers or passwords. If we ever need something like that, we'll ask for it another way.</li>
+      <li><b>Your files are yours.</b> We use what you share only to build and run your website. Ask any time and we'll delete it.</li>
+    </ul>
+    <label class="terms-ok"><input type="checkbox" id="terms-check"> I've read this and agree</label>
+    <div style="display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:16px"><button type="button" class="linkbtn" data-signout style="color:var(--muted)">Sign out</button><button type="button" class="btn" id="terms-go" disabled>Continue to my portal</button></div>
+    <p class="msg" id="terms-msg"></p>
+  </div>
+</div>
+
 <div class="modal-bg hidden" id="paid-modal">
   <div class="modal paid-pop" role="dialog" aria-live="polite">
     <div class="paid-check" id="pm-icon">✓</div>
@@ -983,6 +1010,22 @@ $("#f-join").onsubmit = async e => {
   cleanUrl(); boot();
 };
 
+/* One-time "Before you start" notice for clients. Bump TERMS_V to ask everyone again. */
+const TERMS_V = "2026-12-11";
+function checkTerms(){
+  if (!me || isAdmin() || me.terms_version === TERMS_V) return;
+  const m = $("#terms-modal"), ck = $("#terms-check"), go = $("#terms-go");
+  m.classList.remove("hidden");
+  ck.onchange = () => { go.disabled = !ck.checked; };
+  go.onclick = async () => {
+    go.disabled = true; go.textContent = "Saving…";
+    const at = new Date().toISOString();
+    const { error } = await sb.from("profiles").update({ terms_accepted_at: at, terms_version: TERMS_V }).eq("id", me.id);
+    if (error) { go.disabled = false; go.textContent = "Continue to my portal"; $("#terms-msg").textContent = "Couldn't save. Please try again."; return; }
+    me.terms_accepted_at = at; me.terms_version = TERMS_V;
+    m.classList.add("hidden");
+  };
+}
 $$("[data-signout]").forEach(b => b.onclick = async () => { await alertsForget(); await sb.auth.signOut(); location.replace(HOME); });
 
 async function startApp(){
@@ -1008,7 +1051,7 @@ async function startApp(){
     if (PAID_ID) { const { data: l } = await sb.from("links").select("client_id").eq("id", PAID_ID).maybeSingle(); if (l) selectClient(l.client_id); }
     if (PLAN_ID) { const { data: pl } = await sb.from("plans").select("client_id").eq("id", PLAN_ID).maybeSingle(); if (pl) selectClient(pl.client_id); }
     if (OPEN_CLIENT && clients.some(c => c.id === OPEN_CLIENT)) { selectClient(OPEN_CLIENT); openTab("chat"); }
-  } else { selectClient(me.id); $("#bell").classList.remove("hidden"); loadBell(); }
+  } else { selectClient(me.id); $("#bell").classList.remove("hidden"); loadBell(); checkTerms(); }
   if (PAID_ID || PAY_CANCEL) payReturn();
   if (PLAN_ID || CARD_BACK) planReturn();
   syncAlerts();
