@@ -199,6 +199,7 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .sc-nav:hover{background:#ffedc9}
 .nav.sc-nav.on{background:#ffe2a8;color:#6b3f00;border-color:#e0a63a}.nav.sc-nav.on svg{stroke:#a86200}
 .sc-nav .count{background:#d9443b}
+@media (min-width:761px){.side .nav.sc-nav{position:static;width:100%;min-height:44px;padding:11px 12px;border:0;background:none;box-shadow:none;color:var(--ink);font-weight:500;margin-top:-10px}.side .nav.sc-nav svg{stroke:var(--muted)}.side .nav.sc-nav:hover{background:var(--bg)}.side .nav.sc-nav.on{background:#fde3cc;color:#b8480c;font-weight:600}.side .nav.sc-nav.on svg{stroke:#c4580b}.side .sc-btn-txt small{display:none}.shell.is-admin main{padding-top:32px}}
 .lead-pill{display:inline-block;background:#fff5e2;border:1px solid #f0c36d;color:#7a4a00;font-size:12px;font-weight:700;border-radius:999px;padding:3px 10px;margin-bottom:8px}
 #t-chats .sc-list,#t-chats .sc-main{border-color:#f0c36d}
 #t-chats .bubble.mine{background:#c27a00}
@@ -478,6 +479,7 @@ button,input,select,textarea{font-family:inherit}
 .ov-ic svg{stroke:#2f6b3a}
 .ov-stat.warn .ov-ic{background:#fdecea}.ov-stat.warn .ov-ic svg{stroke:#c0392b}
 .ov-stat.lead .ov-ic{background:#ffefcc}.ov-stat.lead .ov-ic svg{stroke:#a86200}
+body.on-dash .ov-ic svg{stroke:var(--ink)!important}
 
 /* Dashboard page: light orange background */
 body.on-dash{background:#fdf0e3}
@@ -590,6 +592,7 @@ body.on-dash #client-select{display:none}
   <aside class="side">
     <div class="brand"><div><b class="km-word">Kortz <span class="km-grad">Made</span></b><small id="h-sub">Client portal</small></div><span style="display:flex;gap:14px;align-items:center"><span class="getapp-wrap" style="margin-right:16px"><button class="linkbtn getapp" data-getapp>Get the app</button></span><button class="nav top-dash" id="top-dash" data-tab="overview" title="Dashboard (all clients)" aria-label="Dashboard (all clients)"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></button><button class="linkbtn m-out" data-signout style="white-space:nowrap">Sign out</button></span></div>
     <button class="nav ov-nav hidden" id="nav-overview" data-tab="overview" title="All clients"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>Dashboard</button>
+    <button class="nav sc-nav hidden" id="nav-chats" data-tab="chats"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="sc-btn-txt"><small>Potential clients</small>Website chats</span><span class="rdot hidden" id="chats-count"></span></button>
     <div class="side-label hidden" id="lbl-clients">Clients</div>
     <div class="picker hidden" id="picker">
       <select id="client-select" aria-label="Client"></select>
@@ -615,7 +618,6 @@ body.on-dash #client-select{display:none}
   </aside>
 
   <main>
-    <button class="nav sc-nav hidden" id="nav-chats" data-tab="chats"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg><span class="sc-btn-txt"><small>Potential clients</small>Website chats</span><span class="count hidden" id="chats-count"></span></button>
     <button class="bell hidden" id="bell" aria-label="Notifications" title="Notifications"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg><span class="bcount hidden" id="bell-count"></span></button>
     <div class="bell-panel hidden" id="bell-panel"><h4>What's new</h4><div id="bell-list"></div></div>
     <div id="no-client" class="hidden"><div class="head"><h1>No clients yet</h1><p>Use “+ Add by email” in the sidebar. They'll get an email to set their password.</p></div></div>
@@ -1437,7 +1439,6 @@ async function loadOverview(){
   $("#ov-sub").textContent = `${new Date().toLocaleDateString([], { weekday:"long", month:"long", day:"numeric" })} · ${clients.length} client${clients.length === 1 ? "" : "s"}`;
   $("#ov-stats").innerHTML = [
     ["chat", waiting.length, "Clients waiting on a reply", waiting.length ? "warn" : ""],
-    ["chats", leads.length, `New website chats${openLeads.length ? ` · ${openLeads.length} open` : ""}`, "lead"],
     ["todo", todos, "Open to-dos"],
     ["money", money(dueAmt), `Unpaid · ${dueN} invoice${dueN === 1 ? "" : "s"}`, dueN ? "warn" : ""],
     ["clients", active, "Projects in progress"],
@@ -1507,7 +1508,7 @@ async function loadSiteChats(){
   scChats = data || [];
   const list = scChats.filter(c => scArch ? c.archived_at : !c.archived_at);
   const unread = scChats.filter(unreadChat).length;
-  const b = $("#chats-count"); b.textContent = unread; b.classList.toggle("hidden", !unread);
+  const b = $("#chats-count"); b.classList.toggle("hidden", !unread);
   const mb = $("#m-chats-count"); if (mb) { mb.textContent = unread; mb.classList.toggle("hidden", !unread); }
   $("#sc-show-arch").textContent = scArch ? "Back to open chats" : "Show archived";
   $("#sc-list").innerHTML = list.length ? list.map(c => `<button class="sc-item ${c.id===scOpen?"on":""}" data-sc="${esc(c.id)}">
