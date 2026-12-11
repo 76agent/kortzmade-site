@@ -1118,7 +1118,9 @@ function openTab(name){
   ["summary","chat","notes","upload","invoices","project","archive"].forEach(n => $("#t-"+n).classList.toggle("hidden", n !== name));
   syncChatMode();
   syncMain();
+  if (name === "chat" && isAdmin() && booted && newFrom.size && !(current && newFrom.has(current.id))) { const nx = clients.find(c => newFrom.has(c.id)); if (nx) selectClient(nx.id); }
   if (name === "chat") { $("#thread").scrollTop = 1e9; seenClient(); $("#chat-dot").classList.add("hidden"); $("#tb-chat-dot").classList.add("hidden"); }
+  if (me && isAdmin() && clients.length) markClients();
   if (me && !isAdmin() && DOT_TABS.includes(name)) { localStorage.setItem("km-seen-" + name, Date.now()); syncTabDots(); }
   if (name === "chats") { loadSiteChats(); if (scOpen) markRead(scOpen); }
   if (name === "overview") loadOverview();
@@ -1233,7 +1235,8 @@ function markClients(){
     o.textContent = (newFrom.has(c.id) ? "🔴 " : "") + nameOf(c) + (c.needs_password ? " (invited)" : "");
   });
   const un = clients.filter(c => newFrom.has(c.id));
-  const cu = !!(current && newFrom.has(current.id)) && tab !== "chat";
+  // red dot on Chat when ANY client has unread messages (not just the one being viewed)
+  const cu = [...newFrom].some(id => !(tab === "chat" && current && id === current.id));
   $("#tb-chat-dot").classList.toggle("hidden", !cu); $("#chat-dot").classList.toggle("hidden", !cu);
   $("#pick-unread").textContent = un.length ? `🔴 ${un.length} unread: ${un.map(nameOf).join(", ")}` : "";
   $("#pick-unread").classList.toggle("hidden", !un.length);
@@ -1945,7 +1948,7 @@ $("#f-invite").onsubmit = async e => {
   await loadClients();
   setTimeout(() => $("#invite-modal").classList.add("hidden"), 900);
 };
-document.addEventListener("visibilitychange", () => { if (!document.hidden) { seenClient(); if (isAdmin()) loadSiteChats(); } });
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { seenClient(); if (isAdmin()) { loadSiteChats(); loadClients(); } } });
 
 boot();
 </script>
