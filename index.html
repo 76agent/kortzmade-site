@@ -526,16 +526,6 @@ header.lake{overflow:visible}
 .sys-cta .btn{justify-self:start;margin-top:4px}
 .sys-sub{margin-top:56px}
 .sys-more{font-weight:700;color:var(--pine)}
-/* "Easy to work with" gets its own solid green band so it stands apart */
-.easy-band{background:#0d6b3f;color:#fff;--card:rgba(255,255,255,.08);--line:rgba(255,255,255,.16);--muted:#d3f0dd;--shadow:none}
-.easy-band .head .mono{color:#ffb27a}
-.easy-band .head h2{color:#fff}
-.easy-band .sys{backdrop-filter:none}
-.easy-band .sys h3{color:#fff}
-.easy-band .sys-ic{background:linear-gradient(135deg,#ff7a1f,#ffa040);box-shadow:0 10px 24px rgba(0,0,0,.18)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .easy-band{background:#0b3a24}}
-:root[data-theme="dark"] .easy-band{background:#0b3a24}
-#biz-systems{padding-top:72px}
 @media (max-width:640px){.sys{grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:18px}.sys-ic{grid-row:span 2;width:44px;height:44px;border-radius:12px}.sys h3{align-self:center}.sys-cta>*{grid-column:1/-1}}
 /* ---- desktop + mobile band ---- */
 .devices{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:32px 36px;border-radius:28px;background:var(--hero-grad);border:1px solid var(--line);box-shadow:var(--shadow)}
@@ -690,7 +680,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
     </section>
 
 
-  <section id="systems" class="easy-band">
+  <section id="systems">
     <div class="wrap">
       <div class="head"><p class="mono">Easy to work with</p><h2>We have systems in place to make this easy</h2><p>Building a website shouldn’t mean lost emails and wondering what’s going on. Every client gets their own portal, so everything about your project lives in one simple place.</p></div>
       <div class="sys-grid">
@@ -701,12 +691,8 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Live progress updates</h3><p>Your portal shows what stage your site is in, from first chat to launch, so you always know what’s happening.</p></article>
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><h3>One-tap sign-up</h3><p>Getting started takes a minute. I send you a sign-up link, you tap it, set a password, and you’re in.</p></article>
       </div>
-    </div>
-  </section>
 
-  <section id="biz-systems">
-    <div class="wrap">
-      <div class="head"><p class="mono">Business systems</p><h2>Systems that keep your business running smoothly</h2><p>A website is only part of it. We can also set up the tools behind it, so bookings, payments, and follow-ups happen on their own and you spend less time on busywork.</p></div>
+      <div class="head sys-sub"><p class="mono">Business systems</p><h2>Systems that keep your business running smoothly</h2><p>A website is only part of it. We can also set up the tools behind it, so bookings, payments, and follow-ups happen on their own and you spend less time on busywork.</p></div>
       <div class="sys-grid">
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span><h3>Booking &amp; scheduling</h3><p>Customers book open times online and get reminders, and your calendar stays in sync. No double bookings or phone tag.</p></article>
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Payments &amp; invoicing</h3><p>Take deposits and payments online, send professional invoices, and get paid faster with Square or Stripe.</p></article>
