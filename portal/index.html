@@ -13,7 +13,8 @@
 <link rel="apple-touch-icon" href="/portal/apple-touch-icon.png?v=6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Kortz Made">
+<meta name="apple-mobile-web-app-title" content="Portal" id="app-title">
+<script>/* Short "Portal" name under the icon on phones; computers keep "Kortz Made" */ if (!/iPhone|iPod|Android.*Mobile/i.test(navigator.userAgent)) document.getElementById("app-title").content = "Kortz Made";</script>
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
