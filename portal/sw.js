@@ -23,8 +23,8 @@ self.addEventListener("push", e => {
   try { d = e.data ? e.data.json() : {}; } catch { d = { body: e.data ? e.data.text() : "" }; }
   e.waitUntil(self.registration.showNotification(d.title || "Kortz Made", {
     body: d.body || "You have a new message.",
-    icon: "/portal/icon-192.png?v=5",
-    badge: "/portal/icon-192.png?v=5",
+    icon: "/portal/icon-192.png?v=6",
+    badge: "/portal/icon-192.png?v=6",
     tag: d.tag || "km",
     renotify: true,
     data: { url: d.url || "/portal/" },

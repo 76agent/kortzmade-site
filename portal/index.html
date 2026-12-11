@@ -1293,7 +1293,7 @@ async function alertsOnNow(){
       }
       const { error } = await saveSub(sub);
       if (error) throw new Error("Couldn't save this device: " + error.message);
-      reg.showNotification("Alerts are on ✓", { body: "You'll get a notification here when " + alertWho() + ".", icon: "/portal/icon-192.png?v=5", badge: "/portal/icon-192.png?v=5", tag: "km-alerts-on" });
+      reg.showNotification("Alerts are on ✓", { body: "You'll get a notification here when " + alertWho() + ".", icon: "/portal/icon-192.png?v=6", badge: "/portal/icon-192.png?v=6", tag: "km-alerts-on" });
     }
     await syncAlerts();
     msg.className = "msg ok"; msg.textContent = "✓ Alerts are on for this " + devWord() + ".";
