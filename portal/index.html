@@ -1101,7 +1101,7 @@ function seenClient(){
 }
 $("#client-select").onchange = e => {
   const id = e.target.value, to = clients.find(c => c.id === id);
-  if (!to) return syncPickerPh();
+  if (!to) { if (id === "") openTab("overview"); return syncPickerPh(); }
   if (tab === "overview") { selectClient(id); openTab("summary"); return; }
   if (!current || id === current.id) return selectClient(id);
   $("#client-select").value = current.id;
@@ -1218,14 +1218,12 @@ function openTab(name){
   if (name === "summary") loadSummary();
   syncPickerPh();
 }
-/* On the Dashboard the picker reads "All clients" */
+/* The picker always offers "All clients" (opens the Dashboard); it is selected on the Dashboard */
 function syncPickerPh(){
   if (!me || !isAdmin()) return;
   const sel = $("#client-select"); let ph = sel.querySelector("option[data-ph]");
-  if (tab === "overview") {
-    if (!ph) { ph = document.createElement("option"); ph.value = ""; ph.dataset.ph = "1"; ph.textContent = "All clients"; sel.prepend(ph); }
-    sel.value = "";
-  } else { if (ph) ph.remove(); if (current) sel.value = current.id; }
+  if (!ph) { ph = document.createElement("option"); ph.value = ""; ph.dataset.ph = "1"; ph.textContent = "All clients"; sel.prepend(ph); }
+  sel.value = tab === "overview" || !current ? "" : current.id;
 }
 
 /* icons for the dashboard stat boxes */
