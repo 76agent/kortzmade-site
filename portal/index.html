@@ -865,6 +865,17 @@ async function startApp(){
   } else { selectClient(me.id); $("#bell").classList.remove("hidden"); loadBell(); }
 }
 
+/* red dots on the sidebar / tab bar for tabs with something new (client) */
+const DOT_TABS = ["upload", "invoices", "project"];
+function syncTabDots(){
+  if (!me || isAdmin()) return;
+  DOT_TABS.forEach(t => {
+    $$(`.nav[data-tab="${t}"]`).forEach(b => { if (!b.querySelector(".nd")) b.insertAdjacentHTML("beforeend", b.classList.contains("tb") ? '<i class="tb-dot nd hidden"></i>' : '<span class="rdot nd hidden"></span>'); });
+    const seen = Math.max(new Date(me.client_seen_at || 0).getTime(), +(localStorage.getItem("km-seen-" + t) || 0));
+    const on = tab !== t && bellItems.some(x => x.go === t && new Date(x.at).getTime() > seen);
+    $$(`.nav[data-tab="${t}"] .nd`).forEach(d => d.classList.toggle("hidden", !on));
+  });
+}
 /* client: bell with what's new since they last looked */
 let bellItems = [];
 async function loadBell(){
@@ -886,6 +897,7 @@ async function loadBell(){
   $("#bell").classList.toggle("ring", !!n);
   $("#chat-dot").classList.toggle("hidden", !(bellItems.some(x => x.isNew && x.msg && new Date(x.at) > new Date(me.client_chat_seen_at || 0)) && tab !== "chat"));
   $("#tb-chat-dot").classList.toggle("hidden", $("#chat-dot").classList.contains("hidden"));
+  syncTabDots();
   document.title = (n ? `(${n}) ` : "") + document.title.replace(/^\(\d+\) /, "");
 }
 $("#bell").onclick = e => {
@@ -1023,6 +1035,7 @@ function openTab(name){
   syncChatMode();
   syncMain();
   if (name === "chat") { $("#thread").scrollTop = 1e9; seenClient(); $("#chat-dot").classList.add("hidden"); $("#tb-chat-dot").classList.add("hidden"); }
+  if (me && !isAdmin() && DOT_TABS.includes(name)) { localStorage.setItem("km-seen-" + name, Date.now()); syncTabDots(); }
   if (name === "chats") { loadSiteChats(); if (scOpen) markRead(scOpen); }
   if (name === "overview") loadOverview();
   if (name === "summary") loadSummary();
@@ -1136,7 +1149,8 @@ function markClients(){
     o.textContent = (newFrom.has(c.id) ? "🔴 " : "") + nameOf(c) + (c.needs_password ? " (invited)" : "");
   });
   const un = clients.filter(c => newFrom.has(c.id));
-  $("#tb-chat-dot").classList.toggle("hidden", !(current && newFrom.has(current.id)));
+  const cu = !!(current && newFrom.has(current.id)) && tab !== "chat";
+  $("#tb-chat-dot").classList.toggle("hidden", !cu); $("#chat-dot").classList.toggle("hidden", !cu);
   $("#pick-unread").textContent = un.length ? `🔴 ${un.length} unread: ${un.map(nameOf).join(", ")}` : "";
   $("#pick-unread").classList.toggle("hidden", !un.length);
   const n = newFrom.size + scChats.filter(unreadChat).length;
