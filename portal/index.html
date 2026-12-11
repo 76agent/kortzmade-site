@@ -1237,7 +1237,7 @@ async function loadOverview(){
 function markClients(){
   [...$("#client-select").options].forEach(o => {
     const c = clients.find(x => x.id === o.value); if (!c) return;
-    o.textContent = (newFrom.has(c.id) ? "🔴 " : "") + nameOf(c) + (c.needs_password ? " (invited)" : "");
+    o.textContent = nameOf(c) + (c.needs_password ? " (invited)" : "");
   });
   const un = clients.filter(c => newFrom.has(c.id));
   // red dot on Chat when ANY client has unread messages (not just the one being viewed)
