@@ -273,6 +273,11 @@ main{padding:32px clamp(16px,4vw,48px);max-width:860px;width:100%}
 .paid-pop{text-align:center;max-width:380px}.paid-pop h2{margin:10px 0 2px}
 /* One-time client notice */
 #terms-modal{z-index:100}
+/* "Update ready" bar for the installed app */
+.upd-bar{position:fixed;left:50%;transform:translateX(-50%);top:calc(14px + env(safe-area-inset-top));z-index:90;display:flex;align-items:center;gap:12px;background:#2a2118;color:#fff;border-radius:999px;padding:8px 8px 8px 18px;box-shadow:0 8px 24px rgba(0,0,0,.25);font-size:14px;max-width:calc(100vw - 24px)}
+.upd-bar.hidden{display:none}
+.upd-bar button{border:0;border-radius:999px;background:#fff;color:#2a2118;font:600 14px "DM Sans",sans-serif;padding:8px 14px;cursor:pointer;white-space:nowrap}
+@media (max-width:760px){.upd-bar{top:calc(34px + env(safe-area-inset-top))}}
 .terms-pop{max-width:520px;max-height:calc(100vh - 32px);overflow:auto}
 .terms-ic{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--sprout);stroke:var(--leaf)}
 .terms-pop h2{margin:12px 0 0}
@@ -789,6 +794,7 @@ body.on-dash #client-select{display:none}
   </div>
 </div>
 
+<div class="upd-bar hidden" id="upd-bar" role="status"><span>A new version of the portal is ready.</span><button type="button" id="upd-go">Update now</button></div>
 <div class="modal-bg hidden" id="terms-modal">
   <div class="modal terms-pop" role="dialog" aria-modal="true" aria-labelledby="terms-title">
     <span class="terms-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3z"/><path d="M9 12l2 2 4-4"/></svg></span>
@@ -1010,6 +1016,27 @@ $("#f-join").onsubmit = async e => {
   cleanUrl(); boot();
 };
 
+/* Auto-update: the installed app checks for a new portal version every 10 minutes and whenever it comes back into view.
+   If you're away from it, it just reloads; if you're using it, a small "Update now" bar appears. */
+(() => {
+  let base = null, ready = false;
+  const sig = async () => { try { const r = await fetch("/portal/", { method: "HEAD", cache: "no-store" }); return r.ok ? (r.headers.get("etag") || r.headers.get("last-modified")) : null; } catch { return null; } };
+  const busy = () => [...document.querySelectorAll("textarea, input[type=text]")].some(el => el.value && el.offsetParent) || !!document.querySelector(".modal-bg:not(.hidden)");
+  const check = async (comingBack) => {
+    if (ready) { if (comingBack && !busy()) location.reload(); return; }
+    const s = await sig(); if (!s) return;
+    if (!base) { base = s; return; }
+    if (s === base) return;
+    ready = true;
+    try { const reg = await navigator.serviceWorker?.getRegistration("/portal/"); reg && reg.update(); } catch {}
+    if (comingBack && !busy()) return location.reload();
+    $("#upd-bar").classList.remove("hidden");
+  };
+  $("#upd-go").onclick = () => location.reload();
+  check(false);
+  setInterval(() => check(false), 10 * 60 * 1000);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") check(true); });
+})();
 /* One-time "Before you start" notice for clients. Bump TERMS_V to ask everyone again. */
 const TERMS_V = "2026-12-11";
 function checkTerms(){
