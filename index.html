@@ -529,15 +529,18 @@ header.lake{overflow:visible}
 @media (max-width:640px){.sys{grid-template-columns:44px minmax(0,1fr);column-gap:14px;row-gap:4px;padding:18px}.sys-ic{grid-row:span 2;width:44px;height:44px;border-radius:12px}.sys h3{align-self:center}.sys-cta>*{grid-column:1/-1}}
 /* ---- desktop + mobile band ---- */
 .devices{display:grid;grid-template-columns:auto 1fr;gap:40px;align-items:center;padding:32px 36px;border-radius:28px;background:var(--hero-grad);border:1px solid var(--line);box-shadow:var(--shadow)}
-.dv-art{display:flex;align-items:flex-end;gap:14px}
-.dv-desk{width:190px;aspect-ratio:16/10;border-radius:12px;background:var(--card);border:3px solid var(--ink);display:grid;grid-template-rows:12px 1fr;overflow:hidden}
-.dv-phone{width:64px;aspect-ratio:9/18;border-radius:12px;background:var(--card);border:3px solid var(--ink);display:grid;grid-template-rows:10px 1fr;overflow:hidden}
-.dv-desk i,.dv-phone i{background:var(--line)}
-.dv-desk b,.dv-phone b{margin:8px;border-radius:6px;background:var(--btn-grad);opacity:.85}
+
+
+
+
+
+.dv-art svg{display:block;width:340px;height:auto;overflow:visible;filter:drop-shadow(0 18px 30px var(--tint))}
+.dv-bezel{fill:var(--ink)}.dv-screen{fill:var(--card)}.dv-bar{fill:var(--band)}.dv-dot{fill:var(--line)}.dv-ink{fill:var(--ink);opacity:.85}.dv-soft{fill:var(--muted);opacity:.35}.dv-card{fill:var(--band);stroke:var(--line)}.dv-base{fill:var(--muted);opacity:.55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dv-bezel{fill:#2b3a30}}:root[data-theme="dark"] .dv-bezel{fill:#2b3a30}
 .devices h2{font-size:clamp(1.3rem,2.6vw,1.7rem)}
 .devices p{color:var(--muted);margin-top:8px;max-width:60ch}
 .dv-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-@media (max-width:720px){.devices{grid-template-columns:1fr;gap:22px;padding:24px 20px;text-align:left}.dv-desk{width:150px}.dv-phone{width:52px}}
+@media (max-width:720px){.devices{grid-template-columns:1fr;gap:22px;padding:24px 20px;text-align:left}.dv-art svg{width:100%;max-width:340px}}
 
 /* ---- past work carousel ---- */
 .pcar-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
@@ -604,6 +607,9 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 .postcard{max-width:520px}
 @media (max-height:640px){.hero{min-height:0}}
 @media (max-width:760px){.hero{min-height:calc(88svh - 72px);padding-block:12px 56px;align-content:center}.hero .lede{font-size:1.1rem}}
+.all-card{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 28px;border-radius:24px;background:var(--hero-grad);border:1px solid var(--line);box-shadow:var(--shadow)}
+.all-card h3{font-size:1.3rem}.all-card p{color:var(--muted);margin-top:6px;max-width:58ch}
+@media (max-width:640px){.all-card .btn{width:100%;text-align:center}}
 .faq{display:grid;gap:12px;max-width:820px}
 .faq-q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:0 22px;box-shadow:var(--shadow)}
 .faq-q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 0}
@@ -688,19 +694,9 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
     </section>
 
 
-  <section id="systems">
+  <section id="biz-systems">
     <div class="wrap">
-      <div class="head"><p class="mono">Easy to work with</p><h2>We have systems in place to make this easy</h2><p>Building a website shouldn’t mean lost emails and wondering what’s going on. Every client gets their own portal, so everything about your project lives in one simple place.</p></div>
-      <div class="sys-grid">
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3"/></svg></span><h3>Your own client portal</h3><p>One login for your whole project. See where things stand, what’s next, and what we need from you, any time, from your phone or computer.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>Chat with Noah directly</h3><p>Message me right in the portal instead of digging through email. You get a notification when I reply, so nothing slips through the cracks.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span><h3>Files in one place</h3><p>Upload your logo, photos, and text once. Everything you send and everything we share stays organized in your portal.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Clear invoices</h3><p>Flat prices agreed up front, and every invoice is waiting in your portal. No surprise bills.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Live progress updates</h3><p>Your portal shows what stage your site is in, from first chat to launch, so you always know what’s happening.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><h3>One-tap sign-up</h3><p>Getting started takes a minute. I send you a sign-up link, you tap it, set a password, and you’re in.</p></article>
-      </div>
-
-      <div class="head sys-sub"><p class="mono">Business systems</p><h2>Systems that keep your business running smoothly</h2><p>A website is only part of it. We can also set up the tools behind it, so bookings, payments, and follow-ups happen on their own and you spend less time on busywork.</p></div>
+      <div class="head"><p class="mono">Business systems</p><h2>Systems that keep your business running smoothly</h2><p>A website is only part of it. We can also set up the tools behind it, so bookings, payments, and follow-ups happen on their own and you spend less time on busywork.</p></div>
       <div class="sys-grid">
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span><h3>Booking &amp; scheduling</h3><p>Customers book open times online and get reminders, and your calendar stays in sync. No double bookings or phone tag.</p></article>
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Payments &amp; invoicing</h3><p>Take deposits and payments online, send professional invoices, and get paid faster with Square or Stripe.</p></article>
@@ -712,10 +708,50 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
     </div>
   </section>
 
+  <section id="systems" class="pine">
+    <div class="wrap">
+      <div class="head"><p class="mono">Easy to work with</p><h2>We have systems in place to make this easy</h2><p>Building a website shouldn’t mean lost emails and wondering what’s going on. Every client gets their own portal, so everything about your project lives in one simple place.</p></div>
+      <div class="sys-grid">
+        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3"/></svg></span><h3>Your own client portal</h3><p>One login for your whole project. See where things stand, what’s next, and what we need from you, any time, from your phone or computer.</p></article>
+        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>Chat with Noah directly</h3><p>Message me right in the portal instead of digging through email. You get a notification when I reply, so nothing slips through the cracks.</p></article>
+        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></span><h3>Files in one place</h3><p>Upload your logo, photos, and text once. Everything you send and everything we share stays organized in your portal.</p></article>
+        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Clear invoices</h3><p>Flat prices agreed up front, and every invoice is waiting in your portal. No surprise bills.</p></article>
+        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></span><h3>Live progress updates</h3><p>Your portal shows what stage your site is in, from first chat to launch, so you always know what’s happening.</p></article>
+        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><h3>One-tap sign-up</h3><p>Getting started takes a minute. I send you a sign-up link, you tap it, set a password, and you’re in.</p></article>
+      </div>
+    </div>
+  </section>
+
   <section class="dv-band" aria-label="Desktop and mobile friendly">
     <div class="wrap">
       <div class="devices">
-        <div class="dv-art" aria-hidden="true"><span class="dv-desk"><i></i><b></b></span><span class="dv-phone"><i></i><b></b></span></div>
+        <div class="dv-art" aria-hidden="true"><svg viewBox="0 0 440 280" role="presentation">
+<defs><linearGradient id="dvg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1f"/><stop offset=".55" stop-color="#ffa040"/><stop offset="1" stop-color="#1fa35a"/></linearGradient>
+<linearGradient id="dvb" x1="0" x2="1"><stop offset="0" stop-color="#22b35e"/><stop offset="1" stop-color="#0e8f5f"/></linearGradient></defs>
+<g class="dv-laptop">
+<rect x="18" y="8" width="330" height="214" rx="16" class="dv-bezel"/>
+<rect x="28" y="18" width="310" height="194" rx="8" class="dv-screen"/>
+<rect x="28" y="18" width="310" height="16" rx="8" class="dv-bar"/><rect x="28" y="26" width="310" height="8" class="dv-bar"/>
+<circle cx="40" cy="26" r="3" class="dv-dot"/><circle cx="50" cy="26" r="3" class="dv-dot"/><circle cx="60" cy="26" r="3" class="dv-dot"/>
+<rect x="42" y="44" width="40" height="7" rx="3.5" class="dv-ink"/><rect x="232" y="45" width="22" height="5" rx="2.5" class="dv-soft"/><rect x="260" y="45" width="22" height="5" rx="2.5" class="dv-soft"/><rect x="288" y="45" width="36" height="9" rx="4.5" fill="url(#dvb)"/>
+<rect x="42" y="62" width="282" height="84" rx="10" fill="url(#dvg)"/>
+<rect x="56" y="80" width="110" height="10" rx="5" fill="#fff"/><rect x="56" y="96" width="80" height="10" rx="5" fill="#fff" opacity=".85"/><rect x="56" y="116" width="54" height="14" rx="7" fill="#fff"/>
+<circle cx="268" cy="92" r="10" fill="#fff" opacity=".9"/><path d="M196 146 L238 100 L262 124 L282 106 L324 146 Z" fill="#17301f" opacity=".28"/>
+<rect x="42" y="156" width="88" height="44" rx="8" class="dv-card"/><rect x="139" y="156" width="88" height="44" rx="8" class="dv-card"/><rect x="236" y="156" width="88" height="44" rx="8" class="dv-card"/>
+<rect x="50" y="166" width="40" height="5" rx="2.5" class="dv-ink"/><rect x="147" y="166" width="40" height="5" rx="2.5" class="dv-ink"/><rect x="244" y="166" width="40" height="5" rx="2.5" class="dv-ink"/>
+<rect x="50" y="177" width="64" height="4" rx="2" class="dv-soft"/><rect x="147" y="177" width="64" height="4" rx="2" class="dv-soft"/><rect x="244" y="177" width="64" height="4" rx="2" class="dv-soft"/>
+<path d="M0 226 H366 L352 238 H14 Z" class="dv-base"/><rect x="150" y="222" width="66" height="5" rx="2.5" class="dv-bezel"/>
+</g>
+<g class="dv-ph">
+<rect x="318" y="78" width="110" height="196" rx="20" class="dv-bezel"/>
+<rect x="325" y="85" width="96" height="182" rx="14" class="dv-screen"/>
+<rect x="358" y="90" width="30" height="6" rx="3" class="dv-bezel"/>
+<rect x="333" y="104" width="26" height="6" rx="3" class="dv-ink"/><rect x="401" y="103" width="12" height="8" rx="2" class="dv-soft"/>
+<rect x="333" y="118" width="80" height="70" rx="9" fill="url(#dvg)"/>
+<rect x="341" y="131" width="50" height="7" rx="3.5" fill="#fff"/><rect x="341" y="143" width="38" height="7" rx="3.5" fill="#fff" opacity=".85"/><rect x="341" y="160" width="34" height="11" rx="5.5" fill="#fff"/>
+<rect x="333" y="196" width="80" height="26" rx="7" class="dv-card"/><rect x="340" y="204" width="34" height="4" rx="2" class="dv-ink"/><rect x="340" y="212" width="56" height="3.5" rx="1.75" class="dv-soft"/>
+<rect x="333" y="228" width="80" height="26" rx="7" class="dv-card"/><rect x="340" y="236" width="34" height="4" rx="2" class="dv-ink"/><rect x="340" y="244" width="56" height="3.5" rx="1.75" class="dv-soft"/>
+</g></svg></div>
         <div>
           <p class="mono" style="color:var(--pine)">Desktop and mobile friendly</p>
           <h2>Your website will look great on every screen</h2>
@@ -765,38 +801,9 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
         <div class="plan"><p class="mono">Store</p><p class="price">$125 <small>/ month</small></p><ul><li>Everything in Standard</li><li>Up to 10 small edits or product updates each month</li></ul></div>
       </div>
 
-      <h3 class="sub-h">Extras</h3>
-      <p class="sub-p">Need just one thing? These can be added to any package or booked on their own. Curious how the add-ons work? <a href="features.html">Try the live demos</a> and see each one in action.</p>
-      <div class="extras">
-        <div class="xgroup xwide"><p class="mono">Website extras</p>
-          <ul class="xlist xcols">
-            <li><span>Website refresh <small>a new look for the site you already have</small></span><b>from $500</b></li>
-            <li><span>Extra page</span><b>$100</b></li>
-            <li><span>Custom form <small>quotes, multi-step, file uploads</small></span><b>$75–$150</b></li>
-            <li><span>Custom features <small>member areas, special tools, and more</small></span><b>flat quote <small>+ upkeep</small></b></li>
-            <li><span>Google Business Profile <small>setup, or $30/month to keep it updated</small></span><b>$100</b></li>
-            <li><span>Google Ads <small>setup, then $100+/month to manage. You pay Google directly.</small></span><b>from $200 <span class="soon">Coming soon</span></b></li>
-          </ul></div>
-        <div class="xgroup xwide"><div class="xg-top"><p class="mono">Add-ons</p><a class="xg-demo" href="features.html"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Try the live demos</a></div>
-          <ul class="xlist xcols">
-            <li><span>“Open now” hours <small>shows if you’re open right this minute</small></span><b>$50</b></li>
-            <li><span>Event countdown <small>for openings, sales, and events</small></span><b>$50</b></li>
-            <li><span>Event-day forecast <small>7-day forecast so customers can plan around the weather</small></span><b>$75</b></li>
-            <li><span>Google reviews showcase <small>your latest Google reviews, pulled in automatically</small></span><b>$75</b></li>
-            <li><span>Livestream <small>your YouTube live stream right on your site</small></span><b>$75</b></li>
-            <li><span>Email list signup <small>connected to a free tool like Mailchimp</small></span><b>$75</b></li>
-            <li><span>Live chat box <small>customers message you right from your site</small></span><b>$100</b></li>
-            <li><span>Fundraising progress bar <small>a live goal tracker for donations</small></span><b>$100</b></li>
-            <li><span>Live stock levels <small>synced with your Shopify or Square store</small></span><b>$100</b></li>
-            <li><span>Online booking <small>customers pick an open time, no double bookings</small></span><b>$150 <small>or included in Growth</small></b></li>
-            <li><span>Instant quote calculator <small>visitors see a price range right away</small></span><b>$150</b></li>
-            <li><span>Live wait time <small>update it from your phone</small></span><b>$150</b></li>
-            <li><span>Daily specials board <small>change specials and sold-out items from your phone</small></span><b>$150</b></li>
-            <li><span>Discord community chat <small>your Discord server on your site, guests can chat too</small></span><b>$200</b></li>
-            <li><span>Live scoreboard <small>scores and standings that update in seconds</small></span><b>$250 <small>+ upkeep</small></b></li>
-            <li><span>Member accounts <small>customer logins with secure passwords and a members-only area</small></span><b>from $400 <small>+ upkeep</small></b></li>
-            <li><span>Custom chat room <small>built just for your site, with accounts and moderation</small></span><b>from $750 <small>+ upkeep</small></b></li>
-          </ul></div>
+      <div class="all-card">
+        <div><h3>Need just one thing?</h3><p>See every extra and add-on we offer, from a single extra page to online booking, live chat, and member accounts, all with flat prices.</p></div>
+        <a class="btn" href="services.html">See everything we offer</a>
       </div>
       <p class="note">We work with businesses anywhere over video chat and phone. If you’re local, we’re happy to meet in person at no extra cost anywhere within 45 miles of Kalamazoo, which covers most of Southwest Michigan, including Portage, Battle Creek, Plainwell, Otsego, Paw Paw, Vicksburg, Allegan, Three Rivers, and South Haven. Beyond that, travel is $0.70 per mile round trip, and trips that need an overnight stay are quoted up front. Custom chat rooms and custom features need ongoing upkeep to stay secure and running, so they require the Standard or Store care plan, and any outside service fees (like a chat database) are passed along at cost. A 50% deposit gets your project started, and the rest is due when your site goes live. Every project includes two rounds of changes. Bigger work outside a care plan is $50 an hour, quoted up front.</p>
     </div>
@@ -880,7 +887,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
   </section>
 </main>
 
-<footer><div class="wrap"><span><span class="foot-logo">Kortz <span class="made">Made</span></span> · © 2026 · Web design in Kalamazoo, Michigan, serving Southwest Michigan</span><span><a href="business-systems.html" style="color:inherit">Business systems</a> · <a href="features.html" style="color:inherit">Website add-ons</a> · <a href="/portal/" style="color:inherit">Client login</a></span></div></footer>
+<footer><div class="wrap"><span><span class="foot-logo">Kortz <span class="made">Made</span></span> · © 2026 · Web design in Kalamazoo, Michigan, serving Southwest Michigan</span><span><a href="services.html" style="color:inherit">All services</a> · <a href="business-systems.html" style="color:inherit">Business systems</a> · <a href="features.html" style="color:inherit">Website add-ons</a> · <a href="/portal/" style="color:inherit">Client login</a></span></div></footer>
 
 <script>
 (function(){var t=document.getElementById("c-q");if(!t)return;
