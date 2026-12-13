@@ -1,6 +1,6 @@
 {
   "name": "Kortz Made Portal",
-  "short_name": "Kortz Made",
+  "short_name": "Portal",
   "description": "Your Kortz Made client portal: chat, files, notes and invoices.",
   "id": "/portal/",
   "start_url": "/portal/",
