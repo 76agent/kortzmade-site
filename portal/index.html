@@ -89,6 +89,8 @@ nav{display:flex;flex-direction:column;gap:2px}
 .nav:hover{background:var(--bg)}
 .nav.on{background:var(--sprout);color:var(--leaf);font-weight:600}.nav.on svg{stroke:var(--leaf)}
 .nav .count{margin-left:auto;background:var(--leaf);color:#fff;font-size:12px;border-radius:999px;padding:1px 8px}
+/* side menu: red dots instead of green number bubbles (Archive keeps its count) */
+.side nav .nav .count{width:9px;height:9px;min-width:0;padding:0;font-size:0;line-height:0;overflow:hidden;background:#d9443b;border-radius:50%}.side nav .nav .count:not(.hidden) ~ .rdot{display:none}
 .side-foot{margin-top:auto;border-top:1px solid var(--line);padding-top:14px;font-size:14px}
 .side-foot .who{font-weight:600}
 .side-foot .row2{display:flex;justify-content:space-between;align-items:center;margin-top:6px;color:var(--muted)}
