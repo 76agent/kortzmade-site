@@ -7,7 +7,7 @@
   var STORE='kmLiveChat';
   /* "Book a free call" button beside the chat circle. Paste Noah's public booking page link here;
      while it's empty the button stays hidden. */
-  var BOOK_URL=window.KM_BOOK_URL||'';
+  var BOOK_URL=window.KM_BOOK_URL||'https://calendar.app.google/Ygk69H8exapiP3X17';
   var SEND='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ---- markup ---- */
