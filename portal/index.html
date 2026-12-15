@@ -407,7 +407,8 @@ body.co-open{overflow:hidden}
 .chat-top{display:none}
 body.chat-mode{overflow:hidden}
 body.chat-mode #t-chat{position:fixed;left:0;right:0;top:var(--chat-top,0px);bottom:var(--tabbar-h,72px);z-index:36;display:flex;flex-direction:column;background:var(--card)}
-body.chat-mode.kb-open #t-chat{bottom:auto;height:var(--vvh,100%)}
+body.chat-mode.kb-open #t-chat{top:var(--vvt,0px);bottom:auto;height:var(--vvh,100%)}
+body.chat-mode.kb-open .bell{display:none}
 body.chat-mode.kb-open .tabbar{visibility:hidden}
 body.chat-mode #t-chat>.head{display:none}
 body.chat-mode .chat-top{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 66px 10px 12px;border-bottom:1px solid var(--line);background:rgba(255,253,248,.98);flex:none}
@@ -1334,12 +1335,22 @@ function syncChatMode(){
   const th = $("#thread"); if (th) th.scrollTop = th.scrollHeight;
 }
 addEventListener("resize", () => syncChatMode());
-if (window.visualViewport) visualViewport.addEventListener("resize", () => {
-  const kb = innerHeight - visualViewport.height > 120;
+/* Phones: keep the chat (latest messages + message box) above the keyboard.
+   iPhone and most Androids shrink only the "visual" viewport and may scroll the page,
+   so the chat is pinned to the visible area while the keyboard is up. */
+function syncKeyboard(){
+  const vv = window.visualViewport; if (!vv) return;
+  const typing = document.activeElement && document.activeElement.closest && document.activeElement.closest("#t-chat textarea, #t-chat input");
+  const kb = innerHeight - vv.height > 120 || (!!typing && vv.height < screen.height * 0.7);
+  const was = document.body.classList.contains("kb-open");
   document.body.classList.toggle("kb-open", kb);
-  document.documentElement.style.setProperty("--vvh", visualViewport.height + "px");
-  if (kb) { const th = $("#thread"); if (th) th.scrollTop = th.scrollHeight; }
-});
+  const root = document.documentElement.style;
+  root.setProperty("--vvh", vv.height + "px"); root.setProperty("--vvt", vv.offsetTop + "px");
+  if (kb && !was) { const th = $("#thread"); if (th) th.scrollTop = th.scrollHeight; }
+}
+if (window.visualViewport) { visualViewport.addEventListener("resize", syncKeyboard); visualViewport.addEventListener("scroll", syncKeyboard); }
+document.addEventListener("focusin", e => { if (e.target.closest && e.target.closest("#t-chat")) { syncKeyboard(); [80, 300, 600].forEach(ms => setTimeout(() => { syncKeyboard(); const th = $("#thread"); if (th && document.body.classList.contains("kb-open")) th.scrollTop = th.scrollHeight; }, ms)); } });
+document.addEventListener("focusout", () => setTimeout(syncKeyboard, 120));
 function openTab(name){
   tab = name;
   document.body.classList.toggle("on-dash", name === "overview" || name === "chats");
