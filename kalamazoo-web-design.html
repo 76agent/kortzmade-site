@@ -13,14 +13,14 @@
 <script>/* owner edit mode only loads inside the Claude preview, so visitors never wait for it */if(window.claude){document.write('<style id="ed-hold">main{visibility:hidden}</style><link rel="stylesheet" href="editor.css">');setTimeout(function(){var s=document.getElementById("ed-hold");if(s)s.remove()},1500)}</script>
 <link rel="stylesheet" href="chatbot.css">
 
-<meta name="description" content="Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Meet Noah in person at no extra cost.">
+<meta name="description" content="Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Local photos and in-person meetings available.">
 <link rel="canonical" href="https://kortzmade.com/kalamazoo-web-design.html">
 <meta name="theme-color" content="#1fa35a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kortz Made">
 <meta property="og:url" content="https://kortzmade.com/kalamazoo-web-design.html">
 <meta property="og:title" content="Web Design in Kalamazoo &amp; Portage, MI | Kortz Made">
-<meta property="og:description" content="Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Meet Noah in person at no extra cost.">
+<meta property="og:description" content="Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Local photos and in-person meetings available.">
 <meta property="og:image" content="https://kortzmade.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,7 +36,7 @@
    "@id": "https://kortzmade.com/kalamazoo-web-design.html#page",
    "url": "https://kortzmade.com/kalamazoo-web-design.html",
    "name": "Web Design in Kalamazoo & Portage, MI | Kortz Made",
-   "description": "Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Meet Noah in person at no extra cost.",
+   "description": "Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Local photos and in-person meetings available.",
    "about": {
     "@id": "https://kortzmade.com/#business"
    }
@@ -168,6 +168,14 @@
      "acceptedAnswer": {
       "@type": "Answer",
       "text": "Every site we build is fast, mobile friendly, and set up with the page titles, descriptions, and local business details Google looks for. We can also set up your Google Business Profile, which is what shows you on Google Maps. Nobody can honestly promise a #1 ranking, but a well-built site and a complete profile give you a strong start."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Can you take photos for my website?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. For local businesses, Noah can come to you and take photos of your building and location, portraits of you and your team, product photos, and your work in action, so your site shows your real business. Just ask at your free intro chat."
      }
     },
     {
@@ -687,6 +695,15 @@ header.lake{overflow:visible}
 .kz-photo{max-width:420px;justify-self:center;width:100%}.kz-photo img{width:100%;height:auto;border-radius:24px;box-shadow:var(--shadow);display:block;aspect-ratio:1/1;object-fit:cover}
 .kz-local p{color:var(--muted);margin-top:12px}
 @media (max-width:860px){.kz-photo{max-width:300px}}
+.kz-photos{display:grid;grid-template-columns:.9fr 1.1fr;gap:36px;align-items:center}
+@media (max-width:860px){.kz-photos{grid-template-columns:1fr;gap:24px}}
+.kz-ph-copy{display:grid;gap:10px;justify-items:start}
+.kz-ph-copy .ic{width:48px;height:48px;border-radius:14px;display:grid;place-content:center;background:#22b35e;color:#fff;box-shadow:var(--btn-shadow)}
+.kz-ph-copy h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}.kz-ph-copy p:not(.mono){color:var(--muted)}
+.kz-ph-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:520px){.kz-ph-list{grid-template-columns:1fr}}
+.kz-ph-list li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:4px}
+.kz-ph-list b{font-size:1.02rem}.kz-ph-list span{color:var(--muted);font-size:.92rem}
 .kz-local h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
 </style>
 
@@ -727,7 +744,25 @@ header.lake{overflow:visible}
   </div>
 </section>
 
-<section class="fx-sec pine" id="work">
+
+<section class="fx-sec pine" id="photos">
+  <div class="wrap kz-photos">
+    <div class="kz-ph-copy">
+      <span class="ic"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="13" r="3.5" fill="none" stroke="currentColor" stroke-width="2"/></svg></span>
+      <p class="mono" style="color:var(--pine)">Local photos</p>
+      <h2>Need photos for your site? Noah can take them.</h2>
+      <p>Since we’re close by, Noah can come to you and take the photos your website needs, so it shows your real business instead of stock pictures.</p>
+    </div>
+    <ul class="kz-ph-list">
+      <li><b>Your building and location</b><span>Storefront, signs, and inside your space</span></li>
+      <li><b>Portraits</b><span>You and your team, for your About page</span></li>
+      <li><b>Product photos</b><span>Clean shots of what you sell, ready for your shop</span></li>
+      <li><b>Your work in action</b><span>Projects, before and afters, and behind the scenes</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="fx-sec" id="work">
   <div class="wrap">
     <div class="head"><p class="mono">Recent work</p><h2>Sites built for Michigan small businesses</h2></div>
     <div class="work">
@@ -757,7 +792,7 @@ header.lake{overflow:visible}
   </div>
 </section>
 
-<section class="fx-sec" id="prices">
+<section class="fx-sec pine" id="prices">
   <div class="wrap">
     <div class="head"><p class="mono">Prices</p><h2>What a website costs in Kalamazoo</h2><p>Every site is desktop and mobile friendly and built so customers can find you on Google.</p></div>
     <div class="kz-prices">
@@ -770,7 +805,7 @@ header.lake{overflow:visible}
   </div>
 </section>
 
-<section class="fx-sec pine" id="area">
+<section class="fx-sec" id="area">
   <div class="wrap kz-local">
     <div>
       <p class="mono" style="color:var(--pine)">Where we work</p>
@@ -782,10 +817,10 @@ header.lake{overflow:visible}
   </div>
 </section>
 
-<section class="fx-sec" id="faq">
+<section class="fx-sec pine" id="faq">
   <div class="wrap">
     <div class="head"><p class="mono">Questions</p><h2>Common questions from Kalamazoo businesses</h2></div>
-    <div class="faq"><details class="faq-q"><summary><h3>How much does a website cost in Kalamazoo?</h3></summary><p>Our websites start at $800 for a Starter site of up to 5 pages. The Growth package is $1,500 and includes one business system, like online booking or invoicing. An online store starts at $2,200, and custom builds start at $3,000. Pricing is clear and agreed up front, so there are no surprise bills.</p></details><details class="faq-q"><summary><h3>Can we meet in person?</h3></summary><p>Yes. Noah grew up in Kalamazoo and is happy to meet over coffee at no extra cost anywhere within 45 miles, including Portage, Oshtemo, Texas Township, Battle Creek, Plainwell, Otsego, Paw Paw, and Vicksburg. Video chat and phone work great too.</p></details><details class="faq-q"><summary><h3>How long does it take to build a website?</h3></summary><p>Most sites go from the first chat to launch in about three weeks. Bigger builds, like online stores or custom systems, can take longer, and we give you a timeline before we start.</p></details><details class="faq-q"><summary><h3>Can you help my business show up on Google in Kalamazoo?</h3></summary><p>Every site we build is fast, mobile friendly, and set up with the page titles, descriptions, and local business details Google looks for. We can also set up your Google Business Profile, which is what shows you on Google Maps. Nobody can honestly promise a #1 ranking, but a well-built site and a complete profile give you a strong start.</p></details><details class="faq-q"><summary><h3>Will my website work on phones?</h3></summary><p>Yes. Every site we build is designed for phones, tablets, and computers from day one, and we test it on each before it goes live.</p></details></div>
+    <div class="faq"><details class="faq-q"><summary><h3>How much does a website cost in Kalamazoo?</h3></summary><p>Our websites start at $800 for a Starter site of up to 5 pages. The Growth package is $1,500 and includes one business system, like online booking or invoicing. An online store starts at $2,200, and custom builds start at $3,000. Pricing is clear and agreed up front, so there are no surprise bills.</p></details><details class="faq-q"><summary><h3>Can we meet in person?</h3></summary><p>Yes. Noah grew up in Kalamazoo and is happy to meet over coffee at no extra cost anywhere within 45 miles, including Portage, Oshtemo, Texas Township, Battle Creek, Plainwell, Otsego, Paw Paw, and Vicksburg. Video chat and phone work great too.</p></details><details class="faq-q"><summary><h3>How long does it take to build a website?</h3></summary><p>Most sites go from the first chat to launch in about three weeks. Bigger builds, like online stores or custom systems, can take longer, and we give you a timeline before we start.</p></details><details class="faq-q"><summary><h3>Can you help my business show up on Google in Kalamazoo?</h3></summary><p>Every site we build is fast, mobile friendly, and set up with the page titles, descriptions, and local business details Google looks for. We can also set up your Google Business Profile, which is what shows you on Google Maps. Nobody can honestly promise a #1 ranking, but a well-built site and a complete profile give you a strong start.</p></details><details class="faq-q"><summary><h3>Can you take photos for my website?</h3></summary><p>Yes. For local businesses, Noah can come to you and take photos of your building and location, portraits of you and your team, product photos, and your work in action, so your site shows your real business. Just ask at your free intro chat.</p></details><details class="faq-q"><summary><h3>Will my website work on phones?</h3></summary><p>Yes. Every site we build is designed for phones, tablets, and computers from day one, and we test it on each before it goes live.</p></details></div>
   </div>
 </section>
 
