@@ -394,7 +394,7 @@ section:focus,main [tabindex="-1"]:focus{outline:none}
 .dc-msgs b{color:#f2f3f5;margin-right:6px}
 .dc-msgs li{animation:fxin .35s ease-out}
 @keyframes fxin{from{opacity:0;transform:translateY(6px)}}
-.dc-in{margin:0 10px 10px;background:#383a40;border-radius:8px;padding:7px 10px;color:#949ba4}
+.dc-in{margin:0 10px 10px;background:#5865f2;border-radius:8px;padding:7px 10px;color:#fff;font-weight:700;text-align:center}
 /* live chat */
 .demo-chat{display:flex;flex-direction:column;gap:8px}
 .ch-msg{max-width:80%;padding:8px 12px;border-radius:16px;font-size:.88rem}
@@ -589,15 +589,15 @@ header.lake{overflow:visible}
     <div class="fx-grid">
 
       <article class="fx">
-        <div class="fx-demo" aria-label="Example: Discord community chat">
+        <div class="fx-demo" aria-label="Example: Discord chat">
           <div class="demo-dc">
             <div class="dc-top"># general <small>· 24 online</small></div>
             <ul class="dc-msgs" id="dcMsgs"></ul>
-            <div class="dc-in">Message #general (guest)</div>
+            <div class="dc-in">Join our Discord →</div>
           </div>
         </div>
-        <div class="fx-body"><h3>Discord community chat</h3><p>Your own Discord server right on your site. Visitors can chat as guests, no account needed.</p><p class="fx-for">Great for gaming shops, clubs, churches, creators</p></div>
-        <div class="fx-price">$200</div>
+        <div class="fx-body"><h3>Discord chat</h3><p>Your Discord channel live on your site, plus a join button so visitors can hop into your server.</p><p class="fx-for">Great for gaming shops, clubs, churches, creators</p></div>
+        <div class="fx-price">$150</div>
       </article>
 
       <article class="fx">
@@ -816,7 +816,7 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
   cd(); setInterval(cd,1000);
 
   /* discord chat */
-  var DC=[['Jordan','who’s coming to the tournament saturday?'],['Maya','I’m in! bringing my own deck'],['Sam (guest)','is there a sign-up fee?'],['Kortz Bot','Sign-ups are free, starts at 1 PM'],['Alex','see you all there 🎲'],['Maya','do we need to bring snacks?'],['Jordan','snacks are on the shop this week']], di=0;
+  var DC=[['Jordan','who’s coming to the tournament saturday?'],['Maya','I’m in! bringing my own deck'],['Sam','is there a sign-up fee?'],['Kortz Bot','Sign-ups are free, starts at 1 PM'],['Alex','see you all there 🎲'],['Maya','do we need to bring snacks?'],['Jordan','snacks are on the shop this week']], di=0;
   function dc(){ var ul=$('dcMsgs'), m=DC[di%DC.length]; di++; var li=document.createElement('li'); li.innerHTML='<b>'+m[0]+'</b>'+m[1]; ul.appendChild(li); while(ul.children.length>4) ul.removeChild(ul.firstChild); }
   for(var k=0;k<3;k++) dc(); if(!reduce) setInterval(dc,2600);
 
