@@ -12,14 +12,14 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <script>/* owner edit mode only loads inside the Claude preview, so visitors never wait for it */if(window.claude){document.write('<style id="ed-hold">main{visibility:hidden}</style><link rel="stylesheet" href="editor.css">');setTimeout(function(){var s=document.getElementById("ed-hold");if(s)s.remove()},1500)}</script>
 <link rel="stylesheet" href="chatbot.css">
-<meta name="description" content="Add live features to your small business website: open-now hours, online booking, quote calculators, live chat, Google reviews, scoreboards and more. Try the demos. Clear, upfront pricing.">
+<meta name="description" content="Add live features to your small business website: open-now hours, online booking, quote calculators, live chat, Google reviews, Discord chat and more. Try the demos. Clear, upfront pricing.">
 <link rel="canonical" href="https://kortzmade.com/features.html">
 <meta name="theme-color" content="#1fa35a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kortz Made">
 <meta property="og:url" content="https://kortzmade.com/features.html">
 <meta property="og:title" content="Website Add-ons and Live Features | Kortz Made, Kalamazoo">
-<meta property="og:description" content="Add live features to your small business website: open-now hours, online booking, quote calculators, live chat, Google reviews, scoreboards and more. Try the demos. Clear, upfront pricing.">
+<meta property="og:description" content="Add live features to your small business website: open-now hours, online booking, quote calculators, live chat, Google reviews, Discord chat and more. Try the demos. Clear, upfront pricing.">
 <meta property="og:image" content="https://kortzmade.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -394,7 +394,7 @@ section:focus,main [tabindex="-1"]:focus{outline:none}
 .dc-msgs b{color:#f2f3f5;margin-right:6px}
 .dc-msgs li{animation:fxin .35s ease-out}
 @keyframes fxin{from{opacity:0;transform:translateY(6px)}}
-.dc-in{margin:0 10px 10px;background:#383a40;border-radius:8px;padding:7px 10px;color:#949ba4}
+.dc-in{margin:0 10px 10px;background:#5865f2;border-radius:8px;padding:7px 10px;color:#fff;font-weight:700;text-align:center}
 /* live chat */
 .demo-chat{display:flex;flex-direction:column;gap:8px}
 .ch-msg{max-width:80%;padding:8px 12px;border-radius:16px;font-size:.88rem}
@@ -520,19 +520,6 @@ header.lake{overflow:visible}
       </article>
 
       <article class="fx">
-        <div class="fx-demo" aria-label="Example: live scoreboard">
-          <div class="demo-score">
-            <div class="sc-top"><span class="live">● LIVE</span><span id="scQ">2nd half · 14:32</span></div>
-            <div class="sc-row"><b>Kalamazoo FC</b><span class="pts" id="scA">2</span></div>
-            <div class="sc-row"><b>Portage United</b><span class="pts" id="scB">1</span></div>
-            <small>Your league’s scores update on the site as they’re entered.</small>
-          </div>
-        </div>
-        <div class="fx-body"><h3>Live scoreboard</h3><p>Scores, standings, and schedules that update within seconds of someone entering a score from their phone.</p><p class="fx-for">Great for rec leagues, schools, bowling, sports bars</p></div>
-        <div class="fx-price">$250 <small>+ upkeep</small></div>
-      </article>
-
-      <article class="fx">
         <div class="fx-demo" aria-label="Example: event-day forecast">
           <div class="demo-wx">
             <p class="wx-h">Event-day forecast <small>Kalamazoo</small></p>
@@ -542,31 +529,6 @@ header.lake{overflow:visible}
         </div>
         <div class="fx-body"><h3>Event-day forecast</h3><p>A 7-day National Weather Service forecast so customers can plan their event, with a heads-up when rain is likely.</p><p class="fx-for">Great for party rentals, orchards, golf, outdoor venues</p></div>
         <div class="fx-price">$75</div>
-      </article>
-
-      <article class="fx">
-        <div class="fx-demo" aria-label="Example: live wait time">
-          <div class="demo-wait">
-            <p class="wt-h">Current wait</p>
-            <p class="wt-n"><span id="waitMin">15</span> min</p>
-            <div class="wt-btns"><button type="button" class="mini" data-w="-5">− 5</button><button type="button" class="mini" data-w="5">+ 5</button></div>
-            <small>The owner taps to update it from their phone.</small>
-          </div>
-        </div>
-        <div class="fx-body"><h3>Live wait time</h3><p>Let customers see how busy you are before they drive over.</p><p class="fx-for">Great for barbershops, food trucks, repair shops, urgent care</p></div>
-        <div class="fx-price">$150</div>
-      </article>
-
-      <article class="fx">
-        <div class="fx-demo" aria-label="Example: today's specials board">
-          <div class="demo-menu">
-            <p class="mn-h">Today’s specials <small>updated 10:42 AM</small></p>
-            <ul><li><span>Maple pecan cookies</span><b>$3</b></li><li><span>Pumpkin spice latte</span><b>$5</b></li><li><span>Soup of the day: chili</span><b>$6</b></li></ul>
-            <p class="mn-sold">Sold out: cinnamon rolls</p>
-          </div>
-        </div>
-        <div class="fx-body"><h3>Daily specials board</h3><p>Change today’s specials, prices, or sold-out items from your phone in seconds.</p><p class="fx-for">Great for bakeries, cafés, food trucks, delis</p></div>
-        <div class="fx-price">$150</div>
       </article>
 
       <article class="fx">
@@ -589,15 +551,15 @@ header.lake{overflow:visible}
     <div class="fx-grid">
 
       <article class="fx">
-        <div class="fx-demo" aria-label="Example: Discord community chat">
+        <div class="fx-demo" aria-label="Example: Discord chat">
           <div class="demo-dc">
             <div class="dc-top"># general <small>· 24 online</small></div>
             <ul class="dc-msgs" id="dcMsgs"></ul>
-            <div class="dc-in">Message #general (guest)</div>
+            <div class="dc-in">Join our Discord →</div>
           </div>
         </div>
-        <div class="fx-body"><h3>Discord community chat</h3><p>Your own Discord server right on your site. Visitors can chat as guests, no account needed.</p><p class="fx-for">Great for gaming shops, clubs, churches, creators</p></div>
-        <div class="fx-price">$200</div>
+        <div class="fx-body"><h3>Discord chat</h3><p>Your Discord channel live on your site, plus a join button so visitors can hop into your server.</p><p class="fx-for">Great for gaming shops, clubs, churches, creators</p></div>
+        <div class="fx-price">$150</div>
       </article>
 
       <article class="fx">
@@ -621,7 +583,7 @@ header.lake{overflow:visible}
           </div>
         </div>
         <div class="fx-body"><h3>Online booking</h3><p>Customers pick an open time and get a confirmation. No more phone tag.</p><p class="fx-for">Great for salons, photographers, tutors, services</p></div>
-        <div class="fx-price">$150 <small>included in Standard</small></div>
+        <div class="fx-price">$150</div>
       </article>
     </div>
   </div>
@@ -661,51 +623,6 @@ header.lake{overflow:visible}
       </article>
 
       <article class="fx">
-        <div class="fx-demo" aria-label="Example: fundraising progress">
-          <div class="demo-give">
-            <p class="gv-h">New roof fund</p>
-            <div class="gv-bar"><i id="gvBar"></i></div>
-            <div class="qc-row"><span><b id="gvAmt">$6,420</b> raised</span><span>Goal $10,000</span></div>
-            <button type="button" class="mini" id="gvBtn">Give $25</button>
-          </div>
-        </div>
-        <div class="fx-body"><h3>Fundraising progress bar</h3><p>A live goal tracker that updates as donations come in.</p><p class="fx-for">Great for churches, nonprofits, schools, teams</p></div>
-        <div class="fx-price">$100</div>
-      </article>
-
-      <article class="fx">
-        <div class="fx-demo" aria-label="Example: member accounts">
-          <div class="demo-acct">
-            <div class="ac-out" id="acOut">
-              <p class="ac-h">Members area</p>
-              <div class="ac-fake"><span>Email</span><i></i></div>
-              <div class="ac-fake"><span>Password</span><i></i></div>
-              <button type="button" class="mini ac-go" id="acIn">Sign in (demo)</button>
-            </div>
-            <div class="ac-in" id="acHome" hidden>
-              <p class="ac-h">Welcome back, Jamie</p>
-              <ul><li><span>Order #1042</span><b>Picked up</b></li><li><span>Rewards</span><b>3 of 10 stamps</b></li><li><span>Saved address</span><b>Portage, MI</b></li></ul>
-              <button type="button" class="mini" id="acOutBtn">Sign out</button>
-            </div>
-          </div>
-        </div>
-        <div class="fx-body"><h3>Member accounts</h3><p>Customers create an account with a secure password, then see their orders, rewards, or members-only content. Passwords and reset emails are handled by a trusted login service.</p><p class="fx-for">Great for clubs, gyms, classes, loyalty programs, client portals</p></div>
-        <div class="fx-price">from $400 <small>+ upkeep</small></div>
-      </article>
-
-      <article class="fx">
-        <div class="fx-demo" aria-label="Example: low stock alert">
-          <div class="demo-stock">
-            <div class="st-item"><span>Holiday cookie box</span><b class="st-low">Only 3 left</b></div>
-            <div class="st-item"><span>Gift card</span><b class="st-ok">In stock</b></div>
-            <div class="st-item"><span>Party pack</span><b class="st-out">Sold out</b></div>
-          </div>
-        </div>
-        <div class="fx-body"><h3>Live stock levels</h3><p>Show what’s in stock, what’s almost gone, and what’s sold out, synced with your Shopify or Square store.</p><p class="fx-for">Great for online stores and limited drops</p></div>
-        <div class="fx-price">$100</div>
-      </article>
-
-      <article class="fx">
         <div class="fx-demo" aria-label="Example: livestream">
           <div class="demo-live">
             <div class="lv-screen"><span class="live">● LIVE</span><svg width="34" height="34" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></div>
@@ -727,8 +644,18 @@ header.lake{overflow:visible}
         <div class="fx-body"><h3>Email list signup</h3><p>Collect emails for sales and news, connected to a free email tool like Mailchimp.</p><p class="fx-for">Great for shops, bakeries, artists, events</p></div>
         <div class="fx-price">$75</div>
       </article>
+      <article class="fx">
+        <div class="fx-demo" aria-label="Custom tool">
+          <div class="demo-mail" style="text-align:center">
+            <p class="ml-h">Your idea here</p>
+            <small>A job tracker, a sign-up sheet, or something nobody sells.</small>
+          </div>
+        </div>
+        <div class="fx-body"><h3>Custom tool</h3><p>Something built just for how your business works. Tell us what you need, and we’ll give you a clear, upfront quote.</p><p class="fx-for">Great for any business with a task nobody sells a tool for</p></div>
+        <div class="fx-price">Quoted</div>
+      </article>
     </div>
-    <p class="note">All prices are clear, one-time add-ons to any website package. Live features that rely on outside services, like scoreboards, need a care plan to keep them running. Have an idea that isn’t here? <a href="index.html#contact">Ask us</a> and we’ll give you a clear, upfront quote.</p>
+    <p class="note">All prices are clear, one-time add-ons to any website package. Features that rely on outside services, like Google reviews, need a care plan to keep them running. Have an idea that isn’t here? <a href="index.html#contact">Ask us</a> and we’ll give you a clear, upfront quote.</p>
   </div>
 </section>
 
@@ -792,11 +719,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
     $('hoursList').innerHTML=[1,2,3,4,5,6,0].map(function(k){ var x=HOURS[k]; return '<li'+(k===d.getDay()?' class="today"':'')+'><span>'+DAYS[k]+'</span><span>'+(x?sh(x[0])+'–'+sh(x[1]):'Closed')+'</span></li>'; }).join(''); }
   openNow(); setInterval(openNow,60000);
 
-  /* scoreboard */
-  var sa=2, sb=1, clock=14*60+32;
-  setInterval(function(){ clock=Math.max(0,clock-7); $('scQ').textContent='2nd half · '+Math.floor(clock/60)+':'+String(clock%60).padStart(2,'0');
-    if(Math.random()<.12){ var a=Math.random()<.5, el=$(a?'scA':'scB'); if(a) sa++; else sb++; el.textContent=a?sa:sb; el.classList.add('bump'); setTimeout(function(){ el.classList.remove('bump'); },1800); }
-    if(clock===0){ clock=45*60; sa=0; sb=0; $('scA').textContent=0; $('scB').textContent=0; } },1000);
 
   /* event-day forecast (sample) */
   var WX=[['☀️',58,0],['⛅',55,10],['🌧️',49,70],['⛅',52,20],['☀️',60,0]], pick=4;
@@ -806,8 +728,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
     $('wxDays').innerHTML=h; var pd=new Date(d); pd.setDate(d.getDate()+pick);
     $('wxNote').textContent='Your party on '+pd.toLocaleDateString([], {weekday:'long'})+' looks dry and sunny. Sample forecast shown.'; })();
 
-  /* wait time */
-  document.querySelector('.demo-wait').addEventListener('click',function(e){ var b=e.target.closest('[data-w]'); if(!b) return; var n=Math.max(0,Math.min(90,(+$('waitMin').textContent)+(+b.dataset.w))); $('waitMin').textContent=n; });
 
   /* countdown to next Saturday 10am */
   var target=new Date(); target.setDate(target.getDate()+((6-target.getDay()+7)%7||7)); target.setHours(10,0,0,0);
@@ -816,7 +736,7 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
   cd(); setInterval(cd,1000);
 
   /* discord chat */
-  var DC=[['Jordan','who’s coming to the tournament saturday?'],['Maya','I’m in! bringing my own deck'],['Sam (guest)','is there a sign-up fee?'],['Kortz Bot','Sign-ups are free, starts at 1 PM'],['Alex','see you all there 🎲'],['Maya','do we need to bring snacks?'],['Jordan','snacks are on the shop this week']], di=0;
+  var DC=[['Jordan','who’s coming to the tournament saturday?'],['Maya','I’m in! bringing my own deck'],['Sam','is there a sign-up fee?'],['Kortz Bot','Sign-ups are free, starts at 1 PM'],['Alex','see you all there 🎲'],['Maya','do we need to bring snacks?'],['Jordan','snacks are on the shop this week']], di=0;
   function dc(){ var ul=$('dcMsgs'), m=DC[di%DC.length]; di++; var li=document.createElement('li'); li.innerHTML='<b>'+m[0]+'</b>'+m[1]; ul.appendChild(li); while(ul.children.length>4) ul.removeChild(ul.firstChild); }
   for(var k=0;k<3;k++) dc(); if(!reduce) setInterval(dc,2600);
 
@@ -841,11 +761,6 @@ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd
   function rv(){ $('revQ').textContent=RV[ri%RV.length][0]; $('revW').textContent=RV[ri%RV.length][1]; ri++; }
   rv(); if(!reduce) setInterval(rv,4500);
 
-  /* member accounts (demo only: no real sign-in) */
-  $('acIn').addEventListener('click',function(){ $('acOut').hidden=true; $('acHome').hidden=false; });
-  $('acOutBtn').addEventListener('click',function(){ $('acHome').hidden=true; $('acOut').hidden=false; });
-  /* fundraising */
-  var amt=6420; $('gvBtn').addEventListener('click',function(){ amt=Math.min(10000,amt+25); $('gvAmt').textContent='$'+amt.toLocaleString(); $('gvBar').style.width=(amt/100)+'%'; this.textContent=amt>=10000?'Goal reached!':'Thanks! Give again'; });
 })();
 </script>
 
