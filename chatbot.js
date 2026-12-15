@@ -8,8 +8,8 @@
   var SEND='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ---- markup ---- */
-  var launch=document.createElement('button'); launch.type='button'; launch.className='kc-launch'; launch.setAttribute('aria-expanded','false'); launch.setAttribute('aria-controls','kcPanel');
-  launch.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="kc-l-txt">Message Noah</span><span class="kc-sr">Open chat</span>';
+  var launch=document.createElement('button'); launch.type='button'; launch.className='kc-launch'; launch.setAttribute('aria-expanded','false'); launch.setAttribute('aria-controls','kcPanel'); launch.title='Message Noah';
+  launch.innerHTML='<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3h-6l-4.5 3.6V16H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span class="kc-sr">Message Noah</span>';
   var panel=document.createElement('section'); panel.className='kc-panel'; panel.id='kcPanel'; panel.hidden=true; panel.setAttribute('aria-label','Message Noah at Kortz Made');
   panel.innerHTML='<div class="kc-head"><img src="noah.jpg" alt="" width="38" height="38"><div><b>Noah at Kortz Made</b><span><span class="kc-dot" aria-hidden="true"></span><span class="kc-status">Replies here or by email</span></span></div><button type="button" class="kc-x" aria-label="Close chat">✕</button></div>'+
     '<div class="kc-log" role="log" aria-live="polite"></div>'+
