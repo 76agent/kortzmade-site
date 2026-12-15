@@ -5,6 +5,9 @@
 (function(){
   var SB_URL='https://yxqpkjsjezgqsyupobjb.supabase.co', SB_KEY='sb_publishable_AvpGlCMgolM-dYVXorooVg_zNkhl42n';
   var STORE='kmLiveChat';
+  /* "Book a free call" button beside the chat circle. Paste Noah's public booking page link here;
+     while it's empty the button stays hidden. */
+  var BOOK_URL=window.KM_BOOK_URL||'';
   var SEND='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
   /* ---- markup ---- */
@@ -23,6 +26,10 @@
     '</form>'+
     '<form class="kc-form" hidden><label class="kc-sr" for="kcIn">Type a message</label><input id="kcIn" placeholder="Message Noah…" autocomplete="off" maxlength="2000"><button type="submit" aria-label="Send">'+SEND+'</button></form>';
   document.body.append(launch,panel);
+  var book=null;
+  if(BOOK_URL){ book=document.createElement('a'); book.className='kc-book'; book.href=BOOK_URL; book.target='_blank'; book.rel='noopener';
+    book.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Book a free call</span>';
+    document.body.appendChild(book); }
   var log=panel.querySelector('.kc-log'), start=panel.querySelector('.kc-start'), form=panel.querySelector('.kc-form'), inp=panel.querySelector('#kcIn'), err=panel.querySelector('.kc-err');
   var chat=null, seen={}, lastAt=null, pollT=null, unread=0;
 
@@ -63,9 +70,9 @@
       .catch(function(e2){ el.classList.add('kc-failed'); note(/slow down/.test(e2.message)?'That\'s a lot of messages! Give me a minute to catch up.':'That message didn\'t send. Please try again.'); });
   });
 
-  function open(){ panel.hidden=false; launch.setAttribute('aria-expanded','true'); unread=0; badge(); if(chat) poll();
+  function open(){ panel.hidden=false; if(book) book.hidden=true; launch.setAttribute('aria-expanded','true'); unread=0; badge(); if(chat) poll();
     setTimeout(function(){ (chat?inp:start.querySelector('#kcName')).focus(); },50); }
-  function close(){ panel.hidden=true; launch.setAttribute('aria-expanded','false'); launch.focus(); }
+  function close(){ panel.hidden=true; if(book) book.hidden=false; launch.setAttribute('aria-expanded','false'); launch.focus(); }
   launch.addEventListener('click',function(){ panel.hidden?open():close(); });
   panel.querySelector('.kc-x').addEventListener('click',close);
   document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!panel.hidden) close(); });

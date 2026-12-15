@@ -5,6 +5,14 @@
 .kc-launch:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
 body:has(.owner-dock) .kc-launch{bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 @media (max-width:520px){.kc-launch{width:56px;height:56px}}
+/* "Book a free call" pill, sits left of the chat circle */
+.kc-book{position:fixed;right:calc(max(16px,env(safe-area-inset-right,0px)) + 72px);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 18px 0 14px;border-radius:999px;background:var(--card);color:var(--ink);border:2px solid #22b35e;font:700 .95rem/1 var(--f-body);text-decoration:none;box-shadow:0 10px 24px rgba(14,143,95,.22);white-space:nowrap}
+.kc-book svg{color:#22b35e;flex:none}
+.kc-book:hover{background:#22b35e;color:#fff}.kc-book:hover svg{color:#fff}
+.kc-book:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
+.kc-book[hidden]{display:none}
+body:has(.owner-dock) .kc-book{bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+@media (max-width:520px){.kc-book{right:calc(max(16px,env(safe-area-inset-right,0px)) + 66px);bottom:calc(22px + env(safe-area-inset-bottom,0px));height:46px;padding:0 15px 0 12px;font-size:.9rem}}
 .kc-panel{padding:0;margin:0;position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:71;width:min(370px,calc(100vw - 32px));height:min(560px,calc(100vh - 120px));display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:22px;box-shadow:0 24px 60px rgba(0,0,0,.22);overflow:hidden;font-family:var(--f-body)}
 .kc-panel[hidden]{display:none}
 body:has(.owner-dock) .kc-panel{bottom:calc(142px + env(safe-area-inset-bottom,0px));height:min(560px,calc(100vh - 180px))}
