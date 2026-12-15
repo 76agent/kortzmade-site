@@ -607,6 +607,8 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 .postcard{max-width:520px}
 @media (max-height:640px){.hero{min-height:0}}
 @media (max-width:760px){.hero{min-height:calc(88svh - 72px);padding-block:12px 56px;align-content:center}.hero .lede{font-size:1.1rem}}
+/* Foldables and tablets held upright (wide but taller than wide): don't stretch the hero to the full tall screen */
+@media (min-width:600px) and (max-aspect-ratio:1/1){.hero{min-height:min(calc(100svh - 72px),620px)}}
 .all-card{margin-top:40px;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;padding:24px 28px;border-radius:24px;background:var(--hero-grad);border:1px solid var(--line);box-shadow:var(--shadow)}
 .all-card h3{font-size:1.3rem}.all-card p{color:var(--muted);margin-top:6px;max-width:58ch}
 @media (max-width:640px){.all-card .btn{width:100%;text-align:center}}
