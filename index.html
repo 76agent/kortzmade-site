@@ -917,9 +917,7 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
         <p>I grew up in Kalamazoo and build websites for the kind of businesses I'd shop at myself. I also run a music studio, so design and getting the details right are things I care a lot about.</p>
         <p>I've started several businesses of my own, so I know what it's like to get one off the ground. Helping someone else get theirs going is my favorite part of this work. If you're just starting out, I'll help you figure out what you need, not only build the site. I built my client portal so working together is simple, clear, and stress-free.</p>
       </div>
-      <form id="leadForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="contact">
-        <input type="hidden" name="inquiry" id="c-kind" value="General question">
+      <form id="leadForm" name="contact">
         <div class="form-intro"><h3 id="f-title">Have a question? Email us.</h3><p id="f-sub">Send a quick question and we’ll email you back within one business day.</p></div>
         <p hidden><label>Leave this empty <input name="bot-field" id="bot"></label></p>
         <div class="two">
@@ -943,15 +941,19 @@ html,body{overflow-x:hidden}@supports (overflow:clip){html,body{overflow-x:clip}
 (function(){var q=document.getElementById("c-question");if(!q)return;
   var ex=["Can you add online booking to my current website?","How long does it take to build a website?","Do I need to buy my own domain name?","Can you set up online payments and invoices for me?","Will my website work on phones?","Can I update my website myself after it’s done?","Do you help with Google Business Profiles?"],i=0;
   setInterval(function(){if(q.closest("fieldset").hidden||q.value||document.activeElement===q)return;i=(i+1)%ex.length;q.placeholder="e.g. "+ex[i];},3200);})();
+/* question form: saved as a Website chat in the portal (Noah gets an email + phone alert, and his reply is emailed back) */
 document.getElementById("leadForm").addEventListener("submit",async e=>{
   e.preventDefault();
-  const ok=document.getElementById("ok");
+  const f=e.target,ok=document.getElementById("ok"),btn=document.getElementById("f-send");
+  if(document.getElementById("bot").value){ok.textContent="Thanks! We'll email you an answer within one business day.";ok.hidden=false;return;}
+  btn.disabled=true;ok.hidden=true;
   try{
-    const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(e.target)).toString()});
+    const r=await fetch("https://yxqpkjsjezgqsyupobjb.supabase.co/rest/v1/rpc/site_chat_start",{method:"POST",headers:{"apikey":"sb_publishable_AvpGlCMgolM-dYVXorooVg_zNkhl42n","Authorization":"Bearer sb_publishable_AvpGlCMgolM-dYVXorooVg_zNkhl42n","Content-Type":"application/json"},
+      body:JSON.stringify({p_name:f.elements.name.value,p_contact:f.elements.email.value,p_contact_type:"email",p_body:f.elements.question.value,p_page:location.pathname+" (question form)"})});
     if(!r.ok) throw 0;
-    ok.textContent="Thanks! We'll email you an answer within one business day.";e.target.reset();
-  }catch(_){ok.textContent="This preview can't send messages yet. Once the site is live, this goes straight to our inbox.";}
-  ok.hidden=false;
+    ok.textContent="Thanks! We'll email you an answer within one business day.";f.reset();
+  }catch(_){ok.textContent="Sorry, that didn't send. Please try again, or email info@kortzmade.com.";}
+  btn.disabled=false;ok.hidden=false;
 });
 </script>
 <script>
