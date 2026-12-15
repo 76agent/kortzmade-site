@@ -13,14 +13,14 @@
 <script>/* owner edit mode only loads inside the Claude preview, so visitors never wait for it */if(window.claude){document.write('<style id="ed-hold">main{visibility:hidden}</style><link rel="stylesheet" href="editor.css">');setTimeout(function(){var s=document.getElementById("ed-hold");if(s)s.remove()},1500)}</script>
 <link rel="stylesheet" href="chatbot.css">
 
-<meta name="description" content="Custom business systems for small businesses in Kalamazoo and Southwest Michigan: online booking, payments and invoicing, rental reservations, route planning, and client portals.">
+<meta name="description" content="Custom business systems for small businesses in Kalamazoo and Southwest Michigan: online booking, payments and invoicing, customer follow-up, and online ordering.">
 <link rel="canonical" href="https://kortzmade.com/business-systems.html">
 <meta name="theme-color" content="#1fa35a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kortz Made">
 <meta property="og:url" content="https://kortzmade.com/business-systems.html">
 <meta property="og:title" content="Business Systems and Custom Software in Kalamazoo | Kortz Made">
-<meta property="og:description" content="Custom business systems for small businesses in Kalamazoo and Southwest Michigan: online booking, payments and invoicing, rental reservations, route planning, and client portals.">
+<meta property="og:description" content="Custom business systems for small businesses in Kalamazoo and Southwest Michigan: online booking, payments and invoicing, customer follow-up, and online ordering.">
 <meta property="og:image" content="https://kortzmade.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,7 +36,7 @@
    "@id": "https://kortzmade.com/business-systems.html#service",
    "name": "Custom business systems",
    "serviceType": "Custom business software and automation",
-   "description": "Custom business systems for small businesses in Kalamazoo and Southwest Michigan: online booking, payments and invoicing, rental reservations, route planning, and client portals.",
+   "description": "Custom business systems for small businesses in Kalamazoo and Southwest Michigan: online booking, payments and invoicing, customer follow-up, and online ordering.",
    "provider": {
     "@id": "https://kortzmade.com/#business"
    },
@@ -55,7 +55,7 @@
     "@type": "Offer",
     "price": "150",
     "priceCurrency": "USD",
-    "description": "Online booking or an instant quote calculator can be added to any website for $150. Custom builds start at $3,000."
+    "description": "Online booking or an instant quote calculator can be added to any website for $150. Custom tools are quoted."
    }
   },
   {
@@ -507,6 +507,7 @@ header.lake{overflow:visible}
 .sys-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 @media (max-width:980px){.sys-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:640px){.sys-grid{grid-template-columns:1fr;gap:14px}}
+.sys-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.sys-else{grid-column:1/-1}@media (max-width:640px){.sys-grid{grid-template-columns:1fr}}
 .sys{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:var(--shadow);display:grid;gap:10px;align-content:start}
 .sys-ic{width:48px;height:48px;border-radius:14px;display:grid;place-content:center;background:#22b35e;color:#fff;box-shadow:var(--btn-shadow)}
 .sys h3{font-size:1.15rem}
@@ -559,12 +560,9 @@ header.lake{overflow:visible}
     <div class="sys-grid">
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span><h3>Online booking and scheduling</h3><p>Customers pick an open time on your website and get a confirmation and reminders. Your calendar stays in sync, so there are no double bookings or phone tag.</p></article>
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Payments and invoicing</h3><p>Take deposits and payments online, send professional invoices, and get paid faster with Square or Stripe.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 7v10l9 4 9-4V7M12 11v10"/></svg></span><h3>Rental and reservation systems</h3><p>Customers choose dates, see what’s available, sign the rental agreement, and pay a deposit online. Great for party rentals, equipment, and event gear.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><h3>Route planning</h3><p>Paste in the day’s stops and get the fastest order, then open the whole route in Google Maps. Built for delivery drivers, cleaners, and service crews.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M3 9h18M8 14h3"/></svg></span><h3>Client portals</h3><p>Give your customers one login for messages, files, invoices, and progress updates. We run our own business on one, so we know what makes them easy to use.</p></article>
         <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v10H8l-4 4z"/><path d="M8 10h8M8 13h5"/></svg></span><h3>Customer follow-up</h3><p>Every lead lands in one place, with automatic thank-you emails, reminders, and review requests so nobody gets forgotten.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/></svg></span><h3>Online ordering and stock</h3><p>Orders come in online with instant notifications, and your stock stays in sync with Square or Shopify.</p></article>
-        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13 6l-2 12"/></svg></span><h3>Custom programs</h3><p>Need a job tracker, a simple dashboard, or something nobody sells? We build tools around how you already work, not the other way around.</p></article>
+        <article class="sys"><span class="sys-ic" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4z"/><path d="M3 12l9 4 9-4"/></svg></span><h3>Online ordering</h3><p>Orders come in online with instant notifications, using tools like Square or Shopify.</p></article>
+        <article class="sys sys-else"><h3>Something else?</h3><p>Have a task you’d like off your plate? Ask us about a custom tool, and we’ll give you a clear, upfront quote.</p></article>
     </div>
   </div>
 </section>
@@ -573,7 +571,7 @@ header.lake{overflow:visible}
   <div class="wrap">
     <div class="head"><p class="mono">Why it helps</p><h2>Less busywork, fewer missed customers</h2></div>
     <div class="bs-duo">
-      <div class="bs-card"><h3>Who it’s for</h3><ul class="bs-list"><li>Service businesses that book appointments, like salons, tutors, cleaners, and repair shops</li><li>Shops, bakeries, and food trucks that take orders</li><li>Rental and event businesses that juggle dates and deposits</li><li>Trades and crews that drive a route every day</li><li>Anyone still running their business out of texts, sticky notes, and spreadsheets</li></ul></div>
+      <div class="bs-card"><h3>Who it’s for</h3><ul class="bs-list"><li>Service businesses that book appointments, like salons, tutors, cleaners, and repair shops</li><li>Shops, bakeries, and food trucks that take orders</li><li>Anyone still running their business out of texts, sticky notes, and spreadsheets</li></ul></div>
       <div class="bs-card"><h3>What you get</h3><ul class="bs-list"><li>Fewer phone calls and back-and-forth messages</li><li>Payments and deposits collected up front</li><li>Customers who get reminders and show up</li><li>Everything in one place you can check from your phone</li><li>A local person to call when you need a change</li></ul></div>
     </div>
   </div>
@@ -584,7 +582,7 @@ header.lake{overflow:visible}
     <div class="head"><p class="mono">Pricing</p><h2>Clear, upfront pricing</h2></div>
     <div class="bs-duo">
       <div class="bs-card"><p class="mono">Add to any website</p><p class="bs-price">$150 <small>each</small></p><p>Online booking or an instant quote calculator, added to a new website or the one you already have.</p><a href="features.html">See all website add-ons</a></div>
-      <div class="bs-card"><p class="mono">Custom build</p><p class="bs-price">from $3,000 <small>quoted</small></p><p>Rental systems, client portals, member areas, or several systems working together. We give you a clear, upfront quote after our first chat.</p><a href="index.html#contact">Tell us what you need</a></div>
+      <div class="bs-card"><p class="mono">Custom tool</p><p class="bs-price">Quoted</p><p>Something built just for how your business works. We give you a clear, upfront quote after our first chat.</p><a href="index.html#contact">Tell us what you need</a></div>
     </div>
   </div>
 </section>
