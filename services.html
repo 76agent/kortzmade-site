@@ -55,15 +55,6 @@
     },
     {
      "@type": "Offer",
-     "name": "Growth website",
-     "price": "1500",
-     "priceCurrency": "USD",
-     "seller": {
-      "@id": "https://kortzmade.com/#business"
-     }
-    },
-    {
-     "@type": "Offer",
      "name": "Online store",
      "price": "2200",
      "priceCurrency": "USD",
@@ -341,7 +332,7 @@ section:focus,main [tabindex="-1"]:focus{outline:none}
 @media (max-width:700px){.chat-card{flex-direction:column;text-align:center;padding:24px 20px}.chat-copy p{margin-inline:auto}}
 .sub-h{font-size:clamp(1.3rem,2.6vw,1.6rem);margin-top:56px}
 .sub-p{color:var(--muted);margin:6px 0 20px}
-.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;max-width:760px;margin-inline:auto}
 @media (max-width:900px){.plans{grid-template-columns:1fr}}
 .plan{border:1px solid var(--line);border-radius:22px;padding:22px 24px;background:var(--card);display:grid;gap:10px;align-content:start}
 .plan .mono{color:var(--pine)}
@@ -559,8 +550,8 @@ header.lake{overflow:visible}
 .xcols{columns:2 320px;column-gap:40px}
 .xcols li{break-inside:avoid}
 .xcols li:first-child{border-top:1px dashed var(--line)}
-.pk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
-@media (max-width:1100px){.pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.pk-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.pkg-note{text-align:center;margin-top:16px;max-width:760px;margin-inline:auto;color:var(--muted);font-size:.95rem}.pkg-note a{color:var(--pine);font-weight:700}
 @media (max-width:640px){.pk-grid,.plans{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 14px;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch}.pk-grid>*,.plans>*{scroll-snap-align:start}.swipe-hint{display:block!important}}
 .swipe-hint{display:none;font-size:.84rem;color:var(--muted);margin:-4px 0 10px}
 @media (max-width:640px){.sv-list{grid-template-columns:1fr 1fr;gap:10px}.sv-item{padding:14px;border-radius:16px}.sv-item h3{font-size:.95rem}.sv-item p{font-size:.84rem}main section.fx-sec{padding-block:44px}}
@@ -604,7 +595,7 @@ header.lake{overflow:visible}
 <section class="fx-sec" id="websites">
   <div class="wrap">
     <div class="head"><p class="mono">Websites</p><h2>Website packages</h2><p>Pick a starting point, and we’ll adjust it to fit your business at our first chat. Every site is desktop and mobile friendly.</p></div>
-    <p class="swipe-hint">Swipe to see all 5 packages →</p>
+    <p class="swipe-hint">Swipe to see all 3 packages →</p>
     <div class="pk-grid">
       <div class="pkg"><p class="mono">One page</p>
           <p class="price">$500 <small>starting at</small></p><a class="btn fp-cta" href="https://calendar.app.google/Ygk69H8exapiP3X17" target="_blank" rel="noopener">Book a free call</a>
@@ -612,16 +603,11 @@ header.lake{overflow:visible}
       <div class="pkg"><p class="mono">Starter</p>
           <p class="price">$800 <small>starting at</small></p><a class="btn fp-cta" href="https://calendar.app.google/Ygk69H8exapiP3X17" target="_blank" rel="noopener">Book a free call</a>
           <ul><li>Up to 5 pages</li><li>Contact form</li><li>Desktop and mobile friendly design</li><li>Built so customers can find you on Google</li><li>Two rounds of changes</li></ul></div>
-      <div class="pkg"><p class="mono">Growth</p>
-          <p class="price">$1,500 <small>starting at</small></p><a class="btn fp-cta" href="https://calendar.app.google/Ygk69H8exapiP3X17" target="_blank" rel="noopener">Book a free call</a>
-          <ul><li>Everything in Starter</li><li>Up to 10 pages</li><li>One business system included: online booking, a quote form, or invoicing</li><li>Google Business Profile setup</li></ul></div>
       <div class="pkg"><p class="mono">Online store</p>
           <p class="price">$2,200 <small>starting at</small></p><a class="btn fp-cta" href="https://calendar.app.google/Ygk69H8exapiP3X17" target="_blank" rel="noopener">Book a free call</a>
-          <ul><li>Everything in Growth</li><li>Shop with secure checkout that you own</li><li>Up to 25 products added from your photos</li><li>Pickup, delivery, or shipping options</li><li>We show you how to add products yourself</li></ul></div>
-      <div class="pkg"><p class="mono">Custom build</p>
-          <p class="price">from $3,000 <small>quoted</small></p><a class="btn fp-cta" href="index.html#contact">Tell us what you need</a>
-          <ul><li>Member logins and members-only areas</li><li>Custom portals and tools built around how you work</li><li>Several business systems working together</li><li>Needs the Standard or Store care plan to stay secure</li></ul></div>
+          <ul><li>Everything in Starter</li><li>Shop with secure checkout that you own</li><li>Up to 25 products added from your photos</li><li>Pickup, delivery, or shipping options</li><li>We show you how to add products yourself</li><li>Google Business Profile setup</li></ul></div>
     </div>
+    <p class="pkg-note">Want online booking? Add it to any package for $150. Need something bigger, like several systems working together? Custom builds start at $3,000, with a clear quote after a <a href="https://calendar.app.google/Ygk69H8exapiP3X17" target="_blank" rel="noopener">free call</a>.</p>
   </div>
 </section>
 
@@ -629,18 +615,17 @@ header.lake{overflow:visible}
   <div class="wrap">
     <div class="head"><p class="mono">After launch</p><h2>Monthly care plans</h2></div>
       <p class="sub-p">We keep your site updated, secure, and fresh so you can focus on your business. A small edit is a quick change like new text, a new image, new hours, or a price update. Extra edits are $25 each.</p>
-      <p class="swipe-hint">Swipe to see all 3 plans →</p>
+      <p class="swipe-hint">Swipe to see both plans →</p>
       <div class="plans">
-        <div class="plan"><p class="mono">Basic</p><p class="price">$40 <small>/ month</small></p><ul><li>Updates, security, and backups</li><li>Monthly check that everything works</li><li>Up to 2 small edits each month</li></ul></div>
-        <div class="plan"><p class="mono">Standard</p><p class="price">$75 <small>/ month</small></p><ul><li>Everything in Basic</li><li>Up to 5 small edits each month</li></ul></div>
-        <div class="plan"><p class="mono">Store</p><p class="price">$125 <small>/ month</small></p><ul><li>Everything in Standard</li><li>Up to 10 small edits or product updates each month</li></ul></div>
+        <div class="plan"><p class="mono">Care</p><p class="price">$50 <small>/ month</small></p><ul><li>Updates, security, and backups</li><li>Monthly check that everything works</li><li>Up to 3 small edits each month</li></ul></div>
+        <div class="plan"><p class="mono">Store care</p><p class="price">$100 <small>/ month</small></p><ul><li>Everything in Care</li><li>Up to 10 small edits or product updates each month</li><li>Made for online stores</li></ul></div>
       </div>
   </div>
 </section>
 
 <section class="fx-sec" id="systems-list">
   <div class="wrap">
-    <div class="head"><p class="mono">Business systems</p><h2>Tools that run your business for you</h2><p>The Growth package includes one system. Bigger or combined systems are quoted as a custom build, from $3,000.</p></div>
+    <div class="head"><p class="mono">Business systems</p><h2>Tools that run your business for you</h2><p>Online booking and an instant quote calculator can be added to any website for $150 each. Bigger or combined systems are quoted as a custom build, from $3,000.</p></div>
     <div class="sv-list">
         <div class="sv-item"><h3>Online booking and scheduling</h3><p>Customers book open times online and get reminders.</p></div>
         <div class="sv-item"><h3>Payments and invoicing</h3><p>Deposits, payments, and invoices with Square or Stripe.</p></div>
@@ -664,9 +649,7 @@ header.lake{overflow:visible}
             <li><span>Website refresh <small>a new look for the site you already have</small></span><b>from $500</b></li>
             <li><span>Extra page</span><b>$100</b></li>
             <li><span>Custom form <small>quotes, multi-step, file uploads</small></span><b>$75–$150</b></li>
-            <li><span>Custom features <small>member areas, special tools, and more</small></span><b>upfront quote <small>+ upkeep</small></b></li>
             <li><span>Google Business Profile <small>setup, or $30/month to keep it updated</small></span><b>$100</b></li>
-            <li><span>Google Ads <small>setup, then $100+/month to manage. You pay Google directly.</small></span><b>from $200 <span class="soon">Coming soon</span></b></li>
           </ul></div>
         <div class="xgroup xwide"><div class="xg-top"><p class="mono">Add-ons</p><a class="xg-demo" href="features.html"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" fill="currentColor"/></svg>Try the live demos</a></div>
           <ul class="xlist xcols">
@@ -679,7 +662,7 @@ header.lake{overflow:visible}
             <li><span>Live chat box <small>customers message you right from your site</small></span><b>$100</b></li>
             <li><span>Fundraising progress bar <small>a live goal tracker for donations</small></span><b>$100</b></li>
             <li><span>Live stock levels <small>synced with your Shopify or Square store</small></span><b>$100</b></li>
-            <li><span>Online booking <small>customers pick an open time, no double bookings</small></span><b>$150 <small>or included in Growth</small></b></li>
+            <li><span>Online booking <small>customers pick an open time, no double bookings</small></span><b>$150</b></li>
             <li><span>Instant quote calculator <small>visitors see a price range right away</small></span><b>$150</b></li>
             <li><span>Live wait time <small>update it from your phone</small></span><b>$150</b></li>
             <li><span>Daily specials board <small>change specials and sold-out items from your phone</small></span><b>$150</b></li>
@@ -688,7 +671,7 @@ header.lake{overflow:visible}
             <li><span>Member accounts <small>customer logins with secure passwords and a members-only area</small></span><b>from $400 <small>+ upkeep</small></b></li>
           </ul></div>
       </div>
-    <p class="note">We work with businesses anywhere over video chat and phone. If you’re local, we’re happy to meet in person at no extra cost anywhere within 45 miles of Kalamazoo, which covers most of Southwest Michigan, including Portage, Battle Creek, Plainwell, Otsego, Paw Paw, Vicksburg, Allegan, Three Rivers, and South Haven. Beyond that, travel is $0.70 per mile round trip, and trips that need an overnight stay are quoted up front. Custom features need ongoing upkeep to stay secure and running, so they require the Standard or Store care plan, and any outside service fees are passed along at cost. A 50% deposit gets your project started, and the rest is due when your site goes live. Every project includes two rounds of changes. Bigger work outside a care plan is $50 an hour, quoted up front.</p>
+    <p class="note">We work with businesses anywhere over video chat and phone, and we’re happy to meet in person at no extra cost within 45 miles of Kalamazoo. Custom features need ongoing upkeep to stay secure and running, so they require a care plan, and any outside service fees are passed along at cost. A 50% deposit gets your project started, and the rest is due when your site goes live. Every project includes two rounds of changes. Bigger work outside a care plan is $50 an hour, quoted up front.</p>
   </div>
 </section>
 
