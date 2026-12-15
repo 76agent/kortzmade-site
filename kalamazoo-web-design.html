@@ -704,6 +704,12 @@ header.lake{overflow:visible}
 @media (max-width:520px){.kz-ph-list{grid-template-columns:1fr}}
 .kz-ph-list li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:4px}
 .kz-ph-list b{font-size:1.02rem}.kz-ph-list span{color:var(--muted);font-size:.92rem}
+.kz-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+@media (max-width:860px){.kz-gallery{grid-template-columns:1fr 1fr;gap:10px}}
+.kz-gallery figure{margin:0;display:grid;gap:6px}
+.kz-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:var(--shadow);background:var(--band)}
+.kz-gallery figcaption{font-size:.8rem;font-weight:700;color:var(--soil)}
+.kz-gal-note{grid-column:1/-1;color:var(--muted);font-size:.88rem;margin-top:-14px}
 .kz-local h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
 </style>
 
@@ -759,6 +765,8 @@ header.lake{overflow:visible}
       <li><b>Product photos</b><span>Clean shots of what you sell, ready for your shop</span></li>
       <li><b>Your work in action</b><span>Projects, before and afters, and behind the scenes</span></li>
     </ul>
+    <div class="kz-gallery" aria-label="Photos Noah took for local businesses"><figure><img src="photos/ftl-photo-1.webp" alt="FTL Studios control room with ADAM Audio monitors, keyboard and Logic Pro session" width="800" height="600" loading="lazy"><figcaption>FTL Studios</figcaption></figure><figure><img src="photos/ftl-photo-3.webp" alt="Neumann TLM 102 microphone in a shock mount" width="800" height="600" loading="lazy"><figcaption>FTL Studios</figcaption></figure><figure><img src="photos/ootd-1.webp" alt="Out Of The Drawer Percussion sketch logo card on a workbench with drum hardware and tools" width="800" height="600" loading="lazy"><figcaption>Out Of The Drawer Percussion</figcaption></figure><figure><img src="photos/shalom-1-w.webp" alt="SHALOM Pure Michigan Maple Syrup in a quart jar" width="800" height="600" loading="lazy"><figcaption>SHALOM</figcaption></figure><figure><img src="photos/bihny-1.webp" alt="Glass mushroom sculpture with driftwood and moss on a gallery pedestal" width="800" height="600" loading="lazy"><figcaption>Studio Bihny</figcaption></figure><figure><img src="photos/nuggy-1.webp" alt="Nuggy Buddy nugget wearing googly-eye glasses on a red background" width="800" height="600" loading="lazy"><figcaption>Nuggy Buddy</figcaption></figure><figure><img src="photos/ahh-1.webp" alt="Tropical palm-tree inflatable water slide set up on a lawn" width="800" height="600" loading="lazy"><figcaption>Ahhsome Party Rentals</figcaption></figure><figure><img src="photos/ahh-speaker-front.webp" alt="Harbinger PA speaker on a stand, front view" width="800" height="600" loading="lazy"><figcaption>Ahhsome Party Rentals</figcaption></figure></div>
+    <p class="kz-gal-note">Photos Noah took for small businesses he’s worked with.</p>
   </div>
 </section>
 
