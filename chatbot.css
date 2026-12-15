@@ -1,5 +1,5 @@
 /* Kortz Made chat helper (visitor-facing) */
-.kc-launch{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border:0;border-radius:50%;padding:0;background:var(--btn-grad);color:#fff;font:700 .95rem/1 var(--f-body);box-shadow:var(--btn-shadow);cursor:pointer}
+.kc-launch{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:70;display:inline-flex;align-items:center;justify-content:center;width:60px;height:60px;border:0;border-radius:50%;padding:0;background:#22b35e;color:#fff;font:700 .95rem/1 var(--f-body);box-shadow:var(--btn-shadow);cursor:pointer}
 .kc-launch svg{flex:none}
 .kc-launch:hover{filter:brightness(1.08)}
 .kc-launch:focus-visible{outline:3px solid var(--pine);outline-offset:3px}
