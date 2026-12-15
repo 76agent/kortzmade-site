@@ -13,14 +13,14 @@
 <script>/* owner edit mode only loads inside the Claude preview, so visitors never wait for it */if(window.claude){document.write('<style id="ed-hold">main{visibility:hidden}</style><link rel="stylesheet" href="editor.css">');setTimeout(function(){var s=document.getElementById("ed-hold");if(s)s.remove()},1500)}</script>
 <link rel="stylesheet" href="chatbot.css">
 
-<meta name="description" content="Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Local photos and in-person meetings available.">
+<meta name="description" content="Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $500, with clear, upfront pricing. Local photos and in-person meetings available.">
 <link rel="canonical" href="https://kortzmade.com/kalamazoo-web-design.html">
 <meta name="theme-color" content="#1fa35a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kortz Made">
 <meta property="og:url" content="https://kortzmade.com/kalamazoo-web-design.html">
 <meta property="og:title" content="Web Design in Kalamazoo &amp; Portage, MI | Kortz Made">
-<meta property="og:description" content="Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Local photos and in-person meetings available.">
+<meta property="og:description" content="Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $500, with clear, upfront pricing. Local photos and in-person meetings available.">
 <meta property="og:image" content="https://kortzmade.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -36,7 +36,7 @@
    "@id": "https://kortzmade.com/kalamazoo-web-design.html#page",
    "url": "https://kortzmade.com/kalamazoo-web-design.html",
    "name": "Web Design in Kalamazoo & Portage, MI | Kortz Made",
-   "description": "Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $800, with clear, upfront pricing. Local photos and in-person meetings available.",
+   "description": "Local web design for small businesses in Kalamazoo, Portage, and Southwest Michigan. Desktop and mobile friendly websites from $500, with clear, upfront pricing. Local photos and in-person meetings available.",
    "about": {
     "@id": "https://kortzmade.com/#business"
    }
@@ -48,7 +48,7 @@
    "url": "https://kortzmade.com/",
    "image": "https://kortzmade.com/og-image.jpg",
    "email": "info@kortzmade.com",
-   "priceRange": "$800 - $3,000+",
+   "priceRange": "$500 - $3,000+",
    "founder": {
     "@type": "Person",
     "name": "Noah"
@@ -143,7 +143,7 @@
      "name": "How much does a website cost in Kalamazoo?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Our websites start at $800 for a Starter site of up to 5 pages. The Growth package is $1,500 and includes one business system, like online booking or invoicing. An online store starts at $2,200, and custom builds start at $3,000. Pricing is clear and agreed up front, so there are no surprise bills."
+      "text": "Our websites start at $500 for a one-page site, and $800 for a Starter site of up to 5 pages. The Growth package is $1,500 and includes one business system, like online booking or invoicing. An online store starts at $2,200, and custom builds start at $3,000. Pricing is clear and agreed up front, so there are no surprise bills."
      }
     },
     {
@@ -191,9 +191,9 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap">
+     "position": 2,
+     "name": "Services and prices",
+     "item": "https://kortzmade.com/services.html"
 <style>
 /* Haze layout, Orange + Green colors below: soft lilac-to-blue-to-pink gradient hero, violet-to-blue gradient buttons, deep plum ink */
 :root{
@@ -676,12 +676,14 @@ header.lake{overflow:visible}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .kz-hero .eyebrow{background:rgba(255,255,255,.08)}}:root[data-theme="dark"] .kz-hero .eyebrow{background:rgba(255,255,255,.08)}
 .kz-hero .eyebrow svg{color:#e8601c}
 .kz-why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-@media (max-width:860px){.kz-why{grid-template-columns:1fr}}
+@media (max-width:860px){.kz-why{grid-template-columns:1fr;gap:10px}.kz-card{display:grid;grid-template-columns:40px 1fr;column-gap:14px;row-gap:2px;padding:16px}.kz-card .ic{grid-row:span 2;width:40px;height:40px}.kz-card h3{font-size:1.02rem;align-self:center}.kz-card p{font-size:.88rem}}
+@media (max-width:640px){main section.fx-sec{padding-block:44px}}
 .kz-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:var(--shadow);display:grid;gap:8px;align-content:start}
 .kz-card .ic{width:44px;height:44px;border-radius:13px;display:grid;place-content:center;background:#22b35e;color:#fff;box-shadow:var(--btn-shadow)}
 .kz-card h3{font-size:1.15rem}.kz-card p{color:var(--muted);font-size:.95rem}
-.kz-prices{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-@media (max-width:900px){.kz-prices{grid-template-columns:1fr 1fr}}
+.kz-prices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+@media (max-width:1000px){.kz-prices{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.kz-prices{grid-template-columns:1fr 1fr;gap:10px}.kz-price{padding:14px}.kz-price b{font-size:1.2rem}.kz-price b small{display:block;margin-left:0}.kz-price p{font-size:.84rem}}
 .kz-price{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:4px}
 .kz-price .mono{color:var(--pine)}
 .kz-price b{font-family:var(--f-display);font-size:1.45rem;line-height:1.2}
@@ -701,13 +703,17 @@ header.lake{overflow:visible}
 .kz-ph-copy .ic{width:48px;height:48px;border-radius:14px;display:grid;place-content:center;background:#22b35e;color:#fff;box-shadow:var(--btn-shadow)}
 .kz-ph-copy h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}.kz-ph-copy p:not(.mono){color:var(--muted)}
 .kz-ph-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media (max-width:520px){.kz-ph-list{grid-template-columns:1fr}}
+@media (max-width:520px){.kz-ph-list{gap:10px}.kz-ph-list li{padding:14px}.kz-ph-list b{font-size:.95rem}.kz-ph-list span{font-size:.84rem}}
 .kz-ph-list li{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;display:grid;gap:4px}
 .kz-ph-list b{font-size:1.02rem}.kz-ph-list span{color:var(--muted);font-size:.92rem}
-.kz-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:8px}
+.kz-gallery{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:8px}
 @media (max-width:860px){.kz-gallery{grid-template-columns:1fr 1fr;gap:10px}}
-.kz-gallery figure{margin:0;display:grid;gap:6px}
-.kz-gallery img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:16px;box-shadow:var(--shadow);background:var(--band)}
+.kz-gallery figure{margin:0;display:grid;gap:6px;align-content:start}
+.kz-gallery .cl{display:grid;gap:4px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);background:var(--card)}
+.kz-gallery .cl img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.kz-gallery .cl2{grid-template-columns:1fr 1fr}
+.kz-gallery .cl3{grid-template-columns:1.6fr 1fr;grid-template-rows:1fr 1fr}
+.kz-gallery .cl3 img:first-child{grid-row:1/3}
 .kz-gallery figcaption{font-size:.8rem;font-weight:700;color:var(--soil)}
 .kz-gal-note{grid-column:1/-1;color:var(--muted);font-size:.88rem;margin-top:-14px}
 .kz-local h2{font-size:clamp(1.6rem,3.4vw,2.3rem)}
@@ -765,7 +771,7 @@ header.lake{overflow:visible}
       <li><b>Product photos</b><span>Clean shots of what you sell, ready for your shop</span></li>
       <li><b>Your work in action</b><span>Projects, before and afters, and behind the scenes</span></li>
     </ul>
-    <div class="kz-gallery" aria-label="Photos Noah took for local businesses"><figure><img src="photos/ftl-photo-1.webp" alt="FTL Studios control room with ADAM Audio monitors, keyboard and Logic Pro session" width="800" height="600" loading="lazy"><figcaption>FTL Studios</figcaption></figure><figure><img src="photos/ftl-photo-3.webp" alt="Neumann TLM 102 microphone in a shock mount" width="800" height="600" loading="lazy"><figcaption>FTL Studios</figcaption></figure><figure><img src="photos/ootd-1.webp" alt="Out Of The Drawer Percussion sketch logo card on a workbench with drum hardware and tools" width="800" height="600" loading="lazy"><figcaption>Out Of The Drawer Percussion</figcaption></figure><figure><img src="photos/shalom-1-w.webp" alt="SHALOM Pure Michigan Maple Syrup in a quart jar" width="800" height="600" loading="lazy"><figcaption>SHALOM</figcaption></figure><figure><img src="photos/bihny-1.webp" alt="Glass mushroom sculpture with driftwood and moss on a gallery pedestal" width="800" height="600" loading="lazy"><figcaption>Studio Bihny</figcaption></figure><figure><img src="photos/nuggy-1.webp" alt="Nuggy Buddy nugget wearing googly-eye glasses on a red background" width="800" height="600" loading="lazy"><figcaption>Nuggy Buddy</figcaption></figure><figure><img src="photos/ahh-1.webp" alt="Tropical palm-tree inflatable water slide set up on a lawn" width="800" height="600" loading="lazy"><figcaption>Ahhsome Party Rentals</figcaption></figure><figure><img src="photos/ahh-speaker-front.webp" alt="Harbinger PA speaker on a stand, front view" width="800" height="600" loading="lazy"><figcaption>Ahhsome Party Rentals</figcaption></figure></div>
+    <div class="kz-gallery" aria-label="Photos Noah took for local businesses"><figure><div class="cl cl3"><img src="photos/ftl-photo-1.webp" alt="FTL Studios control room with ADAM Audio monitors, keyboard and Logic Pro session" loading="lazy"><img src="photos/ftl-photo-2.webp" alt="ADAM Audio studio monitor on IsoAcoustics stands" loading="lazy"><img src="photos/ftl-photo-3.webp" alt="Neumann TLM 102 microphone in a shock mount" loading="lazy"></div><figcaption>FTL Studios</figcaption></figure><figure><div class="cl cl3"><img src="photos/shalom-1-w.webp" alt="SHALOM Pure Michigan Maple Syrup in a quart jar" loading="lazy"><img src="photos/shalom-2-w.webp" alt="What is in Your Hand? A Journey Toward SHALOM, hardcover book" loading="lazy"><img src="photos/shalom-3-w.webp" alt="Handmade felted wool balls" loading="lazy"></div><figcaption>SHALOM</figcaption></figure><figure><div class="cl cl3"><img src="photos/ahh-1.webp" alt="Tropical palm-tree inflatable water slide set up on a lawn" loading="lazy"><img src="photos/ahh-speaker-front.webp" alt="Harbinger PA speaker on a stand, front view" loading="lazy"><img src="photos/ahh-cornhole.webp" alt="Ahhsome Party Rentals sticker on the edge of a cornhole board" loading="lazy"></div><figcaption>Ahhsome Party Rentals</figcaption></figure><figure><div class="cl cl3"><img src="photos/nuggy-1.webp" alt="Nuggy Buddy nugget wearing googly-eye glasses on a red background" loading="lazy"><img src="photos/nuggy-2.webp" alt="Nuggy Buddy nugget ornament in a Santa hat hanging on a Christmas tree" loading="lazy"><img src="photos/nuggy-3b.webp" alt="Nuggy Buddy nugget keychain with googly-eye glasses" loading="lazy"></div><figcaption>Nuggy Buddy</figcaption></figure><figure><div class="cl cl2"><img src="photos/bihny-1.webp" alt="Glass mushroom sculpture with driftwood and moss on a gallery pedestal" loading="lazy"><img src="photos/bihny-2.webp" alt="Life-size fish-warrior sculpture with spear, displayed in a gallery" loading="lazy"></div><figcaption>Studio Bihny</figcaption></figure><figure><div class="cl cl1"><img src="photos/ootd-1.webp" alt="Out Of The Drawer Percussion sketch logo card on a workbench with drum hardware and tools" loading="lazy"></div><figcaption>Out Of The Drawer Percussion</figcaption></figure></div>
     <p class="kz-gal-note">Photos Noah took for small businesses he’s worked with.</p>
   </div>
 </section>
@@ -804,6 +810,7 @@ header.lake{overflow:visible}
   <div class="wrap">
     <div class="head"><p class="mono">Prices</p><h2>What a website costs in Kalamazoo</h2><p>Every site is desktop and mobile friendly and built so customers can find you on Google.</p></div>
     <div class="kz-prices">
+      <div class="kz-price"><p class="mono">One page</p><b>$500<small>starting at</small></b><p>One scrolling page with your services, hours, and contact form.</p></div>
       <div class="kz-price"><p class="mono">Starter</p><b>$800<small>starting at</small></b><p>Up to 5 pages and a contact form.</p></div>
       <div class="kz-price"><p class="mono">Growth</p><b>$1,500<small>starting at</small></b><p>Up to 10 pages, plus online booking, a quote form, or invoicing.</p></div>
       <div class="kz-price"><p class="mono">Online store</p><b>$2,200<small>starting at</small></b><p>A shop with secure checkout, pickup, delivery, or shipping.</p></div>
@@ -828,7 +835,7 @@ header.lake{overflow:visible}
 <section class="fx-sec pine" id="faq">
   <div class="wrap">
     <div class="head"><p class="mono">Questions</p><h2>Common questions from Kalamazoo businesses</h2></div>
-    <div class="faq"><details class="faq-q"><summary><h3>How much does a website cost in Kalamazoo?</h3></summary><p>Our websites start at $800 for a Starter site of up to 5 pages. The Growth package is $1,500 and includes one business system, like online booking or invoicing. An online store starts at $2,200, and custom builds start at $3,000. Pricing is clear and agreed up front, so there are no surprise bills.</p></details><details class="faq-q"><summary><h3>Can we meet in person?</h3></summary><p>Yes. Noah grew up in Kalamazoo and is happy to meet over coffee at no extra cost anywhere within 45 miles, including Portage, Oshtemo, Texas Township, Battle Creek, Plainwell, Otsego, Paw Paw, and Vicksburg. Video chat and phone work great too.</p></details><details class="faq-q"><summary><h3>How long does it take to build a website?</h3></summary><p>Most sites go from the first chat to launch in about three weeks. Bigger builds, like online stores or custom systems, can take longer, and we give you a timeline before we start.</p></details><details class="faq-q"><summary><h3>Can you help my business show up on Google in Kalamazoo?</h3></summary><p>Every site we build is fast, mobile friendly, and set up with the page titles, descriptions, and local business details Google looks for. We can also set up your Google Business Profile, which is what shows you on Google Maps. Nobody can honestly promise a #1 ranking, but a well-built site and a complete profile give you a strong start.</p></details><details class="faq-q"><summary><h3>Can you take photos for my website?</h3></summary><p>Yes. For local businesses, Noah can come to you and take photos of your building and location, portraits of you and your team, product photos, and your work in action, so your site shows your real business. Just ask at your free intro chat.</p></details><details class="faq-q"><summary><h3>Will my website work on phones?</h3></summary><p>Yes. Every site we build is designed for phones, tablets, and computers from day one, and we test it on each before it goes live.</p></details></div>
+    <div class="faq"><details class="faq-q"><summary><h3>How much does a website cost in Kalamazoo?</h3></summary><p>Our websites start at $500 for a one-page site, and $800 for a Starter site of up to 5 pages. The Growth package is $1,500 and includes one business system, like online booking or invoicing. An online store starts at $2,200, and custom builds start at $3,000. Pricing is clear and agreed up front, so there are no surprise bills.</p></details><details class="faq-q"><summary><h3>Can we meet in person?</h3></summary><p>Yes. Noah grew up in Kalamazoo and is happy to meet over coffee at no extra cost anywhere within 45 miles, including Portage, Oshtemo, Texas Township, Battle Creek, Plainwell, Otsego, Paw Paw, and Vicksburg. Video chat and phone work great too.</p></details><details class="faq-q"><summary><h3>How long does it take to build a website?</h3></summary><p>Most sites go from the first chat to launch in about three weeks. Bigger builds, like online stores or custom systems, can take longer, and we give you a timeline before we start.</p></details><details class="faq-q"><summary><h3>Can you help my business show up on Google in Kalamazoo?</h3></summary><p>Every site we build is fast, mobile friendly, and set up with the page titles, descriptions, and local business details Google looks for. We can also set up your Google Business Profile, which is what shows you on Google Maps. Nobody can honestly promise a #1 ranking, but a well-built site and a complete profile give you a strong start.</p></details><details class="faq-q"><summary><h3>Can you take photos for my website?</h3></summary><p>Yes. For local businesses, Noah can come to you and take photos of your building and location, portraits of you and your team, product photos, and your work in action, so your site shows your real business. Just ask at your free intro chat.</p></details><details class="faq-q"><summary><h3>Will my website work on phones?</h3></summary><p>Yes. Every site we build is designed for phones, tablets, and computers from day one, and we test it on each before it goes live.</p></details></div>
   </div>
 </section>
 

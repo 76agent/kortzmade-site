@@ -13,14 +13,14 @@
 <script>/* owner edit mode only loads inside the Claude preview, so visitors never wait for it */if(window.claude){document.write('<style id="ed-hold">main{visibility:hidden}</style><link rel="stylesheet" href="editor.css">');setTimeout(function(){var s=document.getElementById("ed-hold");if(s)s.remove()},1500)}</script>
 <link rel="stylesheet" href="chatbot.css">
 
-<meta name="description" content="Everything Kortz Made offers, with clear, upfront pricing: website packages from $800, monthly care plans, business systems, website extras, and add-ons for small businesses in Kalamazoo and Southwest Michigan.">
+<meta name="description" content="Everything Kortz Made offers, with clear, upfront pricing: website packages from $500, monthly care plans, business systems, website extras, and add-ons for small businesses in Kalamazoo and Southwest Michigan.">
 <link rel="canonical" href="https://kortzmade.com/services.html">
 <meta name="theme-color" content="#1fa35a">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Kortz Made">
 <meta property="og:url" content="https://kortzmade.com/services.html">
 <meta property="og:title" content="Web Design Services and Prices in Kalamazoo | Kortz Made">
-<meta property="og:description" content="Everything Kortz Made offers, with clear, upfront pricing: website packages from $800, monthly care plans, business systems, website extras, and add-ons for small businesses in Kalamazoo and Southwest Michigan.">
+<meta property="og:description" content="Everything Kortz Made offers, with clear, upfront pricing: website packages from $500, monthly care plans, business systems, website extras, and add-ons for small businesses in Kalamazoo and Southwest Michigan.">
 <meta property="og:image" content="https://kortzmade.com/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -35,6 +35,15 @@
    "@type": "OfferCatalog",
    "name": "Kortz Made services",
    "itemListElement": [
+    {
+     "@type": "Offer",
+     "name": "One-page website",
+     "price": "500",
+     "priceCurrency": "USD",
+     "seller": {
+      "@id": "https://kortzmade.com/#business"
+     }
+    },
     {
      "@type": "Offer",
      "name": "Starter website",
@@ -550,9 +559,11 @@ header.lake{overflow:visible}
 .xcols{columns:2 320px;column-gap:40px}
 .xcols li{break-inside:avoid}
 .xcols li:first-child{border-top:1px dashed var(--line)}
-.pk-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-@media (max-width:1100px){.pk-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:640px){.pk-grid{grid-template-columns:1fr}}
+.pk-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+@media (max-width:1100px){.pk-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:640px){.pk-grid,.plans{display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:80%;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:4px 16px 14px;scroll-padding-inline:16px;-webkit-overflow-scrolling:touch}.pk-grid>*,.plans>*{scroll-snap-align:start}.swipe-hint{display:block!important}}
+.swipe-hint{display:none;font-size:.84rem;color:var(--muted);margin:-4px 0 10px}
+@media (max-width:640px){.sv-list{grid-template-columns:1fr 1fr;gap:10px}.sv-item{padding:14px;border-radius:16px}.sv-item h3{font-size:.95rem}.sv-item p{font-size:.84rem}main section.fx-sec{padding-block:44px}}
 .pk-grid .pkg{align-content:start}
 .pk-grid .pkg ul{margin:0;padding-left:18px;display:grid;gap:6px;color:var(--muted);font-size:.95rem}
 .pk-grid .pkg{padding:24px}.pk-grid .price{font-size:1.7rem;line-height:1.15}.pk-grid .price small{display:block;margin-top:2px}.pk-grid .pkg .btn{justify-self:stretch;text-align:center;padding:12px 16px;font-size:.95rem}
@@ -593,7 +604,11 @@ header.lake{overflow:visible}
 <section class="fx-sec" id="websites">
   <div class="wrap">
     <div class="head"><p class="mono">Websites</p><h2>Website packages</h2><p>Pick a starting point, and we’ll adjust it to fit your business at our first chat. Every site is desktop and mobile friendly.</p></div>
+    <p class="swipe-hint">Swipe to see all 5 packages →</p>
     <div class="pk-grid">
+      <div class="pkg"><p class="mono">One page</p>
+          <p class="price">$500 <small>starting at</small></p><a class="btn fp-cta" href="index.html#contact">Book a free intro chat</a>
+          <ul><li>One scrolling page with everything customers need</li><li>Your services, hours, photos, and a contact form</li><li>Desktop and mobile friendly design</li><li>Built so customers can find you on Google</li><li>Easy to grow into a bigger site later</li></ul></div>
       <div class="pkg"><p class="mono">Starter</p>
           <p class="price">$800 <small>starting at</small></p><a class="btn fp-cta" href="index.html#contact">Book a free intro chat</a>
           <ul><li>Up to 5 pages</li><li>Contact form</li><li>Desktop and mobile friendly design</li><li>Built so customers can find you on Google</li><li>Two rounds of changes</li></ul></div>
@@ -614,6 +629,7 @@ header.lake{overflow:visible}
   <div class="wrap">
     <div class="head"><p class="mono">After launch</p><h2>Monthly care plans</h2></div>
       <p class="sub-p">We keep your site updated, secure, and fresh so you can focus on your business. A small edit is a quick change like new text, a new image, new hours, or a price update. Extra edits are $25 each.</p>
+      <p class="swipe-hint">Swipe to see all 3 plans →</p>
       <div class="plans">
         <div class="plan"><p class="mono">Basic</p><p class="price">$40 <small>/ month</small></p><ul><li>Updates, security, and backups</li><li>Monthly check that everything works</li><li>Up to 2 small edits each month</li></ul></div>
         <div class="plan"><p class="mono">Standard</p><p class="price">$75 <small>/ month</small></p><ul><li>Everything in Basic</li><li>Up to 5 small edits each month</li></ul></div>
